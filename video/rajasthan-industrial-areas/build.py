@@ -135,7 +135,7 @@ def vwS(c0, w0, c1, w1, rho=1.3):
 def zoom(t, c1, w1, d=None):
     """schedule a camera move; returns arrival time. start is pushed after the previous move ends."""
     t0p, dp, c0, w0 = CAMS[-1]; t = max(t, t0p + dp)
-    if d is None: d = min(2.1, max(1.15, .85 + .32 * vwS(c0, w0, c1, w1)))
+    if d is None: d = min(1.5, max(.9, .7 + .25 * vwS(c0, w0, c1, w1)))
     CAMS.append((t, d, c1, w1)); return t + d
 def cam_at(t):
     c, w = CAMS[0][2], CAMS[0][3]
@@ -191,15 +191,15 @@ for i, a in enumerate(IA):
 H.append('<div id="hook"><small>RIICO &middot; 2 SAAL MEIN <em>30+</em></small><b>NAYE INDUSTRIAL AREAS</b><span>&#128278; SAVE KAR LO</span></div>')
 J.append(f'tl.fromTo("#hook", {{opacity:0, scale:1.1}}, {{opacity:1, scale:1, duration:.4, ease:"power3.out"}}, 0); tl.fromTo("#hook span", {{opacity:0, scale:1.4}}, {{opacity:1, scale:1, duration:.35, ease:"back.out(2)", immediateRender:false}}, 1.3); tl.to("#hook span", {{scale:1.08, duration:.35, yoyo:true, repeat:5}}, 1.7); tl.to("#hook", {{opacity:0, y:-30, duration:.3}}, {S(1) - .35:.2f});')
 H.append('<div id="ns"><b>NORTH</b><i></i><b>SOUTH</b></div>')
-J.append(f'tl.fromTo("#ns", {{opacity:0}}, {{opacity:1, duration:.3}}, {wt(0, "Chaliye") - .1:.2f}); tl.fromTo("#ns i", {{scaleY:0}}, {{scaleY:1, duration:.8, ease:"power2.inOut"}}, {wt(0, "Chaliye"):.2f}); tl.to("#ns", {{opacity:0, duration:.3}}, {S(1) - .8:.2f});')
+J.append(f'tl.fromTo("#ns", {{opacity:0}}, {{opacity:1, duration:.3}}, {wt(0, "Dekhte") - .1:.2f}); tl.fromTo("#ns i", {{scaleY:0}}, {{scaleY:1, duration:.8, ease:"power2.inOut"}}, {wt(0, "Dekhte"):.2f}); tl.to("#ns", {{opacity:0, duration:.3}}, {S(1) - .8:.2f});')
 sfx("impact-bass-1", 0, .45); sfx("riser", .5, .3)
-H.append('<div id="riico"><img src="assets/img/u_riico.jpg"/></div>')
+H.append('<div id="riico" style="display:none"></div>')
 J.append(f'tl.fromTo("#riico", {{opacity:0, scale:.6}}, {{opacity:1, scale:1, duration:.4, ease:"back.out(2)"}}, {wt(0, "industrial") - .1:.2f}); tl.to("#riico", {{opacity:0, scale:.9, duration:.3}}, {S(1) - .3:.2f});')
 sfx("pop", wt(0, "industrial") - .1, .25)
 
 # ---------- tour (beat-scheduled: every stop holds >= MH s, overlays always leave before the camera moves) ----------
 AW = 34 * PXKM   # camera width at an area (~34 km across)
-MH, DH = 3.3, 1.4   # min hold at an area / at a district view
+MH, DH = 1.0, .45   # min hold at an area / at a district view
 FIRST = {}
 for a in IA: FIRST.setdefault(a[3], a[0])
 def dbox(nm):
@@ -265,6 +265,9 @@ IND = {"sal": [("u_honda", "Honda Cars plant, Tapukara", "~7 KM DOOR"), ("u_maru
        "gaj": [("u_ceramic", "Ceramic industry", "REPRESENTATIVE PHOTO")], "bich": [("u_phulera", "Phulera Junction", "~10 KM DOOR")],
        "kunj": [("u_auto", "Auto &amp; heavy engineering", "REPRESENTATIVE PHOTO")], "rup": [("u_textile", "Textile manufacturing", "REPRESENTATIVE PHOTO")],
        "son": [("u_factory", "Industrial unit", "REPRESENTATIVE PHOTO")], "gun": [("u_stone", "Kota stone", "REPRESENTATIVE PHOTO")]}
+LM = {k: v for k, v in LM.items() if os.path.exists(f"{P}/assets/img/{v[1]}.jpg")}
+IND = {k: [x for x in v if os.path.exists(f"{P}/assets/img/{x[0]}.jpg")] for k, v in IND.items()}
+IND = {k: v for k, v in IND.items() if v}
 def hav(a, b):
     la1, lo1, la2, lo2 = map(math.radians, (a[0], a[1], b[0], b[1]))
     return 6371 * 2 * math.asin(math.sqrt(math.sin((la2 - la1) / 2) ** 2 + math.cos(la1) * math.cos(la2) * math.sin((lo2 - lo1) / 2) ** 2))
@@ -394,12 +397,12 @@ for i, a in enumerate(IA):
     k = a[0]
     if FIRST[a[3]] == k:
         c, w = dview(a[3]); t0 = max(S(a[6]) - 1.1, tcur)
-        arr = zoom(t0, c, w); t0 = CAMS[-1][0]
-        sched.append(("d", a[3], t0, arr)); tcur = arr + DH
+        arr = zoom(t0, c, w, .5 if a[3] in ("Chittorgarh", "Kota", "Balotra") else .75); t0 = CAMS[-1][0]
+        sched.append(("d", a[3], t0, arr)); tcur = arr + (.25 if a[3] in ("Chittorgarh", "Kota", "Balotra") else DH)
         ta = max(wt(a[6], a[7]) - .3, tcur)
     else:
         ta = max(wt(a[6], a[7]) - 1.0, tcur)
-    c, w = acam(k); arr = zoom(ta, c, w); ta = CAMS[-1][0]
+    c, w = acam(k); arr = zoom(ta, c, w, .75); ta = CAMS[-1][0]
     sched.append(("a", k, ta, arr)); tcur = arr + MH
 T_OUT = max(S(12) - .4, tcur)
 if not VOICE:
@@ -437,12 +440,12 @@ sfx("riser", S(12), .3)
 
 
 # ---------- sponsor: ETG (bottom strip all through + full card on its line) ----------
-H.append('<div id="spn"><img src="assets/img/etg_emblem.jpg"/><div class="t"><small>SPONSORED BY</small><b>ETG &middot; EmpireTech Global</b><span>Warehouses &amp; industrial sheds &middot; best price &amp; quality</span></div>'
+H.append('<div id="spn"><img src="assets/img/logo_emblem@2x.png"/><div class="t"><small>SPONSORED BY</small><b>ETG &middot; EmpireTech Global</b><span>Warehouses &amp; industrial sheds &middot; best price &amp; quality</span></div>'
          '<div class="c"><b>+91-9672119046</b><span>www.EmpireTechGlobal.in</span></div></div>')
 J.append(f'tl.fromTo("#spn", {{opacity:0, y:40}}, {{opacity:1, y:0, duration:.5, ease:"power3.out"}}, 1.6); tl.to("#spn", {{opacity:0, y:40, duration:.3}}, {S(13) - .3:.2f}); tl.fromTo("#spn", {{opacity:0}}, {{opacity:1, y:0, duration:.4, immediateRender:false}}, {S(14) + .2:.2f});')
 J.append(f'tl.to("#spn .c b", {{scale:1.06, duration:.4, yoyo:true, repeat:1}}, 6); tl.to("#spn .c b", {{scale:1.06, duration:.4, yoyo:true, repeat:1}}, {S(5):.2f}); tl.to("#spn .c b", {{scale:1.06, duration:.4, yoyo:true, repeat:1}}, {S(9):.2f});')
-ph = "".join(f'<div class="g"><img src="assets/img/etg{n}.jpg"/></div>' for n in (1, 3, 4, 2))
-H.append(f'<div id="spc"><img class="lg" src="assets/img/etg_logo.jpg"/><div class="gr">{ph}</div><div class="ln">WAREHOUSE &middot; FACTORY SHED &middot; INDUSTRIAL CONSTRUCTION</div>'
+ph = '<div class="g wide"><img src="assets/img/warehouse_aerial.jpg"/></div>' 
+H.append(f'<div id="spc"><img class="lg" src="assets/img/logo_full@2x.png"/><div class="gr">{ph}</div><div class="ln">WAREHOUSE &middot; FACTORY SHED &middot; INDUSTRIAL CONSTRUCTION</div>'
          '<div class="ct"><b>+91-9672119046</b><span>www.EmpireTechGlobal.in</span></div></div>')
 J.append(f'tl.to("#dim", {{opacity:.6, duration:.4}}, {S(13) - .2:.2f}); tl.fromTo("#spc", {{opacity:0, scale:.92}}, {{opacity:1, scale:1, duration:.5, ease:"power3.out"}}, {S(13) - .1:.2f}); tl.set("#spc .g", {{opacity:0}}, 0); tl.set("#spc .ct", {{opacity:0}}, 0);'
          f'tl.fromTo("#spc .g", {{opacity:0, scale:.8}}, {{opacity:1, scale:1, duration:.4, stagger:.25, ease:"back.out(2)", immediateRender:false}}, {wt(13, "Agar") - .1:.2f});'
@@ -529,7 +532,7 @@ CSS = """@font-face{font-family:Anton;src:url(assets/fonts/anton.woff2)}@font-fa
 #spn img{height:72px;width:auto;flex:none}#spn .t{flex:1;min-width:0}#spn .t small{display:block;font:800 15px Mont;letter-spacing:.24em;color:rgba(214,178,112,.8)}#spn .t b{display:block;font:400 34px/1.1 Anton;color:#D6B270;letter-spacing:.02em}#spn .t span{display:block;font:700 16px Mont;color:#E9E2D0}
 #spn .c{flex:none;text-align:right}#spn .c b{display:inline-block;padding:6px 12px;border-radius:6px;background:#B68D4C;color:#1E2340;font:900 25px Mont;letter-spacing:.02em}#spn .c span{display:block;margin-top:6px;font:800 17px Mont;color:#D6B270}
 #spc{position:absolute;left:60px;right:60px;top:170px;opacity:0;z-index:20;padding:20px;border-radius:12px;background:#2F3356;border:2px solid #B68D4C;box-shadow:0 30px 70px rgba(0,0,0,.7);text-align:center}
-#spc .lg{display:block;width:62%;margin:0 auto;border-radius:6px}#spc .gr{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}#spc .g{height:250px;overflow:hidden;border-radius:6px;border:1.5px solid rgba(182,141,76,.7)}#spc .g img{width:100%;height:100%;object-fit:cover}
+#spc .lg{display:block;width:62%;margin:0 auto;border-radius:6px}#spc .g.wide{grid-column:1/3;height:420px}#spc .gr{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}#spc .g{height:250px;overflow:hidden;border-radius:6px;border:1.5px solid rgba(182,141,76,.7)}#spc .g img{width:100%;height:100%;object-fit:cover}
 #spc .ln{margin-top:14px;font:800 22px Mont;letter-spacing:.12em;color:#D6B270}#spc .ct{margin-top:12px}#spc .ct b{display:inline-block;padding:8px 22px;border-radius:8px;background:#B68D4C;color:#1E2340;font:900 44px Mont}#spc .ct span{display:block;margin-top:8px;font:800 26px Mont;color:#E9E2D0}
 #cta{position:absolute;left:60px;right:60px;top:420px;opacity:0;text-align:center;z-index:16}#cta b{display:block;padding:24px;border-radius:6px;background:linear-gradient(135deg,rgba(14,12,9,.95),rgba(34,27,18,.95));border:1.5px solid #C9A24A;color:#F3E6C8;font:400 72px/1.05 Anton}
 #cta span{display:inline-block;margin-top:24px;padding:14px 34px;border-radius:4px;background:#C9A24A;color:#111;font:900 40px Mont;letter-spacing:.22em}
