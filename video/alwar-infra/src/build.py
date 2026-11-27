@@ -37,7 +37,7 @@ def wt(k, w, n=1):
     s = PH[k]["t"].lower(); i = -1
     for _ in range(n): i = s.find(w.lower(), i + 1)
     assert i >= 0, (k, w); return round(tchar(k, i), 2)
-END = round(E(11) + 1.2, 2)
+END = round(E(11) + 3.6, 2)
 
 def wp(lat, lon):
     n = 2 ** 13
@@ -380,6 +380,8 @@ show("#cta", S(11), None, "{opacity:0, y:40}", 'opacity:1, y:0, duration:.4, eas
 J.append(f'tl.to("#cta .c", {{scale:1.07, duration:.3, yoyo:true, repeat:3}}, {wt(11, "Comment"):.2f}); tl.to("#cta .s", {{scale:1.1, duration:.3, yoyo:true, repeat:3}}, {wt(11, "share"):.2f});')
 sfx("sparkle", wt(11, "share"), .3)
 
+H.append('<div id="credits"><b>CREDITS &amp; SOURCES</b><p>Map data &copy; OpenStreetMap contributors (ODbL)<br>Satellite: Sentinel-2 cloudless 2023 by EOX (CC BY 4.0)<br>Expressway: NHAI &middot; Patrika &middot; Swarajya<br>RRTS: NCRTC &middot; Housing.com &middot; MyPropertyPoint<br>Sariska &amp; park: Free Press Journal &middot; Adda247<br>Industry: RIICO &middot; NIIR &middot; DCMSME<br>City projects &amp; master plan: Patrika<br>Rates: Squareyards &middot; 99acres &middot; UIT auction (eAuctionsIndia)<br>Photos: respective owners &middot; AI images marked prateekatmak</p><i>ASHWILLPOWER</i></div>')
+show("#credits", E(11) + .6, None, "{opacity:0}", 'opacity:1, duration:.4')
 J.insert(0, cam_js())
 # ---------- captions ----------
 HI = ["NH-248A", "Delhi-Gurugram", "Sariska", "Tijara-Bhiwadi", "Rajgarh", "Behror", "Bharatpur", "Pinan", "Namo Bharat", "164 km", "22 station", "teesre phase", "58 tiger", "100 hectare", "Rundh Sonkhari", "doosre number", "1,800 acre", "Vande Bharat", "32 crore", "10 crore", "60 crore", "86 km", "Baroda Meo", "86 gaon", "aapka gaon", "32,000", "Tijara Road", "Telco Circle", "Shalimar Nagar", "Alwar Bypass", "Kyun?", "6,000 hectare", "Comment", "share", "real estate"]
@@ -446,6 +448,7 @@ CSS = """@font-face{font-family:Anton;src:url(assets/fonts/anton.woff2)}@font-fa
 .hl,.why{position:absolute;left:60px;right:60px;top:160px;opacity:0;z-index:16;padding:18px 24px;border-radius:12px;background:rgba(6,10,18,.94);border:2px solid #FF5FD2}
 .hl small{display:block;font:900 26px Mont;letter-spacing:.14em;color:#FF5FD2;margin-bottom:6px}.hl .r{display:flex;justify-content:space-between;align-items:center;padding:12px 4px;border-bottom:1px solid rgba(255,255,255,.12);opacity:0}.hl .r b{font:400 44px/1 Anton;color:#fff}.hl .r i{font:900 26px Mont;font-style:normal;color:#FFC42E}
 .why{border-color:#FFC42E;text-align:center}.why b{display:block;font:400 110px/1 Anton;color:#FFC42E}.why .r{opacity:0;margin-top:12px;font:900 32px Mont;color:#fff;letter-spacing:.04em}
+#credits{position:absolute;inset:0;z-index:60;opacity:0;background:#05070b;padding:300px 70px 0;text-align:center}#credits b{display:block;font:400 72px/1 Anton;color:#FFC42E;letter-spacing:.04em}#credits p{margin-top:40px;font:700 28px/1.75 Mont;color:#e8e8e8}#credits i{display:block;margin-top:60px;font:900 30px Mont;font-style:normal;letter-spacing:.3em;color:#3FE0FF}
 #cta{position:absolute;left:60px;right:60px;top:560px;opacity:0;text-align:center;z-index:22}#cta b{display:block;padding:26px;border-radius:8px;background:rgba(6,10,18,.95);border:2px solid #FFC42E;color:#fff;font:400 92px/1.05 Anton}
 #cta span{display:inline-block;margin-top:26px;padding:14px 34px;border-radius:6px;font:900 42px Mont;letter-spacing:.18em}#cta .c{background:#FFC42E;color:#111}#cta .s{margin-left:18px;background:#3FE0FF;color:#06101c}
 .cp{position:absolute;left:40px;right:40px;top:1470px;text-align:center;opacity:0;z-index:35}

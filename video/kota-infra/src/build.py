@@ -36,7 +36,7 @@ def wt(k, w, n=1):
     s = PH[k]["t"].lower(); i = -1
     for _ in range(n): i = s.find(w.lower(), i + 1)
     assert i >= 0, (k, w); return round(tchar(k, i), 2)
-END = round(E(10) + 1.2, 2)
+END = round(E(10) + 3.6, 2)
 
 def wp(lat, lon):
     n = 2 ** 13
@@ -200,11 +200,16 @@ GROUPS = [("n", "NH52", lambda b: b > 290 or b < 20, "NH-52 &middot; JAIPUR TAK"
 for g, ref, sec, name, t0, nk in GROUPS:
     dn, dp = DEST[g]; rmax = min(km(dp, ALW) + 4, 100)
     segs = ways(ref, sec, rmax, nk, RDW if ref in ("NH52", "NH27") else None)
+    kept = []
+    for dk, pts in sorted(segs, key=lambda x: -len(x[1])):
+        m_ = pts[len(pts) // 2]
+        if all(min(km(m_, q) for q in kp[::3]) > .6 for _, kp in kept): kept.append((dk, pts))
+    segs = kept
     if g == "w" and not segs: segs = ways(ref, sec, rmax, nk)
-    SVG.append(f'<g id="rd_{g}" style="opacity:0">' + "".join(f'<path class="rd" pathLength="1" d="{pd([wp(*q) for q in pts])}" style="fill:none;stroke:{GOLD};stroke-width:14;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke;stroke-dasharray:1;stroke-dashoffset:1;filter:drop-shadow(0 0 12px {GOLD}) drop-shadow(0 0 4px #fff)" data-d="{dk:.1f}"/>' for dk, pts in segs) + '</g>')
+    SVG.append(f'<g id="rd_{g}" style="opacity:0">' + "".join(f'<path class="rd" pathLength="1" d="{pd([wp(*q) for q in pts])}" style="fill:none;stroke:{GOLD};stroke-width:9;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke;stroke-dasharray:1;stroke-dashoffset:1;filter:drop-shadow(0 0 6px {GOLD})" data-d="{dk:.1f}"/>' for dk, pts in segs) + '</g>')
     t0 = max(t0 - .15, tc)
     J.append(f'tl.set("#rd_{g}", {{opacity:1}}, {t0:.2f}); document.querySelectorAll("#rd_{g} .rd").forEach(e=>{{ const d=+e.dataset.d; tl.fromTo(e, {{strokeDashoffset:1}}, {{strokeDashoffset:0, duration:.3, ease:"none", immediateRender:false}}, {t0:.2f} + d/{rmax:.0f}*.9); }});')
-    J.append(f'tl.to("#rd_{g} .rd", {{strokeWidth:6, opacity:.75, duration:.4}}, {S(2) + .3:.2f}); tl.to("#rd_{g}", {{opacity:0, duration:.4}}, {S(3) - .2:.2f});')
+    J.append(f'tl.to("#rd_{g} .rd", {{strokeWidth:5, opacity:.75, duration:.4}}, {S(2) + .3:.2f}); tl.to("#rd_{g}", {{opacity:0, duration:.4}}, {S(3) - .2:.2f});')
     if km(dp, ALW) > 100:
         far = max((q for _, pts in segs for q in pts if km(q, ALW) < 100), key=lambda q: km(q, ALW))
         bb = (math.degrees(math.atan2((dp[1] - ALW[1]) * 100.4, (dp[0] - ALW[0]) * 111)) + 360) % 360
@@ -216,7 +221,8 @@ for g, ref, sec, name, t0, nk in GROUPS:
     lab(f"{dn}", wp(*dp), t0 + .9, S(2) + .2, tc, dy=-46, cls="big")
     lab(name, wp(*dp), t0 + 1.0, S(2) + .2, tc, dy=26, cls="rl")
     sfx("click-soft", t0, .18); sfx("pop", t0 + .9, .2)
-card("c_br", "br.jpg", "CHAMBAL CABLE BRIDGE", "NH-27 &middot; KOTA BYPASS", wt(1, "NH-27") - .1, wt(1, "Rawatbhata") - .1, top=800, tag="Kota", h=460)
+H.append('<div class="thumb" id="c_br"><div class="im" style="background-image:url(assets/img/br.jpg)"></div><b>CHAMBAL CABLE BRIDGE</b><span>NH-27 &middot; KOTA BYPASS</span></div>')
+show("#c_br", wt(1, "NH-27") - .1, S(2) - .1, "{opacity:0, x:-60}", 'opacity:1, x:0, duration:.35, ease:"power3.out"')
 shade("Sangod", wt(1, "Sangod") - .1, wt(1, "Sangod") + 1.6); shade("Digod", wt(1, "Itawa") - .1, S(2) - .1)
 J.append(f'tl.to("#alw", {{opacity:.5, duration:.3}}, {S(1):.2f});')
 
@@ -356,6 +362,8 @@ show("#cta", S(10), None, "{opacity:0, y:40}", 'opacity:1, y:0, duration:.4, eas
 J.append(f'tl.to("#cta .c", {{scale:1.07, duration:.3, yoyo:true, repeat:3}}, {wt(10, "Comment"):.2f}); tl.to("#cta .s", {{scale:1.1, duration:.3, yoyo:true, repeat:3}}, {wt(10, "share"):.2f});')
 sfx("sparkle", wt(10, "share"), .3)
 
+H.append('<div id="credits"><b>CREDITS &amp; SOURCES</b><p>Map data &copy; OpenStreetMap contributors (ODbL)<br>Satellite: Sentinel-2 cloudless 2023 by EOX (CC BY 4.0)<br>Airport: AAI &middot; Rajasthan Govt &middot; Swarajya, Sangri Today<br>Expressway: NHAI &middot; India TV &middot; ParkPing<br>Industry &amp; KDA: RIICO &middot; Patrika &middot; PRS (KDA Act 2023)<br>Coaching: PTI &middot; ThePrint &middot; Free Press Journal<br>Rates: 99acres &middot; 2bigha (listing rates, indicative)<br>Master plan: 1acre.in &middot; Tourism: Curly Tales, Kota Tourism<br>Photos: respective owners &middot; airport image = proposed render</p><i>ASHWILLPOWER</i></div>')
+show("#credits", E(10) + .6, None, "{opacity:0}", 'opacity:1, duration:.4')
 J.insert(0, cam_js())
 # ---------- captions ----------
 HI = ["NH-52", "NH-27", "Bundi", "Jaipur", "Jhalawar", "Baran", "Chittorgarh", "Mukundra", "4.9 km", "8-lane", "41,000", "Kunhari", "Talwandi", "Baran Road", "Kyun?", "airport", "1,507 crore", "440 hectare", "October 2027", "20 se 30 percent", "26 ghat", "Garadia Mahadev", "Gundi Fatehpur", "Kasar", "125 hectare", "Kota Junction", "2023", "115 gaon", "aapka gaon", "Comment", "share", "real estate"]
@@ -422,6 +430,9 @@ CSS = """@font-face{font-family:Anton;src:url(assets/fonts/anton.woff2)}@font-fa
 .hl,.why{position:absolute;left:60px;right:60px;top:160px;opacity:0;z-index:16;padding:18px 24px;border-radius:12px;background:rgba(6,10,18,.94);border:2px solid #FF5FD2}
 .hl small{display:block;font:900 26px Mont;letter-spacing:.14em;color:#FF5FD2;margin-bottom:6px}.hl .r{display:flex;justify-content:space-between;align-items:center;padding:12px 4px;border-bottom:1px solid rgba(255,255,255,.12);opacity:0}.hl .r b{font:400 44px/1 Anton;color:#fff}.hl .r i{font:900 26px Mont;font-style:normal;color:#FFC42E}
 .why{border-color:#FFC42E;text-align:center}.why b{display:block;font:400 110px/1 Anton;color:#FFC42E}.why .r{opacity:0;margin-top:12px;font:900 32px Mont;color:#fff;letter-spacing:.04em}
+.thumb{position:absolute;left:40px;top:1090px;width:300px;opacity:0;z-index:16;padding:6px 6px 10px;border-radius:10px;background:rgba(6,10,18,.94);border:2px solid #fff;box-shadow:0 14px 36px rgba(0,0,0,.6);text-align:center}
+.thumb .im{height:250px;border-radius:6px;background-size:cover;background-position:center}.thumb b{display:block;margin-top:8px;font:400 28px/1 Anton;color:#fff}.thumb span{display:block;margin-top:4px;font:900 16px Mont;color:#FFC42E;letter-spacing:.06em}
+#credits{position:absolute;inset:0;z-index:60;opacity:0;background:#05070b;padding:300px 70px 0;text-align:center}#credits b{display:block;font:400 72px/1 Anton;color:#FFC42E;letter-spacing:.04em}#credits p{margin-top:40px;font:700 28px/1.75 Mont;color:#e8e8e8}#credits i{display:block;margin-top:60px;font:900 30px Mont;font-style:normal;letter-spacing:.3em;color:#3FE0FF}
 #cta{position:absolute;left:60px;right:60px;top:560px;opacity:0;text-align:center;z-index:22}#cta b{display:block;padding:26px;border-radius:8px;background:rgba(6,10,18,.95);border:2px solid #FFC42E;color:#fff;font:400 92px/1.05 Anton}
 #cta span{display:inline-block;margin-top:26px;padding:14px 34px;border-radius:6px;font:900 42px Mont;letter-spacing:.18em}#cta .c{background:#FFC42E;color:#111}#cta .s{margin-left:18px;background:#3FE0FF;color:#06101c}
 .cp{position:absolute;left:40px;right:40px;top:1470px;text-align:center;opacity:0;z-index:35}
