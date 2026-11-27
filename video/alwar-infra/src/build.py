@@ -11,7 +11,7 @@ LINES = [
     "Vande Bharat ab Alwar rukti hai, Jodhpur-Delhi aur Ajmer-Chandigarh dono.",
     "Shehar mein 32 crore ka night tourism route, 10 crore ka planetarium aur 60 crore ka naya bus stand ban raha hai.",
     "Paniyala se 86 km ka naya link Baroda Meo par isi expressway se judega.",
-    "Alwar mein abhi average listing rate lagbhag 3,400 rupaye per square foot hai. Log ab Tijara Road, Telco Circle, Shalimar Nagar aur Alwar Bypass ki taraf ja rahe hain. Kyun? Kyunki Delhi aur Bhiwadi ki connectivity isi taraf hai, aur UIT 6,000 hectare mein nayi colonies ka plan bana rahi hai.",
+    "Alwar shehar mein abhi average listing rate lagbhag 3,550 rupaye per square foot hai. Log ab Tijara Road, Telco Circle, Shalimar Nagar aur Alwar Bypass ki taraf ja rahe hain. Kyun? Kyunki Delhi aur Bhiwadi ki connectivity isi taraf hai, aur UIT 6,000 hectare mein nayi colonies ka plan bana rahi hai.",
     "Aur naye Master Plan 2051 mein 86 gaon ko shehar mein jodne ka prastav hai. Kahin aapka gaon toh nahi?",
     "Comment karo aapka gaon kaunsa hai, aur jo Alwar mein zameen dekh raha hai, usko share karo.",
 ]
@@ -280,8 +280,8 @@ H.append('<div class="ind" id="ind8">Route indicative</div>'); show("#ind8", wt(
 V_HOT = (wp(27.575, 76.64), 2400)
 th = zoom(S(9) - .1, V_HOT, 1.0)
 J.append(f'tl.to("#night", {{opacity:.35, duration:.4}}, {S(9):.2f}); tl.to("#night", {{opacity:0, duration:.3}}, {S(10) - .4:.2f}); tl.to("#alw", {{opacity:0, duration:.3}}, {S(9):.2f});')
-H.append('<div class="rate" id="rate"><small>ALWAR &middot; AVERAGE LISTING RATE</small><b>&#8377;<em id="rv">0</em></b><span>PER SQ FT &middot; LAGBHAG</span></div>')
-show("#rate", S(9) + .1, wt(9, "Log") + .1, "{opacity:0, y:-30}", 'opacity:1, y:0, duration:.35, ease:"power3.out"'); count("rv", 0, 3400, wt(9, "3,400") - .7, .9); sfx("ping", wt(9, "3,400"), .25)
+H.append('<div class="rate" id="rate"><small>ALWAR SHEHAR &middot; AVERAGE LISTING RATE</small><b>&#8377;<em id="rv">0</em></b><span>PER SQ FT &middot; LAGBHAG</span></div>')
+show("#rate", S(9) + .1, wt(9, "Log") + .1, "{opacity:0, y:-30}", 'opacity:1, y:0, duration:.35, ease:"power3.out"'); count("rv", 0, 3550, wt(9, "3,550") - .7, .9); sfx("ping", wt(9, "3,550"), .25)
 def hot(gid, ways, t0, col="#FF5FD2"):
     SVG.append(f'<g id="{gid}" style="opacity:0">' + "".join(f'<path class="hw" pathLength="1" d="{pd([wp(*q) for q in pts])}" style="fill:none;stroke:{col};stroke-width:18;stroke-linecap:round;vector-effect:non-scaling-stroke;stroke-dasharray:1;stroke-dashoffset:1;filter:drop-shadow(0 0 14px {col})"/>' for pts in ways) + '</g>')
     J.append(f'tl.set("#{gid}", {{opacity:1}}, {t0:.2f}); tl.fromTo("#{gid} .hw", {{strokeDashoffset:1}}, {{strokeDashoffset:0, duration:.7, ease:"power2.out", immediateRender:false}}, {t0:.2f}); tl.to("#{gid}", {{opacity:0, duration:.3}}, {S(10) - .3:.2f});')
@@ -307,7 +307,7 @@ H.append('<div class="why" id="why"><b>KYUN?</b><div class="r" id="w1">&#10148; 
 show("#why", wt(9, "Kyun") - .1, S(10) - .1, "{opacity:0, scale:1.3}", 'opacity:1, scale:1, duration:.3, ease:"back.out(2)"'); sfx("impact-bass-1", wt(9, "Kyun"), .25)
 show("#w1", wt(9, "Delhi"), None, "{opacity:0, x:-40}", 'opacity:1, x:0, duration:.3'); show("#w2", wt(9, "6,000") - .1, None, "{opacity:0, x:-40}", 'opacity:1, x:0, duration:.3')
 J.append(f'tl.set("#rd_ne", {{opacity:1}}, {wt(9, "Delhi"):.2f}); tl.set("#rd_ne .rd", {{strokeDashoffset:0}}, {wt(9, "Delhi"):.2f}); tl.fromTo("#rd_ne .rd", {{opacity:.3, strokeWidth:6}}, {{opacity:1, strokeWidth:16, duration:.3, repeat:3, yoyo:true, immediateRender:false}}, {wt(9, "Delhi"):.2f}); tl.to("#rd_ne", {{opacity:0, duration:.3}}, {S(10) - .3:.2f});')
-H.append('<div class="ind" id="ind9b">Listing portals (Squareyards, 99acres) &middot; registry rate alag ho sakta hai</div>'); show("#ind9b", S(9) + .1, S(10) - .1, "{opacity:0}", "opacity:1, duration:.3")
+H.append('<div class="ind" id="ind9b">Alwar Central: Squareyards, Sep 2026 &middot; listing portals &middot; registry rate alag ho sakta hai</div>'); show("#ind9b", S(9) + .1, S(10) - .1, "{opacity:0}", "opacity:1, duration:.3")
 
 # ---------- 9 MASTER PLAN 86 GAON (night glow) ----------
 V_86 = (wp(27.555, 76.625), 2300)
@@ -348,7 +348,7 @@ sfx("sparkle", wt(11, "share"), .3)
 
 J.insert(0, cam_js())
 # ---------- captions ----------
-HI = ["NH-248A", "Delhi-Gurugram", "Sariska", "Tijara-Bhiwadi", "Rajgarh", "Behror", "Bharatpur", "Pinan", "Namo Bharat", "164 km", "22 station", "teesre phase", "58 tiger", "100 hectare", "Rundh Sonkhari", "doosre number", "1,800 acre", "Vande Bharat", "32 crore", "10 crore", "60 crore", "86 km", "Baroda Meo", "86 gaon", "aapka gaon", "3,400", "Tijara Road", "Telco Circle", "Shalimar Nagar", "Alwar Bypass", "Kyun?", "6,000 hectare", "Comment", "share", "real estate"]
+HI = ["NH-248A", "Delhi-Gurugram", "Sariska", "Tijara-Bhiwadi", "Rajgarh", "Behror", "Bharatpur", "Pinan", "Namo Bharat", "164 km", "22 station", "teesre phase", "58 tiger", "100 hectare", "Rundh Sonkhari", "doosre number", "1,800 acre", "Vande Bharat", "32 crore", "10 crore", "60 crore", "86 km", "Baroda Meo", "86 gaon", "aapka gaon", "3,550", "Tijara Road", "Telco Circle", "Shalimar Nagar", "Alwar Bypass", "Kyun?", "6,000 hectare", "Comment", "share", "real estate"]
 def hl(t):
     for h in sorted(HI, key=len, reverse=True):
         i = t.lower().find(h.lower())
