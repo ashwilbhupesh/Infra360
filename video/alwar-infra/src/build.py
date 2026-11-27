@@ -115,7 +115,7 @@ def lab(text, p, t, until, at, dy=-44, cls="tg"):
     x, y = scr(p, at); x = min(max(x, 30 + len(text) * 9), 1050 - len(text) * 9)
     H.append(f'<div class="ml {cls}" id="{i}" style="left:{x:.0f}px;top:{y + dy:.0f}px">{text}</div>'); show("#" + i, t, until); return i
 def draw(sel, t, d=.8, ease="power2.inOut"):
-    J.append(f'tl.fromTo("{sel}", {{strokeDashoffset:1, opacity:1}}, {{strokeDashoffset:0, duration:{d}, ease:"{ease}", immediateRender:false}}, {t:.2f});')
+    J.append(f'tl.fromTo("{sel}", {{strokeDashoffset:1, opacity:1}}, {{strokeDashoffset:0, opacity:1, duration:{d}, ease:"{ease}", immediateRender:false}}, {t:.2f});')
 def hide(sel, t, d=.3): J.append(f'tl.to("{sel}", {{opacity:0, duration:{d}}}, {t:.2f});')
 def count(i, a, b, t, d=.8, fmt=""):
     J.append(f'(function(){{ const e=document.getElementById("{i}"), o={{v:{a}}}; tl.fromTo(o, {{v:{a}}}, {{v:{b}, duration:{d}, ease:"power2.out", immediateRender:false, onUpdate:()=>{{ e.textContent = Math.round(o.v).toLocaleString("en-IN"){fmt}; }}}}, {t:.2f}); }})();')
@@ -141,7 +141,7 @@ sfx("impact-bass-1", 0, .4); sfx("riser", .3, .25)
 lab("ALWAR", CW, ta - .2, S(1) + .6, ta, dy=0, cls="city")
 
 # ---------- 1 ROADS radiating out ----------
-tc = zoom(S(1) - .1, V_CITY, .9)
+tc = zoom(S(1) - .1, (wp(27.55, 76.66), 9000), 1.0)
 RD = json.load(open("osm_highways_alwar.json"))["elements"]
 GROUPS = [("ne", "NH248A", lambda b: 0 <= b < 150, "NH-248A &middot; DELHI / GURUGRAM", wt(1, "Delhi-Gurugram")),
           ("sw", "NH248A", lambda b: b >= 150, "NH-248A &middot; SARISKA &rarr; JAIPUR", wt(1, "Sariska")),
@@ -149,7 +149,7 @@ GROUPS = [("ne", "NH248A", lambda b: 0 <= b < 150, "NH-248A &middot; DELHI / GUR
           ("s", "SH25", lambda b: 120 < b < 240, "SH-25 &middot; RAJGARH", wt(1, "Rajgarh")),
           ("nw", "SH14", lambda b: b > 240, "SH-14 &middot; BEHROR", wt(1, "Behror")),
           ("se", "SH14", lambda b: 60 < b < 200, "SH-14 &middot; BHARATPUR SIDE", wt(1, "Bharatpur"))]
-RMAX = 40
+RMAX = 78
 for g, ref, sec, name, t0 in GROUPS:
     far, farp = 0, None; segs = []
     for w in RD:
@@ -165,12 +165,12 @@ for g, ref, sec, name, t0 in GROUPS:
             if km(q, ALW) > far and km(q, ALW) < RMAX: far, farp = km(q, ALW), q
     SVG.append(f'<g id="rd_{g}" style="opacity:0">')
     for dk, pts in segs:
-        SVG.append(f'<path class="rd" pathLength="1" d="{pd([wp(*q) for q in pts])}" style="fill:none;stroke:{GOLD};stroke-width:7;stroke-linecap:round;vector-effect:non-scaling-stroke;stroke-dasharray:1;stroke-dashoffset:1;filter:drop-shadow(0 0 6px {GOLD})" data-d="{dk:.1f}"/>')
+        SVG.append(f'<path class="rd" pathLength="1" d="{pd([wp(*q) for q in pts])}" style="fill:none;stroke:{GOLD};stroke-width:16;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke;stroke-dasharray:1;stroke-dashoffset:1;filter:drop-shadow(0 0 14px {GOLD}) drop-shadow(0 0 4px #fff)" data-d="{dk:.1f}"/>')
     SVG.append('</g>')
     t0 = max(t0 - .15, tc)
-    J.append(f'tl.set("#rd_{g}", {{opacity:1}}, {t0:.2f}); document.querySelectorAll("#rd_{g} .rd").forEach(e=>{{ const d=+e.dataset.d; tl.fromTo(e, {{strokeDashoffset:1}}, {{strokeDashoffset:0, duration:.35, ease:"none", immediateRender:false}}, {t0:.2f} + d/{RMAX}*.8); }});')
-    J.append(f'tl.to("#rd_{g} .rd", {{strokeWidth:4, opacity:.75, duration:.4}}, {S(2) + .3:.2f}); tl.to("#rd_{g}", {{opacity:0, duration:.4}}, {S(3) - .2:.2f});')
-    if farp: lab(name, wp(*farp), t0 + .7, S(2) + .2, tc, dy=-30, cls="rl")
+    J.append(f'tl.set("#rd_{g}", {{opacity:1}}, {t0:.2f}); document.querySelectorAll("#rd_{g} .rd").forEach(e=>{{ const d=+e.dataset.d; tl.fromTo(e, {{strokeDashoffset:1}}, {{strokeDashoffset:0, duration:.35, ease:"none", immediateRender:false}}, {t0:.2f} + d/{RMAX}*1.0); }});')
+    J.append(f'tl.to("#rd_{g} .rd", {{strokeWidth:6, opacity:.75, duration:.4}}, {S(2) + .3:.2f}); tl.to("#rd_{g}", {{opacity:0, duration:.4}}, {S(3) - .2:.2f});')
+    if farp: lab(name, wp(*farp), t0 + 1.0, S(2) + .2, tc, dy=-34, cls="rl")
     sfx("click-soft", t0, .18)
 J.append(f'tl.to("#alw", {{opacity:.5, duration:.3}}, {S(1):.2f});')
 
@@ -256,7 +256,7 @@ J.append(f'tl.to("#night", {{opacity:.45, duration:.4}}, {S(7):.2f});')
 H.append('<div class="pj" id="pjs">'
          '<div class="p" id="pj1"><div class="im" style="background-image:url(assets/img/moosi.jpg)"></div><b>&#8377;<em id="pv1">0</em> CR</b><span>NIGHT TOURISM ROUTE &middot; 2 KM</span></div>'
          '<div class="p" id="pj2"><div class="im" style="background-image:url(assets/img/palace.jpg)"></div><b>&#8377;<em id="pv2">0</em> CR</b><span>PLANETARIUM</span></div>'
-         '<div class="p" id="pj3"><div class="im bus"><svg viewBox="0 0 64 64"><rect x="8" y="10" width="48" height="38" rx="8" fill="none" stroke="#FFC42E" stroke-width="4"/><path d="M8 32 H56 M16 48 v6 M48 48 v6" stroke="#FFC42E" stroke-width="4"/><circle cx="20" cy="40" r="3" fill="#FFC42E"/><circle cx="44" cy="40" r="3" fill="#FFC42E"/></svg></div><b>&#8377;<em id="pv3">0</em> CR</b><span>NAYA BUS STAND &middot; HANUMAN CIRCLE</span></div></div>')
+         '<div class="p" id="pj3"><div class="im" style="background-image:url(assets/img/bus.jpg)"></div><b>&#8377;<em id="pv3">0</em> CR</b><span>NAYA BUS STAND &middot; HANUMAN CIRCLE</span></div></div>')
 for i, (w_, v) in enumerate((("32", 32), ("10", 10), ("60", 60))):
     tt = wt(7, w_) - .2; show(f"#pj{i + 1}", tt, S(8) - .05, "{opacity:0, x:-60}", 'opacity:1, x:0, duration:.35, ease:"power3.out"'); count(f"pv{i + 1}", 0, v, tt + .1, .6); sfx("click-soft", tt, .25)
 J.append(f'tl.to("#night", {{opacity:0, duration:.4}}, {S(8):.2f});')
@@ -350,7 +350,7 @@ CSS = """@font-face{font-family:Anton;src:url(assets/fonts/anton.woff2)}@font-fa
 .ml{position:absolute;opacity:0;translate:-50% -50%;white-space:nowrap;z-index:8}
 .ml.tg{padding:5px 12px;border-radius:4px;background:rgba(6,10,18,.88);border:1.5px solid #3FE0FF;color:#fff;font:800 24px Mont;letter-spacing:.06em}
 .ml.tg.hi{background:#3FE0FF;color:#06101c}
-.ml.rl{padding:6px 14px;border-radius:4px;background:#FFC42E;color:#111;font:900 24px Mont;letter-spacing:.04em;box-shadow:0 6px 16px rgba(0,0,0,.6)}
+.ml.rl{padding:8px 16px;border-radius:5px;background:#FFC42E;color:#111;font:900 30px Mont;letter-spacing:.04em;box-shadow:0 6px 16px rgba(0,0,0,.6)}
 .ml.rl.blue{background:#2F8CFF;color:#fff}.ml.rl.green{background:#3CE65A}
 .ml.big{padding:10px 22px;border-radius:4px;background:#fff;color:#06101c;font:400 50px/1 Anton;letter-spacing:.04em;box-shadow:0 10px 30px rgba(0,0,0,.6)}.ml.big.green{background:#3CE65A}
 .ml.hot{padding:8px 18px;border-radius:6px;background:linear-gradient(90deg,#FF7A45,#FFB020);color:#111;font:900 28px Mont;box-shadow:0 0 24px rgba(255,150,40,.55)}
