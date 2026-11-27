@@ -3,9 +3,9 @@ import json, math, os
 P = "proj"
 LINES = [
     "Chaliye, Alwar ka real estate samajhte hain.",
-    "Alwar se chaaron taraf highways nikalte hain. NH-248A ek taraf Delhi-Gurugram ki or jaata hai, doosri taraf Sariska hote hue Jaipur ki or. Uttar mein Tijara-Bhiwadi, dakshin mein Rajgarh, aur Behror aur Bharatpur ki taraf state highways.",
+    "Alwar se chaaron taraf highways nikalte hain. NH-248A ek taraf Delhi-Gurugram ki or jaata hai, doosri taraf Sariska hote hue Jaipur ki or. Uttar mein Tijara-Bhiwadi, dakshin mein Rajgarh, aur Behror aur Bharatpur ki taraf state highways. Yaani Delhi, Jaipur aur Bharatpur tak seedha connection.",
     "Delhi-Mumbai Expressway Alwar zile se guzarta hai, aur Pinan par iska interchange hai.",
-    "Alwar shehar mein abhi average listing rate lagbhag 32,000 rupaye per gaj hai. Log ab Tijara Road, Telco Circle, Shalimar Nagar aur Alwar Bypass ki taraf ja rahe hain. Kyun? Kyunki Delhi aur Bhiwadi ki connectivity isi taraf hai, aur UIT 6,000 hectare mein nayi colonies ka plan bana rahi hai.",
+    "Alwar shehar mein abhi average listing rate lagbhag 32,000 rupaye per gaj hai. Log ab Tijara Road, Telco Circle, Shalimar Nagar aur Alwar Bypass ki taraf ja rahe hain. Kyun? Kyunki Delhi aur Bhiwadi ki connectivity isi taraf hai, aur UIT 6,000 hectare mein nayi colonies ka plan bana rahi hai. Investment ke liye Tijara Road, Bypass aur expressway cut ke aas-paas ki zameen par nazar rakhiye, lekin kagaz jaanch ke hi.",
     "Delhi se Alwar Namo Bharat rapid rail approved hai. 164 km, 22 station, lekin Alwar tak ye teesre phase mein aayegi.",
     "Sariska mein ab 58 tiger hain, aur 100 hectare ka naya biological park bhi aa raha hai.",
     "RIICO ka naya Rundh Sonkhari demand mein doosre number par hai, aur Matsya Industrial Area 1,800 acre se bhi bada hai.",
@@ -13,8 +13,7 @@ LINES = [
     "Shehar mein 32 crore ka night tourism route, 10 crore ka planetarium aur 60 crore ka naya bus stand ban raha hai.",
     "Paniyala se 86 km ka naya link Baroda Meo par isi expressway se judega.",
     "Aur naye Master Plan 2051 mein 86 gaon ko shehar mein jodne ka prastav hai. Kahin aapka gaon toh nahi?",
-    "Comment karo aapka gaon kaunsa hai, aur jo Alwar mein zameen dekh raha hai, usko share karo.",
-]
+    "Comment karo aapka gaon kaunsa hai, aur jo Alwar mein zameen dekh raha hai, usko share karo.",]
 VOICE = os.path.exists("rec/phrases.json")
 if VOICE: PH = json.load(open("rec/phrases.json"))
 else:
@@ -198,12 +197,25 @@ for g, ref, sec, name, t0 in GROUPS:
     if dp:
         x_, y_ = wp(*dp)
         SVG.append(f'<g id="ds_{g}" style="opacity:0"><circle cx="{x_:.0f}" cy="{y_:.0f}" r="{3.5 * PXKM:.0f}" style="fill:#FFD400;fill-opacity:.35;stroke:#FFD400;stroke-width:5;vector-effect:non-scaling-stroke;filter:drop-shadow(0 0 14px #FFD400)"/></g>')
-        J.append(f'tl.fromTo("#ds_{g}", {{opacity:0}}, {{opacity:1, duration:.35, immediateRender:false}}, {t0 + .9:.2f}); tl.to("#ds_{g}", {{opacity:0, duration:.3}}, {S(2) + .1:.2f});')
-        lab(DST[0], wp(*dp), t0 + .9, S(2) + .2, tc, dy=-46, cls="big")
-        lab(name.split(" &middot; ")[0], wp(*dp), t0 + 1.0, S(2) + .2, tc, dy=26, cls="rl")
+        J.append(f'tl.fromTo("#ds_{g}", {{opacity:0}}, {{opacity:1, duration:.35, immediateRender:false}}, {t0 + .9:.2f}); tl.to("#ds_{g}", {{opacity:0, duration:.3}}, {wt(1, "Yaani") - .2:.2f});')
+        lab(DST[0], wp(*dp), t0 + .9, wt(1, "Yaani") - .1, tc, dy=-46, cls="big")
+        lab(name.split(" &middot; ")[0], wp(*dp), t0 + 1.0, wt(1, "Yaani") - .1, tc, dy=26, cls="rl")
         sfx("pop", t0 + .9, .2)
     sfx("click-soft", t0, .18)
 J.append(f'tl.to("#alw", {{opacity:.5, duration:.3}}, {S(1):.2f});')
+
+# ---------- 1b far connections (quick zoom-out) ----------
+tfz = zoom(wt(1, "Yaani") - .15, (wp(27.75, 76.55), 30000), .8)
+for i_, (fn, fp, fr, fw) in enumerate([('DELHI', (28.613, 77.209), 'NH-248A', 'Delhi'), ('JAIPUR', (26.915, 75.819), 'NH-248A', 'Jaipur'), ('BHARATPUR', (27.217, 77.49), 'SH-14', 'Bharatpur')]):
+    x1, y1 = CW; x2, y2 = wp(*fp); mx, my = (x1 + x2) / 2 - (y2 - y1) * .12, (y1 + y2) / 2 + (x2 - x1) * .12
+    SVG.append(f'<path id="fz{i_}" pathLength="1" d="M{x1:.0f} {y1:.0f} Q{mx:.0f} {my:.0f} {x2:.0f} {y2:.0f}" style="fill:none;stroke:#FFD400;stroke-width:6;stroke-dasharray:1;stroke-dashoffset:1;vector-effect:non-scaling-stroke;filter:drop-shadow(0 0 8px #FFD400);opacity:0"/>')
+    SVG.append(f'<circle id="fc{i_}" class="dot" cx="{x2:.0f}" cy="{y2:.0f}" r="20" style="fill:#FFD400;stroke:#fff;stroke-width:4;vector-effect:non-scaling-stroke;opacity:0"/>')
+    tt = max(tfz - .2, wt(1, fw) - .15)
+    draw(f"#fz{i_}", tt, .5, "power2.out"); hide(f"#fz{i_}", S(2) - .1, .2); show(f"#fc{i_}", tt + .4, S(2) - .05, "{opacity:0}", "opacity:1, duration:.15")
+    lab(fn, wp(*fp), tt + .4, S(2) - .05, tfz, dy=-44, cls="big")
+    lab(f"{fr} &middot; ~{km(fp, ALW):.0f} KM", wp(*fp), tt + .5, S(2) - .05, tfz, dy=24, cls="rl")
+    sfx("pop", tt + .4, .2)
+H.append('<div class="ind" id="indfz">Doori seedhi line mein (approx)</div>'); show("#indfz", tfz - .3, S(2) - .05, "{opacity:0}", "opacity:1, duration:.2")
 
 # ---------- 2 EXPRESSWAY + Pinan cut ----------
 te = zoom(S(2) - .1, V_DIST, 1.0)
@@ -253,7 +265,11 @@ show("#hlist", wt(3, "Log") - .1, wt(3, "Kyun") - .1, "{opacity:0, y:-30}", 'opa
 for k_, w_ in (("h1", "Tijara"), ("h2", "Shalimar"), ("h3", "Bypass")):
     show("#" + k_, wt(3, w_) - .1, None, "{opacity:0, x:-40}", 'opacity:1, x:0, duration:.3, ease:"power3.out"'); sfx("click-soft", wt(3, w_), .2)
 H.append('<div class="why" id="why"><b>KYUN?</b><div class="r" id="w1">&#10148; DELHI &middot; BHIWADI CONNECTIVITY</div><div class="r" id="w2">&#10148; UIT: 6,000 HECTARE NAYI COLONIES</div></div>')
-show("#why", wt(3, "Kyun") - .1, S(4) - .1, "{opacity:0, scale:1.3}", 'opacity:1, scale:1, duration:.3, ease:"back.out(2)"'); sfx("impact-bass-1", wt(3, "Kyun"), .25)
+H.append('<div class="why inv" id="inv"><b>INVESTMENT OPPORTUNITY</b><div class="r" id="iv0">&#10003; TIJARA ROAD &middot; BYPASS</div><div class="r" id="iv1">&#10003; EXPRESSWAY CUT KE PAAS</div><div class="r" id="iv2">&#10003; DELHI SIDE CORRIDOR</div><div class="warn">&#9888; KAGAZ JAANCH KE HI</div></div>')
+show("#inv", wt(3, "Investment") - .1, S(4) - .1, "{opacity:0, scale:1.2}", 'opacity:1, scale:1, duration:.3, ease:"back.out(2)"'); sfx("impact-bass-1", wt(3, "Investment"), .25)
+for n_ in range(3): show(f"#iv{n_}", wt(3, "Investment") + .3 + n_ * .5, None, "{opacity:0, x:-40}", 'opacity:1, x:0, duration:.3')
+show("#inv .warn", wt(3, "kagaz") - .1, None, "{opacity:0, scale:1.3}", 'opacity:1, scale:1, duration:.3')
+show("#why", wt(3, "Kyun") - .1, wt(3, "Investment") - .1, "{opacity:0, scale:1.3}", 'opacity:1, scale:1, duration:.3, ease:"back.out(2)"'); sfx("impact-bass-1", wt(3, "Kyun"), .25)
 show("#w1", wt(3, "Delhi"), None, "{opacity:0, x:-40}", 'opacity:1, x:0, duration:.3'); show("#w2", wt(3, "6,000") - .1, None, "{opacity:0, x:-40}", 'opacity:1, x:0, duration:.3')
 J.append(f'tl.set("#rd_ne", {{opacity:1}}, {wt(3, "Delhi"):.2f}); tl.set("#rd_ne .rd", {{strokeDashoffset:0}}, {wt(3, "Delhi"):.2f}); tl.fromTo("#rd_ne .rd", {{opacity:.3, strokeWidth:6}}, {{opacity:1, strokeWidth:16, duration:.3, repeat:3, yoyo:true, immediateRender:false}}, {wt(3, "Delhi"):.2f}); tl.to("#rd_ne", {{opacity:0, duration:.3}}, {S(4) - .3:.2f});')
 H.append('<div class="ind" id="ind9b">Alwar Central: Squareyards, Sep 2026 &middot; listing portals &middot; registry rate alag ho sakta hai</div>'); show("#ind9b", S(3) + .1, S(4) - .1, "{opacity:0}", "opacity:1, duration:.3")
@@ -384,7 +400,7 @@ H.append('<div id="credits"><b>CREDITS &amp; SOURCES</b><p>Map data &copy; OpenS
 show("#credits", E(11) + .6, None, "{opacity:0}", 'opacity:1, duration:.4')
 J.insert(0, cam_js())
 # ---------- captions ----------
-HI = ["NH-248A", "Delhi-Gurugram", "Sariska", "Tijara-Bhiwadi", "Rajgarh", "Behror", "Bharatpur", "Pinan", "Namo Bharat", "164 km", "22 station", "teesre phase", "58 tiger", "100 hectare", "Rundh Sonkhari", "doosre number", "1,800 acre", "Vande Bharat", "32 crore", "10 crore", "60 crore", "86 km", "Baroda Meo", "86 gaon", "aapka gaon", "32,000", "Tijara Road", "Telco Circle", "Shalimar Nagar", "Alwar Bypass", "Kyun?", "6,000 hectare", "Comment", "share", "real estate"]
+HI = ["NH-248A", "Delhi-Gurugram", "Sariska", "Tijara-Bhiwadi", "Rajgarh", "Behror", "Bharatpur", "Pinan", "Namo Bharat", "164 km", "22 station", "teesre phase", "58 tiger", "100 hectare", "Rundh Sonkhari", "doosre number", "1,800 acre", "Vande Bharat", "32 crore", "10 crore", "60 crore", "86 km", "Baroda Meo", "86 gaon", "aapka gaon", "32,000", "Tijara Road", "Telco Circle", "Shalimar Nagar", "Alwar Bypass", "Kyun?", "Investment", "kagaz jaanch", "seedha connection", "6,000 hectare", "Comment", "share", "real estate"]
 def hl(t):
     for h in sorted(HI, key=len, reverse=True):
         i = t.lower().find(h.lower())
@@ -449,6 +465,7 @@ CSS = """@font-face{font-family:Anton;src:url(assets/fonts/anton.woff2)}@font-fa
 .hl small{display:block;font:900 26px Mont;letter-spacing:.14em;color:#FF5FD2;margin-bottom:6px}.hl .r{display:flex;justify-content:space-between;align-items:center;padding:12px 4px;border-bottom:1px solid rgba(255,255,255,.12);opacity:0}.hl .r b{font:400 44px/1 Anton;color:#fff}.hl .r i{font:900 26px Mont;font-style:normal;color:#FFC42E}
 .why{border-color:#FFC42E;text-align:center}.why b{display:block;font:400 110px/1 Anton;color:#FFC42E}.why .r{opacity:0;margin-top:12px;font:900 32px Mont;color:#fff;letter-spacing:.04em}
 #credits{position:absolute;inset:0;z-index:60;opacity:0;background:#05070b;padding:300px 70px 0;text-align:center}#credits b{display:block;font:400 72px/1 Anton;color:#FFC42E;letter-spacing:.04em}#credits p{margin-top:40px;font:700 28px/1.75 Mont;color:#e8e8e8}#credits i{display:block;margin-top:60px;font:900 30px Mont;font-style:normal;letter-spacing:.3em;color:#3FE0FF}
+.why.inv{border-color:#3CE65A}.why.inv b{font-size:76px;color:#3CE65A}.why .warn{margin-top:14px;display:inline-block;padding:6px 16px;border-radius:6px;background:#FF4D6D;color:#fff;font:900 26px Mont;letter-spacing:.08em;opacity:0}
 #cta{position:absolute;left:60px;right:60px;top:560px;opacity:0;text-align:center;z-index:22}#cta b{display:block;padding:26px;border-radius:8px;background:rgba(6,10,18,.95);border:2px solid #FFC42E;color:#fff;font:400 92px/1.05 Anton}
 #cta span{display:inline-block;margin-top:26px;padding:14px 34px;border-radius:6px;font:900 42px Mont;letter-spacing:.18em}#cta .c{background:#FFC42E;color:#111}#cta .s{margin-left:18px;background:#3FE0FF;color:#06101c}
 .cp{position:absolute;left:40px;right:40px;top:1470px;text-align:center;opacity:0;z-index:35}
