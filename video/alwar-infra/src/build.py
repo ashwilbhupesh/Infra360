@@ -264,11 +264,12 @@ H.append('<div class="why" id="why"><b>KYUN?</b><div class="r" id="w1">&#10148; 
 H.append('<div class="why inv" id="inv"><b>INVESTMENT OPPORTUNITY</b><div class="r" id="iv0">&#10003; TIJARA ROAD &middot; BYPASS</div><div class="r" id="iv1">&#10003; EXPRESSWAY EXITS &middot; PINAN &middot; BARODA MEO</div><div class="r" id="iv2">&#10003; INDUSTRIAL &middot; MIA &middot; RUNDH SONKHARI</div><div class="warn">&#9888; KAGAZ JAANCH KE HI</div></div>')
 show("#inv", wt(3, "Investment") - .1, S(4) - .1, "{opacity:0, scale:1.2}", 'opacity:1, scale:1, duration:.3, ease:"back.out(2)"'); sfx("impact-bass-1", wt(3, "Investment"), .25)
 for n_, (_, kw_) in enumerate([('TIJARA ROAD &middot; BYPASS', 'Tijara'), ('EXPRESSWAY EXITS &middot; PINAN &middot; BARODA MEO', 'exits'), ('INDUSTRIAL &middot; MIA &middot; RUNDH SONKHARI', 'industrial')]): show(f"#iv{n_}", wt(3, kw_, {'Tijara': 2}.get(kw_, 1)) - .1, None, "{opacity:0, x:-40}", 'opacity:1, x:0, duration:.3')
-tiv = zoom(wt(3, "Investment") - .1, (wp(27.42, 76.80), 7600), 1.0)
-for n_, (nm_, pp_, kw_) in enumerate([('PINAN EXIT', (27.268, 76.751), 'Pinan'), ('BARODA MEO EXIT', (27.4787, 76.8410), 'Baroda'), ('MIA', (27.5217, 76.6842), 'MIA'), ('RUNDH SONKHARI', (27.24, 77.02), 'Rundh'), ('TIJARA ROAD / BYPASS', (27.58, 76.64), 'Tijara')]):
+tiv = zoom(wt(3, "Investment") - .1, (wp(27.41, 76.80), 5600), 1.0)
+for n_, (nm_, pp_, kw_, dy_, dx_) in enumerate([('TIJARA ROAD / BYPASS', (27.58, 76.64), 'Tijara', -62, 0), ('MIA', (27.5217, 76.6842), 'MIA', 62, -40), ('BARODA MEO EXIT', (27.4787, 76.8410), 'Baroda', -62, 40), ('PINAN EXIT', (27.268, 76.751), 'Pinan', 62, -60), ('RUNDH SONKHARI', (27.24, 77.02), 'Rundh', -62, 40)]):
     tt_ = max(tiv, wt(3, kw_, {'Tijara': 2}.get(kw_, 1)))
     circ(wp(*pp_), tt_, S(4) - .1, None, "#3CE65A")
-    lab(nm_, wp(*pp_), tt_ + .15, S(4) - .1, tiv, dy=-70, cls="big green"); sfx("pop", tt_, .2)
+    q_ = wp(*pp_); w_ = cam_at(tiv + .1)[1]
+    lab(nm_, (q_[0] + dx_ * w_ / 1080, q_[1]), tt_ + .15, S(4) - .1, tiv, dy=dy_, cls="gl"); sfx("pop", tt_, .2)
 show("#inv .warn", wt(3, "kagaz") - .1, None, "{opacity:0, scale:1.3}", 'opacity:1, scale:1, duration:.3')
 show("#why", wt(3, "Kyun") - .1, wt(3, "Investment") - .1, "{opacity:0, scale:1.3}", 'opacity:1, scale:1, duration:.3, ease:"back.out(2)"'); sfx("impact-bass-1", wt(3, "Kyun"), .25)
 show("#w1", wt(3, "Delhi"), None, "{opacity:0, x:-40}", 'opacity:1, x:0, duration:.3'); show("#w2", wt(3, "6,000") - .1, None, "{opacity:0, x:-40}", 'opacity:1, x:0, duration:.3')
@@ -467,6 +468,7 @@ CSS = """@font-face{font-family:Anton;src:url(assets/fonts/anton.woff2)}@font-fa
 .why{border-color:#FFC42E;text-align:center}.why b{display:block;font:400 110px/1 Anton;color:#FFC42E}.why .r{opacity:0;margin-top:12px;font:900 32px Mont;color:#fff;letter-spacing:.04em}
 #credits{position:absolute;inset:0;z-index:60;opacity:0;background:#05070b;padding:300px 70px 0;text-align:center}#credits b{display:block;font:400 72px/1 Anton;color:#FFC42E;letter-spacing:.04em}#credits p{margin-top:40px;font:700 28px/1.75 Mont;color:#e8e8e8}#credits i{display:block;margin-top:60px;font:900 30px Mont;font-style:normal;letter-spacing:.3em;color:#3FE0FF}
 .why.inv{border-color:#3CE65A}.why.inv b{font-size:76px;color:#3CE65A}.why .warn{margin-top:14px;display:inline-block;padding:6px 16px;border-radius:6px;background:#FF4D6D;color:#fff;font:900 26px Mont;letter-spacing:.08em;opacity:0}
+.ml.gl{padding:5px 14px;border-radius:4px;background:#3CE65A;color:#06101c;font:400 36px/1 Anton;letter-spacing:.03em;box-shadow:0 6px 16px rgba(0,0,0,.6)}
 #cta{position:absolute;left:60px;right:60px;top:560px;opacity:0;text-align:center;z-index:22}#cta b{display:block;padding:26px;border-radius:8px;background:rgba(6,10,18,.95);border:2px solid #FFC42E;color:#fff;font:400 92px/1.05 Anton}
 #cta span{display:inline-block;margin-top:26px;padding:14px 34px;border-radius:6px;font:900 42px Mont;letter-spacing:.18em}#cta .c{background:#FFC42E;color:#111}#cta .s{margin-left:18px;background:#3FE0FF;color:#06101c}
 .cp{position:absolute;left:40px;right:40px;top:1470px;text-align:center;opacity:0;z-index:35}

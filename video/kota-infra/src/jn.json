@@ -1,0 +1,228 @@
+{
+  "version": 0.6,
+  "generator": "Overpass API 0.7.62.4 2390de5a",
+  "osm3s": {
+    "timestamp_osm_base": "2026-11-27T20:51:50Z",
+    "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+  },
+  "elements": [
+
+{
+  "type": "node",
+  "id": 8904977244,
+  "lat": 25.1679046,
+  "lon": 76.0771484,
+  "tags": {
+    "highway": "motorway_junction"
+  }
+},
+{
+  "type": "node",
+  "id": 8904977253,
+  "lat": 25.1677501,
+  "lon": 76.0833995,
+  "tags": {
+    "highway": "motorway_junction"
+  }
+},
+{
+  "type": "node",
+  "id": 8904983049,
+  "lat": 25.1632057,
+  "lon": 76.0813106,
+  "tags": {
+    "highway": "motorway_junction"
+  }
+},
+{
+  "type": "node",
+  "id": 8904983079,
+  "lat": 25.1665689,
+  "lon": 76.0833092,
+  "tags": {
+    "highway": "motorway_junction"
+  }
+},
+{
+  "type": "node",
+  "id": 11209091217,
+  "lat": 24.6098890,
+  "lon": 76.0517467,
+  "tags": {
+    "highway": "motorway_junction",
+    "name": "Bansya Heri",
+    "name:hi": "बास्याहेडी"
+  }
+},
+{
+  "type": "node",
+  "id": 11209091224,
+  "lat": 24.6065981,
+  "lon": 76.0556812,
+  "tags": {
+    "highway": "motorway_junction",
+    "name": "Bansya Heri",
+    "name:hi": "बास्याहेडी"
+  }
+},
+{
+  "type": "node",
+  "id": 11209091244,
+  "lat": 24.6265246,
+  "lon": 76.0324763,
+  "tags": {
+    "highway": "motorway_junction",
+    "name": "MDR109"
+  }
+},
+{
+  "type": "node",
+  "id": 11209091254,
+  "lat": 24.6204219,
+  "lon": 76.0381060,
+  "tags": {
+    "highway": "motorway_junction",
+    "name": "MDR109"
+  }
+},
+{
+  "type": "node",
+  "id": 11209091294,
+  "lat": 24.6530116,
+  "lon": 76.0309546,
+  "tags": {
+    "highway": "motorway_junction"
+  }
+},
+{
+  "type": "node",
+  "id": 11209091306,
+  "lat": 24.6453348,
+  "lon": 76.0272646,
+  "tags": {
+    "highway": "motorway_junction"
+  }
+},
+{
+  "type": "node",
+  "id": 11209091404,
+  "lat": 24.6597989,
+  "lon": 76.0353987,
+  "tags": {
+    "highway": "motorway_junction"
+  }
+},
+{
+  "type": "node",
+  "id": 11209091484,
+  "lat": 24.6953593,
+  "lon": 76.0151745,
+  "tags": {
+    "highway": "motorway_junction",
+    "name": "Atraliya",
+    "name:hi": "अतरालिया"
+  }
+},
+{
+  "type": "node",
+  "id": 11209091623,
+  "lat": 24.7197226,
+  "lon": 75.9891017,
+  "tags": {
+    "highway": "motorway_junction",
+    "name": "Hiriya Kheri",
+    "name:hi": "हीरियाखेडी"
+  }
+},
+{
+  "type": "node",
+  "id": 11209091673,
+  "lat": 24.7336136,
+  "lon": 75.9856501,
+  "tags": {
+    "highway": "motorway_junction",
+    "name": "Modak",
+    "name:hi": "मोदक"
+  }
+},
+{
+  "type": "node",
+  "id": 11209091680,
+  "lat": 24.7259455,
+  "lon": 75.9862421,
+  "tags": {
+    "highway": "motorway_junction",
+    "name": "Modak",
+    "name:hi": "मोदक"
+  }
+},
+{
+  "type": "node",
+  "id": 11209091731,
+  "lat": 24.7654851,
+  "lon": 75.9883260,
+  "tags": {
+    "highway": "motorway_junction",
+    "name": "Sahrawada",
+    "name:hi": "सहरावदा"
+  }
+},
+{
+  "type": "node",
+  "id": 11209091743,
+  "lat": 24.7562859,
+  "lon": 75.9884663,
+  "tags": {
+    "highway": "motorway_junction",
+    "name": "Sahrawada",
+    "name:hi": "सहरावदा"
+  }
+},
+{
+  "type": "node",
+  "id": 12216131468,
+  "lat": 24.8963394,
+  "lon": 75.9594608,
+  "tags": {
+    "highway": "motorway_junction"
+  }
+},
+{
+  "type": "node",
+  "id": 12216131477,
+  "lat": 24.9038662,
+  "lon": 75.9618713,
+  "tags": {
+    "highway": "motorway_junction"
+  }
+},
+{
+  "type": "node",
+  "id": 12216131496,
+  "lat": 24.9042577,
+  "lon": 75.9614529,
+  "tags": {
+    "highway": "motorway_junction"
+  }
+},
+{
+  "type": "node",
+  "id": 12216139413,
+  "lat": 24.8970875,
+  "lon": 75.9592670,
+  "tags": {
+    "highway": "motorway_junction"
+  }
+},
+{
+  "type": "node",
+  "id": 13971214586,
+  "lat": 25.1711815,
+  "lon": 76.0856639,
+  "tags": {
+    "highway": "motorway_junction"
+  }
+}
+
+  ]
+}
