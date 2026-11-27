@@ -5,7 +5,7 @@ LINES = [
     "Chaliye, Alwar ka real estate samajhte hain.",
     "Alwar se chaaron taraf highways nikalte hain. NH-248A ek taraf Delhi-Gurugram ki or jaata hai, doosri taraf Sariska hote hue Jaipur ki or. Uttar mein Tijara-Bhiwadi, dakshin mein Rajgarh, aur Behror aur Bharatpur ki taraf state highways.",
     "Delhi-Mumbai Expressway Alwar zile se guzarta hai, aur Pinan par iska interchange hai.",
-    "Alwar shehar mein abhi average listing rate lagbhag 3,550 rupaye per square foot hai. Log ab Tijara Road, Telco Circle, Shalimar Nagar aur Alwar Bypass ki taraf ja rahe hain. Kyun? Kyunki Delhi aur Bhiwadi ki connectivity isi taraf hai, aur UIT 6,000 hectare mein nayi colonies ka plan bana rahi hai.",
+    "Alwar shehar mein abhi average listing rate lagbhag 32,000 rupaye per gaj hai. Log ab Tijara Road, Telco Circle, Shalimar Nagar aur Alwar Bypass ki taraf ja rahe hain. Kyun? Kyunki Delhi aur Bhiwadi ki connectivity isi taraf hai, aur UIT 6,000 hectare mein nayi colonies ka plan bana rahi hai.",
     "Delhi se Alwar Namo Bharat rapid rail approved hai. 164 km, 22 station, lekin Alwar tak ye teesre phase mein aayegi.",
     "Sariska mein ab 58 tiger hain, aur 100 hectare ka naya biological park bhi aa raha hai.",
     "RIICO ka naya Rundh Sonkhari demand mein doosre number par hai, aur Matsya Industrial Area 1,800 acre se bhi bada hai.",
@@ -163,7 +163,7 @@ def names(on, t): J.append(f'tl.to("#tnames", {{opacity:{1 if on else 0}, durati
 shade("Thanagazi", wt(1, "Sariska") - .1, wt(1, "Uttar")); shade("Rajgarh", wt(1, "Rajgarh") - .1, wt(1, "Rajgarh") + 1.8)
 
 # ---------- 1 ROADS radiating out ----------
-tc = zoom(S(1) - .1, (wp(27.55, 76.66), 9000), 1.0)
+tc = zoom(S(1) - .1, (wp(27.56, 76.62), 10500), 1.1)
 RD = json.load(open("osm_highways_alwar.json"))["elements"]
 GROUPS = [("ne", "NH248A", lambda b: 0 <= b < 150, "NH-248A &middot; DELHI / GURUGRAM", wt(1, "Delhi-Gurugram")),
           ("sw", "NH248A", lambda b: b >= 150, "NH-248A &middot; SARISKA &rarr; JAIPUR", wt(1, "Sariska")),
@@ -192,7 +192,16 @@ for g, ref, sec, name, t0 in GROUPS:
     t0 = max(t0 - .15, tc)
     J.append(f'tl.set("#rd_{g}", {{opacity:1}}, {t0:.2f}); document.querySelectorAll("#rd_{g} .rd").forEach(e=>{{ const d=+e.dataset.d; tl.fromTo(e, {{strokeDashoffset:1}}, {{strokeDashoffset:0, duration:.35, ease:"none", immediateRender:false}}, {t0:.2f} + d/{RMAX}*1.0); }});')
     J.append(f'tl.to("#rd_{g} .rd", {{strokeWidth:6, opacity:.75, duration:.4}}, {S(2) + .3:.2f}); tl.to("#rd_{g}", {{opacity:0, duration:.4}}, {S(3) - .2:.2f});')
-    if farp: lab(name, wp(*farp), t0 + 1.0, S(2) + .2, tc, dy=-34, cls="rl")
+    DST = {"ne": ("DELHI / GURUGRAM &nearr;", None), "sw": ("SARISKA", TOWN["Sariska"]), "n": ("TIJARA", TOWN["Tijara"]), "s": ("RAJGARH", TOWN["Rajgarh, Alwar"]),
+           "nw": ("BEHROR", TOWN["Behror"]), "se": ("BHARATPUR &searr;", None)}[g]
+    dp = DST[1] or farp
+    if dp:
+        x_, y_ = wp(*dp)
+        SVG.append(f'<g id="ds_{g}" style="opacity:0"><circle cx="{x_:.0f}" cy="{y_:.0f}" r="{3.5 * PXKM:.0f}" style="fill:#FFD400;fill-opacity:.35;stroke:#FFD400;stroke-width:5;vector-effect:non-scaling-stroke;filter:drop-shadow(0 0 14px #FFD400)"/></g>')
+        J.append(f'tl.fromTo("#ds_{g}", {{opacity:0}}, {{opacity:1, duration:.35, immediateRender:false}}, {t0 + .9:.2f}); tl.to("#ds_{g}", {{opacity:0, duration:.3}}, {S(2) + .1:.2f});')
+        lab(DST[0], wp(*dp), t0 + .9, S(2) + .2, tc, dy=-46, cls="big")
+        lab(name.split(" &middot; ")[0], wp(*dp), t0 + 1.0, S(2) + .2, tc, dy=26, cls="rl")
+        sfx("pop", t0 + .9, .2)
     sfx("click-soft", t0, .18)
 J.append(f'tl.to("#alw", {{opacity:.5, duration:.3}}, {S(1):.2f});')
 
@@ -219,8 +228,8 @@ card("c_exp", "exp.jpg", "PINAN INTERCHANGE", "RAJGARH &middot; MANDAWAR KE LIYE
 V_HOT = (wp(27.575, 76.64), 2400)
 th = zoom(S(3) - .1, V_HOT, 1.0)
 J.append(f'tl.to("#night", {{opacity:.35, duration:.4}}, {S(3):.2f}); tl.to("#night", {{opacity:0, duration:.3}}, {S(4) - .4:.2f}); tl.to("#alw", {{opacity:0, duration:.3}}, {S(3):.2f});')
-H.append('<div class="rate" id="rate"><small>ALWAR SHEHAR &middot; AVERAGE LISTING RATE</small><b>&#8377;<em id="rv">0</em></b><span>PER SQ FT &middot; LAGBHAG</span></div>')
-show("#rate", S(3) + .1, wt(3, "Log") + .1, "{opacity:0, y:-30}", 'opacity:1, y:0, duration:.35, ease:"power3.out"'); count("rv", 0, 3550, wt(3, "3,550") - .7, .9); sfx("ping", wt(3, "3,550"), .25)
+H.append('<div class="rate" id="rate"><small>ALWAR SHEHAR &middot; AVERAGE LISTING RATE</small><b>&#8377;<em id="rv">0</em></b><span>PER GAJ (SQ YARD) &middot; LAGBHAG</span></div>')
+show("#rate", S(3) + .1, wt(3, "Log") + .1, "{opacity:0, y:-30}", 'opacity:1, y:0, duration:.35, ease:"power3.out"'); count("rv", 0, 32000, wt(3, "32,000") - .7, .9); sfx("ping", wt(3, "32,000"), .25)
 def hot(gid, ways, t0, col="#FF5FD2"):
     SVG.append(f'<g id="{gid}" style="opacity:0">' + "".join(f'<path class="hw" pathLength="1" d="{pd([wp(*q) for q in pts])}" style="fill:none;stroke:{col};stroke-width:18;stroke-linecap:round;vector-effect:non-scaling-stroke;stroke-dasharray:1;stroke-dashoffset:1;filter:drop-shadow(0 0 14px {col})"/>' for pts in ways) + '</g>')
     J.append(f'tl.set("#{gid}", {{opacity:1}}, {t0:.2f}); tl.fromTo("#{gid} .hw", {{strokeDashoffset:1}}, {{strokeDashoffset:0, duration:.7, ease:"power2.out", immediateRender:false}}, {t0:.2f}); tl.to("#{gid}", {{opacity:0, duration:.3}}, {S(4) - .3:.2f});')
@@ -237,9 +246,9 @@ hot("hot_by", BY, wt(3, "Bypass") - .1, "#3FE0FF")
 lab("TIJARA ROAD", wp(27.66, 76.70), wt(3, "Tijara"), S(4) - .3, th, dy=0, cls="big pink")
 lab("ALWAR BYPASS", wp(27.512, 76.585), wt(3, "Bypass"), S(4) - .3, th, dy=0, cls="big")
 H.append('<div class="hl" id="hlist"><small>LOG YAHAN JA RAHE HAIN</small>'
-         '<div class="r" id="h1"><b>TIJARA ROAD &middot; TELCO CIRCLE</b><i>~&#8377;2,650/sq ft</i></div>'
+         '<div class="r" id="h1"><b>TIJARA ROAD &middot; TELCO CIRCLE</b><i>~&#8377;24,000/gaj</i></div>'
          '<div class="r" id="h2"><b>SHALIMAR NAGAR</b><i>UIT AUCTION</i></div>'
-         '<div class="r" id="h3"><b>ALWAR BYPASS ROAD</b><i>~&#8377;3,100/sq ft</i></div></div>')
+         '<div class="r" id="h3"><b>ALWAR BYPASS ROAD</b><i>~&#8377;28,000/gaj</i></div></div>')
 show("#hlist", wt(3, "Log") - .1, wt(3, "Kyun") - .1, "{opacity:0, y:-30}", 'opacity:1, y:0, duration:.3')
 for k_, w_ in (("h1", "Tijara"), ("h2", "Shalimar"), ("h3", "Bypass")):
     show("#" + k_, wt(3, w_) - .1, None, "{opacity:0, x:-40}", 'opacity:1, x:0, duration:.3, ease:"power3.out"'); sfx("click-soft", wt(3, w_), .2)
@@ -348,13 +357,14 @@ SVG.append('<g id="vg">')
 for i, q in enumerate(pick):
     x, y = wp(*q)
     SVG.append(f'<path class="vl" pathLength="1" d="M{x:.0f} {y:.0f} L{CW[0]:.0f} {CW[1]:.0f}" style="fill:none;stroke:#FFD36B;stroke-width:2;vector-effect:non-scaling-stroke;stroke-dasharray:1;stroke-dashoffset:1;opacity:.0"/>'
-               f'<circle class="vd" cx="{x:.0f}" cy="{y:.0f}" r="8" style="fill:#FFE9A8;opacity:0;filter:drop-shadow(0 0 6px #FFC42E)"/>')
+               f'<circle class="vd" cx="{x:.0f}" cy="{y:.0f}" r="8" style="fill:#FFE9A8;opacity:0;filter:drop-shadow(0 0 10px #FFC42E) drop-shadow(0 0 3px #fff)"/>')
 SVG.append('</g>')
 SVG.append(f'<circle id="mpb" cx="{CW[0]:.0f}" cy="{CW[1]:.0f}" r="{4 * PXKM:.0f}" style="fill:none;stroke:{CYAN};stroke-width:5;stroke-dasharray:14 10;vector-effect:non-scaling-stroke;opacity:0;filter:drop-shadow(0 0 8px {CYAN})"/>')
 t86 = wt(10, "86") - .3
 J.append(f'tl.fromTo("#cg", {{opacity:0}}, {{opacity:1, duration:.5, immediateRender:false}}, {t9 - .3:.2f});')
 J.append(f'document.querySelectorAll("#vg .vd").forEach((e,i)=>{{ tl.fromTo(e, {{opacity:0}}, {{opacity:1, duration:.12, immediateRender:false}}, {t86:.2f} + i*.018); }});')
-J.append(f'document.querySelectorAll("#vg .vl").forEach((e,i)=>{{ tl.fromTo(e, {{strokeDashoffset:1, opacity:.0}}, {{strokeDashoffset:0, opacity:.7, duration:.5, ease:"power2.in", immediateRender:false}}, {t86 + .4:.2f} + i*.018); }});')
+J.append(f'document.querySelectorAll("#vg .vl").forEach((e,i)=>{{ if(i%10) return; tl.fromTo(e, {{strokeDashoffset:1, opacity:0}}, {{strokeDashoffset:0, opacity:.55, duration:.6, ease:"power2.inOut", immediateRender:false}}, {t86 + .5:.2f} + i*.01); }});')
+J.append(f'tl.fromTo("#vg .vd", {{opacity:1}}, {{opacity:.45, duration:.35, yoyo:true, repeat:7, stagger:{{each:.004, from:"random"}}, ease:"sine.inOut", immediateRender:false}}, {t86 + 1.9:.2f});')
 J.append(f'tl.to("#cg", {{attr:{{r:{17 * PXKM:.0f}}}, duration:2.2, ease:"power2.out"}}, {t86 + .6:.2f});')
 J.append(f'tl.fromTo("#mpb", {{opacity:0, attr:{{r:{4 * PXKM:.0f}}}}}, {{opacity:1, attr:{{r:{17.5 * PXKM:.0f}}}, duration:2.0, ease:"power2.out", immediateRender:false}}, {t86 + .9:.2f});')
 H.append('<div class="stat one" id="g86"><div><b id="gn">0</b><span>GAON &middot; SHEHAR MEIN</span></div></div>'); show("#g86", t86, S(11) + .3, "{opacity:0, y:30}", "opacity:1, y:0, duration:.35"); count("gn", 0, 86, t86 + .05, 1.6)
@@ -372,7 +382,7 @@ sfx("sparkle", wt(11, "share"), .3)
 
 J.insert(0, cam_js())
 # ---------- captions ----------
-HI = ["NH-248A", "Delhi-Gurugram", "Sariska", "Tijara-Bhiwadi", "Rajgarh", "Behror", "Bharatpur", "Pinan", "Namo Bharat", "164 km", "22 station", "teesre phase", "58 tiger", "100 hectare", "Rundh Sonkhari", "doosre number", "1,800 acre", "Vande Bharat", "32 crore", "10 crore", "60 crore", "86 km", "Baroda Meo", "86 gaon", "aapka gaon", "3,550", "Tijara Road", "Telco Circle", "Shalimar Nagar", "Alwar Bypass", "Kyun?", "6,000 hectare", "Comment", "share", "real estate"]
+HI = ["NH-248A", "Delhi-Gurugram", "Sariska", "Tijara-Bhiwadi", "Rajgarh", "Behror", "Bharatpur", "Pinan", "Namo Bharat", "164 km", "22 station", "teesre phase", "58 tiger", "100 hectare", "Rundh Sonkhari", "doosre number", "1,800 acre", "Vande Bharat", "32 crore", "10 crore", "60 crore", "86 km", "Baroda Meo", "86 gaon", "aapka gaon", "32,000", "Tijara Road", "Telco Circle", "Shalimar Nagar", "Alwar Bypass", "Kyun?", "6,000 hectare", "Comment", "share", "real estate"]
 def hl(t):
     for h in sorted(HI, key=len, reverse=True):
         i = t.lower().find(h.lower())
