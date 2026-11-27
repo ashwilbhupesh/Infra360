@@ -1,326 +1,324 @@
 [
  {
   "s": 0.0,
-  "e": 4.61,
-  "t": "Rajasthan mein RIICO 30 se bhi zyada naye industrial parks lekar aa raha hai. Dekhte hain kaun-kaun se.",
+  "e": 4.41,
+  "t": "Rajasthan mein RIICO ke 30 se bhi zyada naye industrial areas aa rahe hain. Dekhte hain kaun-kaun se.",
   "parts": [
    {
     "s": 0.0,
-    "e": 3.51,
-    "t": "Rajasthan mein RIICO 30 se bhi zyada naye industrial parks lekar aa raha hai.",
-    "src": 0.21
+    "e": 2.734,
+    "t": "Rajasthan mein RIICO ke 30 se bhi zyada naye industrial areas aa rahe hain."
    },
    {
-    "s": 3.61,
-    "e": 4.61,
-    "t": "Dekhte hain kaun-kaun se.",
-    "src": 4.06
+    "s": 2.734,
+    "e": 4.41,
+    "t": "Dekhte hain kaun-kaun se."
    }
   ]
  },
  {
-  "s": 4.71,
-  "e": 9.1,
+  "s": 4.51,
+  "e": 8.9,
   "t": "Sabse upar, Bhiwadi mein Salarpur, Honda, Hero aur Maruti ke paas.",
   "parts": [
    {
-    "s": 4.71,
-    "e": 7.14,
+    "s": 4.51,
+    "e": 6.94,
     "t": "Sabse upar, Bhiwadi mein Salarpur,",
     "src": 5.06
    },
    {
-    "s": 7.24,
-    "e": 9.1,
+    "s": 7.04,
+    "e": 8.9,
     "t": "Honda, Hero aur Maruti ke paas.",
     "src": 7.49
    }
   ]
  },
  {
-  "s": 9.2,
-  "e": 11.84,
+  "s": 9.0,
+  "e": 11.64,
   "t": "Bikaner mein Gajner, ceramic industry ke liye.",
   "parts": [
    {
-    "s": 9.2,
-    "e": 10.37,
+    "s": 9.0,
+    "e": 10.17,
     "t": "Bikaner mein Gajner,",
     "src": 9.69
    },
    {
-    "s": 10.47,
-    "e": 11.84,
+    "s": 10.27,
+    "e": 11.64,
     "t": "ceramic industry ke liye.",
     "src": 11.14
    }
   ]
  },
  {
-  "s": 11.94,
-  "e": 14.72,
+  "s": 11.74,
+  "e": 14.52,
   "t": "Sikar mein Ganeshwar. Yeh sabse zyada demand mein hai.",
   "parts": [
    {
-    "s": 11.94,
-    "e": 13.07,
+    "s": 11.74,
+    "e": 12.87,
     "t": "Sikar mein Ganeshwar.",
     "src": 12.9
    },
    {
-    "s": 13.17,
-    "e": 14.72,
+    "s": 12.97,
+    "e": 14.52,
     "t": "Yeh sabse zyada demand mein hai.",
     "src": 14.39
    }
   ]
  },
  {
-  "s": 14.82,
-  "e": 18.32,
+  "s": 14.62,
+  "e": 18.12,
   "t": "Alwar mein Rundh Sonkhari, demand mein doosre number par.",
   "parts": [
    {
-    "s": 14.82,
-    "e": 16.89,
+    "s": 14.62,
+    "e": 16.69,
     "t": "Alwar mein Rundh Sonkhari,",
     "src": 16.2
    },
    {
-    "s": 16.99,
-    "e": 18.32,
+    "s": 16.79,
+    "e": 18.12,
     "t": "demand mein doosre number par.",
     "src": 18.77
    }
   ]
  },
  {
-  "s": 18.42,
-  "e": 33.82,
+  "s": 18.22,
+  "e": 33.62,
   "t": "Jaipur mein Bichoon, Phulera freight corridor ke paas. Kunjbiharipura, Bagru ke paas, auto aur heavy engineering ke liye. Phagi mein Devnagar, jo abhi ban raha hai. Tonk Road par naya Fintech Park, airport ke bilkul paas. Aur Hukkan, Jaipur-Kota highway par, demand mein teesre number par.",
   "parts": [
    {
-    "s": 18.42,
-    "e": 19.57,
+    "s": 18.22,
+    "e": 19.37,
     "t": "Jaipur mein Bichoon,",
     "src": 20.11
    },
    {
-    "s": 19.67,
-    "e": 21.4,
+    "s": 19.47,
+    "e": 21.2,
     "t": "Phulera freight corridor ke paas.",
     "src": 21.68
    },
    {
-    "s": 21.5,
-    "e": 23.27,
+    "s": 21.3,
+    "e": 23.07,
     "t": "Kunjbiharipura, Bagru ke paas, auto",
     "src": 23.97
    },
    {
-    "s": 23.37,
-    "e": 25.04,
+    "s": 23.17,
+    "e": 24.84,
     "t": "aur heavy engineering ke liye.",
     "src": 25.92
    },
    {
-    "s": 25.14,
-    "e": 26.33,
+    "s": 24.94,
+    "e": 26.13,
     "t": "Phagi mein Devnagar,",
     "src": 28.16
    },
    {
-    "s": 26.43,
-    "e": 27.38,
+    "s": 26.23,
+    "e": 27.18,
     "t": "jo abhi ban raha hai.",
     "src": 29.66
    },
    {
-    "s": 27.48,
-    "e": 29.17,
+    "s": 27.28,
+    "e": 28.97,
     "t": "Tonk Road par naya Fintech Park,",
     "src": 30.69
    },
    {
-    "s": 29.27,
-    "e": 30.62,
+    "s": 29.07,
+    "e": 30.42,
     "t": "airport ke bilkul paas.",
     "src": 32.59
    },
    {
-    "s": 30.72,
-    "e": 31.37,
+    "s": 30.52,
+    "e": 31.17,
     "t": "Aur Hukkan,",
     "src": 34.27
    },
    {
-    "s": 31.47,
-    "e": 33.82,
+    "s": 31.27,
+    "e": 33.62,
     "t": "Jaipur-Kota highway par, demand mein teesre number par.",
     "src": 35.25
    }
   ]
  },
  {
-  "s": 33.92,
-  "e": 37.69,
+  "s": 33.72,
+  "e": 37.49,
   "t": "Tonk mein Chosla, Diggi ke paas, jahan plot allotment chal raha hai.",
   "parts": [
    {
-    "s": 33.92,
-    "e": 35.08,
+    "s": 33.72,
+    "e": 34.88,
     "t": "Tonk mein Chosla,",
     "src": 37.61
    },
    {
-    "s": 35.18,
-    "e": 37.69,
+    "s": 34.98,
+    "e": 37.49,
     "t": "Diggi ke paas, jahan plot allotment chal raha hai.",
     "src": 38.8
    }
   ]
  },
  {
-  "s": 37.79,
-  "e": 40.54,
+  "s": 37.59,
+  "e": 40.34,
   "t": "Jodhpur mein Boranada Extension aur Medical Device Park.",
   "parts": [
    {
-    "s": 37.79,
-    "e": 40.54,
+    "s": 37.59,
+    "e": 40.34,
     "t": "Jodhpur mein Boranada Extension aur Medical Device Park.",
     "src": 41.4
    }
   ]
  },
  {
-  "s": 40.64,
-  "e": 44.04,
+  "s": 40.44,
+  "e": 43.84,
   "t": "Bhilwara mein Rupaheli Textile Park, jahan allotment shuru ho chuka hai.",
   "parts": [
    {
-    "s": 40.64,
-    "e": 42.43,
+    "s": 40.44,
+    "e": 42.23,
     "t": "Bhilwara mein Rupaheli Textile Park,",
     "src": 44.24
    },
    {
-    "s": 42.53,
-    "e": 44.04,
+    "s": 42.33,
+    "e": 43.84,
     "t": "jahan allotment shuru ho chuka hai.",
     "src": 46.32
    }
   ]
  },
  {
-  "s": 44.14,
-  "e": 47.74,
+  "s": 43.94,
+  "e": 47.54,
   "t": "Balotra mein refinery ke paas Petro Zone, aur Borawas-Kalawa.",
   "parts": [
    {
-    "s": 44.14,
-    "e": 46.47,
+    "s": 43.94,
+    "e": 46.27,
     "t": "Balotra mein refinery ke paas Petro Zone,",
     "src": 48.04
    },
    {
-    "s": 46.57,
-    "e": 47.74,
+    "s": 46.37,
+    "e": 47.54,
     "t": "aur Borawas-Kalawa.",
     "src": 52.37
    }
   ]
  },
  {
-  "s": 47.84,
-  "e": 50.85,
+  "s": 47.64,
+  "e": 50.65,
   "t": "Chittorgarh mein Soniyana, glass aur ceramic ke liye.",
   "parts": [
    {
-    "s": 47.84,
-    "e": 49.49,
+    "s": 47.64,
+    "e": 49.29,
     "t": "Chittorgarh mein Soniyana,",
     "src": 53.68
    },
    {
-    "s": 49.59,
-    "e": 50.85,
+    "s": 49.39,
+    "e": 50.65,
     "t": "glass aur ceramic ke liye.",
     "src": 55.54
    }
   ]
  },
  {
-  "s": 50.95,
-  "e": 53.2,
+  "s": 50.75,
+  "e": 53.0,
   "t": "Aur sabse neeche, Kota mein Gundi Fatehpur.",
   "parts": [
    {
-    "s": 50.95,
-    "e": 53.2,
+    "s": 50.75,
+    "e": 53.0,
     "t": "Aur sabse neeche, Kota mein Gundi Fatehpur.",
     "src": 56.83
    }
   ]
  },
  {
-  "s": 53.3,
-  "e": 58.54,
+  "s": 53.1,
+  "e": 58.34,
   "t": "Real estate ka funda simple hai: jahan industry, wahan naukri, aur jahan naukri, wahan ghar aur plot ki demand.",
   "parts": [
    {
-    "s": 53.3,
-    "e": 54.79,
+    "s": 53.1,
+    "e": 54.59,
     "t": "Real estate ka funda simple hai:",
     "src": 59.32
    },
    {
-    "s": 54.89,
-    "e": 56.29,
+    "s": 54.69,
+    "e": 56.09,
     "t": "jahan industry, wahan naukri,",
     "src": 60.9
    },
    {
-    "s": 56.39,
-    "e": 58.54,
+    "s": 56.19,
+    "e": 58.34,
     "t": "aur jahan naukri, wahan ghar aur plot ki demand.",
     "src": 62.6
    }
   ]
  },
  {
-  "s": 58.64,
-  "e": 64.19,
+  "s": 58.44,
+  "e": 63.99,
   "t": "Agar aap bhi industry ya warehouse banwana chahte hain, to contact karein Empire Tech Global. Best quality, best price.",
   "parts": [
    {
-    "s": 58.64,
-    "e": 62.79,
+    "s": 58.44,
+    "e": 62.59,
     "t": "Agar aap bhi industry ya warehouse banwana chahte hain, to contact karein Empire Tech Global.",
     "src": 65.27
    },
    {
-    "s": 62.89,
-    "e": 64.19,
+    "s": 62.69,
+    "e": 63.99,
     "t": "Best quality, best price.",
     "src": 69.73
    }
   ]
  },
  {
-  "s": 64.29,
-  "e": 67.0,
+  "s": 64.09,
+  "e": 66.8,
   "t": "Aapke zile mein kaunsa industrial area aa raha hai? Comment kariye.",
   "parts": [
    {
-    "s": 64.29,
-    "e": 66.17,
+    "s": 64.09,
+    "e": 65.97,
     "t": "Aapke zile mein kaunsa industrial area aa raha hai?",
     "src": 71.03
    },
    {
-    "s": 66.27,
-    "e": 67.0,
+    "s": 66.07,
+    "e": 66.8,
     "t": "Comment kariye.",
     "src": 73.1
    }

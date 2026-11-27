@@ -480,8 +480,9 @@ for n, ph in enumerate(PH):
         J.append(f'tl.fromTo("#cp{ci}", {{opacity:0, scale:.88}}, {{opacity:1, scale:1, duration:.1}}, {a_:.2f}); tl.to("#cp{ci}", {{opacity:0, duration:.04}}, {b_ - .04:.2f});')
         ci += 1
 if os.path.exists(f"{P}/assets/face.mp4"):
-    H.append('<video id="face" class="clip" src="assets/face.mp4" data-start="0" data-duration="1.0" data-track-index="2" muted playsinline></video>')
-    J.append('tl.set("#face", {opacity:1}, 0); tl.to("#face", {opacity:0, scale:1.06, duration:.12}, .8);')
+    FD = round(PH[0]["parts"][0]["e"] + .15, 2)
+    H.append(f'<video id="face" class="clip" src="assets/face.mp4" data-start="0" data-duration="{FD + .3}" data-track-index="2" muted playsinline></video>')
+    J.append(f'tl.set("#face", {{opacity:1}}, 0); tl.to("#face", {{opacity:0, scale:1.06, duration:.3}}, {FD:.2f});')
 H.append('<div id="cred">Sources: RIICO MIS (June 2026), RIICO DAP 2025, Rising Rajasthan &middot; zones indicative, locations &amp; distances approximate (straight-line) &middot; roads/rail: Natural Earth &middot; Imagery: Sentinel-2 cloudless (EOX) &middot; photos: Wikimedia Commons (CC BY-SA) &amp; respective owners</div>')
 
 CSS = """@font-face{font-family:Anton;src:url(assets/fonts/anton.woff2)}@font-face{font-family:Mont;font-weight:700;src:url(assets/fonts/mont700.woff2)}@font-face{font-family:Mont;font-weight:800;src:url(assets/fonts/mont800.woff2)}@font-face{font-family:Mont;font-weight:900;src:url(assets/fonts/mont900.woff2)}
@@ -489,13 +490,13 @@ CSS = """@font-face{font-family:Anton;src:url(assets/fonts/anton.woff2)}@font-fa
 #root{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:Mont,sans-serif}.y{color:#111;background:#F2B23E;border-radius:6px;padding:0 6px}
 #world{position:absolute;inset:0;width:1080px;height:1920px}
 #dim{position:absolute;inset:0;background:#000;opacity:0;z-index:5;pointer-events:none}
-#face{position:absolute;inset:0;width:1080px;height:1920px;object-fit:cover;z-index:40}
+#face{position:absolute;inset:0;width:1080px;height:1920px;object-fit:cover;z-index:30}
 #cred{position:absolute;left:40px;right:40px;top:1660px;text-align:center;font:700 17px Mont;color:rgba(255,255,255,.7);z-index:20;text-shadow:0 2px 6px #000}
 .ml{position:absolute;opacity:0;translate:-50% -50%;white-space:nowrap;z-index:8}
 .ml.sm{padding:4px 10px;border-radius:4px;background:rgba(10,10,12,.85);border:1px solid #3FE0FF;color:#fff;font:800 20px Mont;letter-spacing:.06em}
 .ml.big{padding:10px 24px;border-radius:4px;background:#FFB020;color:#111;font:400 54px/1 Anton;letter-spacing:.04em;box-shadow:0 10px 30px rgba(0,0,0,.55)}
 .ml.big.soon{background:#FF7A45;color:#111}
-#hook{position:absolute;left:50px;right:50px;top:110px;z-index:16;text-align:center;padding:22px 20px;border-radius:8px;border:1.5px solid #C9A24A;background:linear-gradient(135deg,rgba(14,12,9,.9),rgba(34,27,18,.9))}
+#hook{position:absolute;left:50px;right:50px;top:110px;z-index:32;text-align:center;padding:22px 20px;border-radius:8px;border:1.5px solid #C9A24A;background:linear-gradient(135deg,rgba(14,12,9,.9),rgba(34,27,18,.9))}
 #hook small{display:block;font:700 30px Mont;letter-spacing:.3em;color:#F3E6C8}#hook b{display:block;margin-top:8px;font:400 92px/1 Anton;background:linear-gradient(180deg,#F7E3A8,#C9A24A);-webkit-background-clip:text;color:transparent}
 #hook span{display:inline-block;margin-top:14px;padding:8px 22px;border-radius:4px;background:#C9A24A;color:#111;font:900 30px Mont;letter-spacing:.14em}
 #ns{position:absolute;right:40px;top:520px;opacity:0;z-index:12;display:flex;flex-direction:column;align-items:center;gap:8px}#ns b{padding:6px 14px;border-radius:4px;background:rgba(10,10,12,.85);border:1px solid #3FE0FF;color:#3FE0FF;font:800 22px Mont;letter-spacing:.2em}
