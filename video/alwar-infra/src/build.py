@@ -72,11 +72,20 @@ SVG.append(f'<path id="rajl" d="{RAJ}" style="fill:none;stroke:{GOLD};stroke-wid
 SVG.append(f'<path id="dimal" d="M-900000 -900000 H1100000 V1100000 H-900000 Z {AD}" fill="#02040a" fill-opacity=".62" fill-rule="evenodd" style="opacity:0"/>')
 SVG.append(f'<path id="night" d="M-900000 -900000 H1100000 V1100000 H-900000 Z" fill="#020615" style="opacity:0"/>')
 SVG.append(f'<path id="alw" d="{AD}" style="fill:{BLUE};fill-opacity:0;stroke:{CYAN};stroke-width:5;stroke-linejoin:round;vector-effect:non-scaling-stroke;filter:drop-shadow(0 0 10px {CYAN});opacity:0"/>')
+TEH = json.load(open("tehsils.json")); TNAME = {"Lachhmangarh": "LAXMANGARH"}
+SVG.append('<g id="teh">')
+for nm, v in TEH.items():
+    d_ = " ".join(pd([wp(*q) for q in rr], True) for rr in v["rings"])
+    SVG.append(f'<path class="th" id="th_{nm}" d="{d_}" style="fill:#FFD400;fill-opacity:0;stroke:#fff;stroke-width:2;stroke-dasharray:6 5;stroke-opacity:.55;vector-effect:non-scaling-stroke"/>')
+SVG.append('</g>')
+RAIL = json.load(open("rail.json"))["elements"]
+SVG.append('<g id="rail" style="opacity:0">' + "".join(f'<path class="rw" pathLength="1" d="{pd([wp(p_["lat"], p_["lon"]) for p_ in w["geometry"]])}" style="fill:none;stroke:#fff;stroke-width:5;vector-effect:non-scaling-stroke;stroke-dasharray:1;stroke-dashoffset:1;filter:drop-shadow(0 0 5px #fff)"/>' for w in RAIL) + '</g>')
+SVG.append('<g id="tnames" style="opacity:0">' + "".join(f'<text class="tnm" x="{wp(*v["c"])[0]:.0f}" y="{wp(*v["c"])[1]:.0f}" text-anchor="middle" style="font:900 190px Mont;fill:#fff;stroke:#06101c;stroke-width:46px;paint-order:stroke fill;letter-spacing:10px;opacity:0">{TNAME.get(nm, nm.upper())}</text>' for nm, v in TEH.items()) + '</g>')
 
 # ---------- camera (van Wijk smooth zoom-pan) ----------
 V_SPACE = (wp(24.5, 76.0), 420000); V_RAJ = (wp(26.4, 74.2), 62000)
 V_DIST = (wp(27.45, 76.62), 9600); V_CITY = (wp(27.53, 76.63), 5200)
-INIT = V_SPACE; CAMS = [(0, 0, INIT[0], INIT[1])]
+INIT = (CW, 2300); CAMS = [(0, 0, INIT[0], INIT[1])]
 def vwS(c0, w0, c1, w1, rho=1.3):
     d1 = math.hypot(c1[0] - c0[0], c1[1] - c0[1])
     if d1 < 1e-3: return abs(math.log(w1 / w0)) / rho
@@ -132,13 +141,26 @@ def mark(p, t, until, k):
     J.append(f'document.querySelectorAll(".wv_{k}").forEach((e,i)=>{{ tl.fromTo(e, {{attr:{{r:0}}, opacity:.9}}, {{attr:{{r:{w / 14:.0f}}}, opacity:0, duration:1.4, ease:"power1.out", repeat:{max(0, int((until - t) / 1.4) - 1)}, immediateRender:false}}, {t:.2f} + i*.45); }});')
 
 # ---------- 0 HOOK: space -> Rajasthan -> Alwar ----------
-ta = zoom(.1, V_DIST, 2.7)
+ta = zoom(.9, V_DIST, 1.9)
 J.append(f'tl.set("#dimal", {{opacity:0}}, 0); tl.to("#dimal", {{opacity:1, duration:.5}}, {ta - .5:.2f}); tl.to("#rajl", {{opacity:0, duration:.4}}, {ta - .4:.2f});')
 J.append(f'tl.fromTo("#alw", {{opacity:0}}, {{opacity:1, duration:.4, immediateRender:false}}, {ta - .6:.2f}); tl.fromTo("#alw", {{fillOpacity:0}}, {{fillOpacity:.22, duration:.25, yoyo:true, repeat:1, immediateRender:false}}, {ta - .2:.2f});')
 H.append('<div id="cover"><div class="c1">ALWAR KA</div><div class="c2">REAL ESTATE</div><div class="c3">INFRA &middot; ROADS &middot; RAIL &middot; 86 GAON</div></div>')
 J.append(f'tl.set("#cover", {{opacity:1}}, 0); tl.fromTo("#cover", {{scale:1}}, {{scale:1.05, duration:{S(1) - .2:.2f}, ease:"none"}}, 0); tl.to("#cover", {{opacity:0, y:-40, duration:.3}}, {S(1) - .3:.2f});')
 sfx("impact-bass-1", 0, .4); sfx("riser", .3, .25)
-lab("ALWAR", CW, ta - .2, S(1) + .6, ta, dy=0, cls="city")
+lab("ALWAR SHEHAR", CW, .25, .95, 0, dy=330, cls="tg hi")
+J.append(f'tl.set("#tnames", {{opacity:1}}, {ta - .3:.2f});')
+J.append(f'document.querySelectorAll(".tnm").forEach((e,i)=>{{ tl.fromTo(e, {{opacity:0}}, {{opacity:1, duration:.25, immediateRender:false}}, {ta - .3:.2f} + i*.12); }});')
+J.append(f'tl.fromTo(".th", {{fillOpacity:0}}, {{fillOpacity:.18, duration:.2, yoyo:true, repeat:1, stagger:.12, immediateRender:false}}, {ta - .3:.2f});')
+tr_ = ta + .9
+J.append(f'tl.set("#rail", {{opacity:1}}, {tr_:.2f}); tl.fromTo("#rail .rw", {{strokeDashoffset:1}}, {{strokeDashoffset:0, duration:.9, ease:"power1.inOut", immediateRender:false}}, {tr_:.2f}); tl.to("#rail .rw", {{strokeWidth:3, opacity:.6, duration:.4}}, {wt(1, "NH-248A") - .2:.2f});')
+lab("&#128646; RAIL: DELHI&ndash;MUMBAI LINE", wp(27.76, 76.50), tr_ + .3, wt(1, "NH-248A"), ta, dy=0, cls="rl white")
+lab("&#128646; BANDIKUI&ndash;BHARATPUR", wp(27.12, 76.95), tr_ + .5, wt(1, "NH-248A"), ta, dy=0, cls="rl white")
+J.append(f'tl.to(".tnm", {{opacity:.55, duration:.3}}, {wt(1, "NH-248A") - .2:.2f});')
+def shade(nm, t, until):
+    J.append(f'tl.fromTo("#th_{nm}", {{fillOpacity:0}}, {{fillOpacity:.42, duration:.3, immediateRender:false}}, {t:.2f}); tl.to("#th_{nm}", {{fillOpacity:0, duration:.3}}, {until - .3:.2f});')
+    J.append(f'tl.fromTo("#tnames text:nth-child({list(TEH).index(nm) + 1})", {{fill:"#fff"}}, {{fill:"#FFD400", duration:.2, immediateRender:false}}, {t:.2f}); tl.to("#tnames text:nth-child({list(TEH).index(nm) + 1})", {{fill:"#fff", duration:.2}}, {until - .2:.2f});')
+def names(on, t): J.append(f'tl.to("#tnames", {{opacity:{1 if on else 0}, duration:.3}}, {t:.2f});')
+shade("Thanagazi", wt(1, "Sariska") - .1, wt(1, "Uttar")); shade("Rajgarh", wt(1, "Rajgarh") - .1, wt(1, "Rajgarh") + 1.8)
 
 # ---------- 1 ROADS radiating out ----------
 tc = zoom(S(1) - .1, (wp(27.55, 76.66), 9000), 1.0)
@@ -190,7 +212,7 @@ lab("DELHI&ndash;MUMBAI EXPRESSWAY", wp(27.62, 76.98), td + .4, S(3) + .2, te, d
 pts_all = [(p["lat"], p["lon"]) for w in DME for p in w["geometry"]]
 pin = min(pts_all, key=lambda q: km(q, (27.268, 76.751)))
 tp = wt(2, "Pinan")
-mark(wp(*pin), tp, S(3) + .2, "mk_pin"); lab("PINAN CUT", wp(*pin), tp + .1, S(3) + .2, te, dy=-50, cls="big"); sfx("pop", tp, .3)
+shade("Reni", tp - .1, S(3)); mark(wp(*pin), tp, S(3) + .2, "mk_pin"); lab("PINAN CUT", wp(*pin), tp + .1, S(3) + .2, te, dy=-50, cls="big"); sfx("pop", tp, .3)
 card("c_exp", "exp.jpg", "PINAN INTERCHANGE", "RAJGARH &middot; MANDAWAR KE LIYE", tp + .5, S(3) + .1, top=860, h=380)
 
 # ---------- 3 RRTS Delhi -> Alwar ----------
@@ -221,6 +243,8 @@ card("c_rr", "namo_delhi.jpg", "NAMO BHARAT &middot; DELHI&ndash;ALWAR", "APPROV
 sfx("whoosh", t1, .25)
 
 # ---------- 4 SARISKA tigers + biological park ----------
+names(False, S(3) - .2); names(True, S(8) - .2); names(False, S(9) - .2)
+shade("Thanagazi", S(4), wt(4, "biological")); shade("Alwar", wt(4, "biological"), S(5))
 V_SAR = (wp(27.42, 76.50), 4600)
 tsz = zoom(S(4) - .1, V_SAR, 1.0)
 J.append(f'tl.to("#dimal", {{opacity:1, duration:.4}}, {S(4):.2f});')
@@ -237,7 +261,7 @@ V_IND = (wp(27.40, 76.84), 5600)
 ti = zoom(S(5) - .1, V_IND, 1.0)
 RU = wp(27.24, 77.02); MI = wp(27.5217, 76.6842)
 tru = wt(5, "Rundh"); tmi = wt(5, "Matsya")
-mark(RU, tru, S(6) - .1, "mk_ru"); lab("RUNDH SONKHARI", RU, tru, S(6) - .1, ti, dy=-58, cls="big")
+shade("Kathumar", tru - .1, tmi); shade("Ramgarh", tmi - .1, S(6) - .1); mark(RU, tru, S(6) - .1, "mk_ru"); lab("RUNDH SONKHARI", RU, tru, S(6) - .1, ti, dy=-58, cls="big")
 lab("#2 DEMAND &middot; 40 PLOT", RU, tru + .4, S(6) - .1, ti, dy=52, cls="hot")
 mark(MI, tmi, S(6) - .1, "mk_mi"); lab("MATSYA INDUSTRIAL AREA", MI, tmi, S(6) - .1, ti, dy=-58, cls="big")
 lab("1,800+ ACRE", MI, tmi + .3, S(6) - .1, ti, dy=52, cls="hot")
@@ -272,7 +296,7 @@ SVG.append(f'<path id="lnk" pathLength="1" d="{pd([wp(*q) for q in cpts])}" styl
 draw("#lnk", wt(8, "Paniyala"), 1.4); hide("#lnk", S(9) - .2)
 lab("PANIYALA", wp(*PA), wt(8, "Paniyala"), S(9) - .1, tl8, dy=-44, cls="tg")
 lab("86 KM GREENFIELD LINK", wp(*cpts[15]), wt(8, "86"), S(9) - .1, tl8, dy=-60, cls="big green")
-mark(wp(*BM), wt(8, "Baroda"), S(9) - .1, "mk_bm"); lab("BARODA MEO CUT", wp(*BM), wt(8, "Baroda"), S(9) - .1, tl8, dy=-50, cls="big")
+shade("Lachhmangarh", wt(8, "Baroda") - .1, S(9)); mark(wp(*BM), wt(8, "Baroda"), S(9) - .1, "mk_bm"); lab("BARODA MEO CUT", wp(*BM), wt(8, "Baroda"), S(9) - .1, tl8, dy=-50, cls="big")
 H.append('<div class="ind" id="ind8">Route indicative</div>'); show("#ind8", wt(8, "86"), S(9) - .1, "{opacity:0}", "opacity:1, duration:.3")
 
 # ---------- 9 RATES + HOT AREAS + WHY ----------
@@ -290,6 +314,7 @@ for w in RD:
     pts = [(p["lat"], p["lon"]) for p in w["geometry"]]; mid = pts[len(pts) // 2]
     b = (math.degrees(math.atan2((mid[1] - ALW[1]) * 98.6, (mid[0] - ALW[0]) * 111)) + 360) % 360
     if km(mid, ALW) < 17 and (b < 90 or b > 300): tj.append(pts)
+shade("Alwar", wt(9, "Tijara") - .1, S(10) - .2)
 hot("hot_tj", tj, wt(9, "Tijara"))
 BY = [[(p["lat"], p["lon"]) for p in w["geometry"]] for w in json.load(open("byp.json"))["elements"]]
 hot("hot_by", BY, wt(9, "Bypass") - .1, "#3FE0FF")
@@ -384,7 +409,7 @@ CSS = """@font-face{font-family:Anton;src:url(assets/fonts/anton.woff2)}@font-fa
 .ml.tg{padding:5px 12px;border-radius:4px;background:rgba(6,10,18,.88);border:1.5px solid #3FE0FF;color:#fff;font:800 24px Mont;letter-spacing:.06em}
 .ml.tg.hi{background:#3FE0FF;color:#06101c}
 .ml.rl{padding:8px 16px;border-radius:5px;background:#FFC42E;color:#111;font:900 30px Mont;letter-spacing:.04em;box-shadow:0 6px 16px rgba(0,0,0,.6)}
-.ml.rl.blue{background:#2F8CFF;color:#fff}.ml.rl.green{background:#3CE65A}
+.ml.rl.blue{background:#2F8CFF;color:#fff}.ml.rl.white{background:#fff;color:#06101c}.ml.rl.green{background:#3CE65A}
 .ml.big{padding:10px 22px;border-radius:4px;background:#fff;color:#06101c;font:400 50px/1 Anton;letter-spacing:.04em;box-shadow:0 10px 30px rgba(0,0,0,.6)}.ml.big.green{background:#3CE65A}.ml.big.pink{background:#FF5FD2}
 .ml.hot{padding:8px 18px;border-radius:6px;background:linear-gradient(90deg,#FF7A45,#FFB020);color:#111;font:900 28px Mont;box-shadow:0 0 24px rgba(255,150,40,.55)}
 .ml.city{font:400 120px/1 Anton;color:#fff;letter-spacing:.06em;-webkit-text-stroke:3px #06101c;paint-order:stroke fill;text-shadow:0 0 30px rgba(63,224,255,.8)}
