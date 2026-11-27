@@ -5,7 +5,7 @@ LINES = [
     "Chaliye, Kota ka real estate samajhte hain.",
     "Kota se chaaron taraf highways nikalte hain. NH-52 ek taraf Bundi hote hue Jaipur, doosri taraf Jhalawar. NH-27 Baran aur Chittorgarh ki taraf, aur Rawatbhata, Sangod aur Itawa ki taraf state highways.",
     "Delhi-Mumbai Expressway Kota zile se guzarta hai, aur Mukundra Hills mein tiger reserve ke neeche 4.9 km ka 8-lane tunnel ban raha hai.",
-    "Kota shehar mein average listing rate lagbhag 4,600 rupaye per square foot hai. Log ab Kunhari, Talwandi aur Baran Road ki taraf ja rahe hain. Kyun? Kyunki naya airport Bundi road ki taraf hai, aur coaching ke students wapas aa rahe hain.",
+    "Kota shehar mein average listing rate lagbhag 41,000 rupaye per gaj hai. Log ab Kunhari, Talwandi aur Baran Road ki taraf ja rahe hain. Kyun? Kyunki naya airport Bundi road ki taraf hai, aur coaching ke students wapas aa rahe hain.",
     "Shambhupura mein 1,507 crore ka naya greenfield airport ban raha hai, 440 hectare mein, aur target October 2027 hai.",
     "Coaching mein 2026-27 ke admissions 20 se 30 percent badhe hain, matlab hostel aur kiraye ki demand wapas.",
     "Chambal Riverfront par 26 ghat hain, aur Mukundra Hills tiger reserve aur Garadia Mahadev tourism badha rahe hain.",
@@ -149,10 +149,10 @@ def teh_of(p):
     for k, v in TEH.items():
         if any(pip(p, r) for r in v["rings"]): return k
     return None
-RD = json.load(open("nh.json"))["elements"]
-def ways(ref, sec, rmax, near_ok=False):
+RD = json.load(open("nh.json"))["elements"]; RDW = json.load(open("nhw.json"))["elements"]
+def ways(ref, sec, rmax, near_ok=False, src=None):
     out = []
-    for w in RD:
+    for w in (src or RD):
         if ref not in w["tags"].get("ref", "").split(";"): continue
         pts = [(p["lat"], p["lon"]) for p in w["geometry"]]
         mid = pts[len(pts) // 2]; dk = km(mid, ALW)
@@ -186,27 +186,37 @@ def shade(nm, t, until, op=.42):
 def names(on, t): J.append(f'tl.to("#tnames", {{opacity:{1 if on else 0}, duration:.3}}, {t:.2f});')
 
 # ---------- 1 ROADS ----------
-tc = zoom(S(1) - .1, (wp(25.12, 75.95), 11500), 1.0)
+tc = zoom(S(1) - .1, (wp(24.88, 75.95), 12500), 1.2)
 RMAX = 80
-GROUPS = [("n", "NH52", lambda b: b > 290 or b < 20, "NH-52 &middot; BUNDI &rarr; JAIPUR", wt(1, "Bundi"), True),
-          ("s", "NH52", lambda b: 110 < b < 200, "NH-52 &middot; JHALAWAR", wt(1, "Jhalawar"), False),
-          ("e", "NH27", lambda b: 50 < b < 130, "NH-27 &middot; BARAN", wt(1, "Baran"), True),
-          ("w", "NH27", lambda b: 200 < b < 300, "NH-27 &middot; CHITTORGARH", wt(1, "Chittorgarh"), False),
-          ("sw", "SH33", lambda b: 180 < b < 260, "SH-33 &middot; RAWATBHATA", wt(1, "Rawatbhata"), False),
-          ("se", "SH51", lambda b: 90 < b < 170, "SH-51 &middot; SANGOD", wt(1, "Sangod"), False),
-          ("ne", "SH70", lambda b: 30 < b < 110, "SH-70 &middot; DIGOD &rarr; ITAWA", wt(1, "Itawa"), False)]
+DEST = {"n": ("BUNDI", TOWN["Bundi"]), "s": ("JHALAWAR", TOWN["Jhalawar"]), "e": ("BARAN", TOWN["Baran"]), "w": ("CHITTORGARH", TOWN["Chittorgarh"]),
+        "sw": ("RAWATBHATA", TOWN["Rawatbhata"]), "se": ("SANGOD", TOWN["Sangod"]), "ne": ("ITAWA", TOWN["Itawa, Kota"])}
+GROUPS = [("n", "NH52", lambda b: b > 290 or b < 20, "NH-52 &middot; JAIPUR TAK", wt(1, "Bundi"), True),
+          ("s", "NH52", lambda b: 110 < b < 200, "NH-52", wt(1, "Jhalawar"), False),
+          ("e", "NH27", lambda b: 50 < b < 130, "NH-27", wt(1, "Baran"), True),
+          ("w", "NH27", lambda b: 200 < b < 300, "NH-27", wt(1, "Chittorgarh"), False),
+          ("sw", "SH33", lambda b: 180 < b < 260, "SH-33", wt(1, "Rawatbhata"), False),
+          ("se", "SH51", lambda b: 90 < b < 170, "SH-51", wt(1, "Sangod"), False),
+          ("ne", "SH70", lambda b: 30 < b < 110, "SH-70", wt(1, "Itawa"), False)]
 for g, ref, sec, name, t0, nk in GROUPS:
-    segs = ways(ref, sec, RMAX, nk)
-    far, farp = 0, None
-    for dk, pts in segs:
-        for q in pts:
-            if RMAX > km(q, ALW) > far: far, farp = km(q, ALW), q
-    SVG.append(f'<g id="rd_{g}" style="opacity:0">' + "".join(f'<path class="rd" pathLength="1" d="{pd([wp(*q) for q in pts])}" style="fill:none;stroke:{GOLD};stroke-width:16;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke;stroke-dasharray:1;stroke-dashoffset:1;filter:drop-shadow(0 0 14px {GOLD}) drop-shadow(0 0 4px #fff)" data-d="{dk:.1f}"/>' for dk, pts in segs) + '</g>')
+    dn, dp = DEST[g]; rmax = min(km(dp, ALW) + 4, 100)
+    segs = ways(ref, sec, rmax, nk, RDW if ref in ("NH52", "NH27") else None)
+    if g == "w" and not segs: segs = ways(ref, sec, rmax, nk)
+    SVG.append(f'<g id="rd_{g}" style="opacity:0">' + "".join(f'<path class="rd" pathLength="1" d="{pd([wp(*q) for q in pts])}" style="fill:none;stroke:{GOLD};stroke-width:14;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke;stroke-dasharray:1;stroke-dashoffset:1;filter:drop-shadow(0 0 12px {GOLD}) drop-shadow(0 0 4px #fff)" data-d="{dk:.1f}"/>' for dk, pts in segs) + '</g>')
     t0 = max(t0 - .15, tc)
-    J.append(f'tl.set("#rd_{g}", {{opacity:1}}, {t0:.2f}); document.querySelectorAll("#rd_{g} .rd").forEach(e=>{{ const d=+e.dataset.d; tl.fromTo(e, {{strokeDashoffset:1}}, {{strokeDashoffset:0, duration:.35, ease:"none", immediateRender:false}}, {t0:.2f} + d/{RMAX}*1.0); }});')
+    J.append(f'tl.set("#rd_{g}", {{opacity:1}}, {t0:.2f}); document.querySelectorAll("#rd_{g} .rd").forEach(e=>{{ const d=+e.dataset.d; tl.fromTo(e, {{strokeDashoffset:1}}, {{strokeDashoffset:0, duration:.3, ease:"none", immediateRender:false}}, {t0:.2f} + d/{rmax:.0f}*.9); }});')
     J.append(f'tl.to("#rd_{g} .rd", {{strokeWidth:6, opacity:.75, duration:.4}}, {S(2) + .3:.2f}); tl.to("#rd_{g}", {{opacity:0, duration:.4}}, {S(3) - .2:.2f});')
-    if farp: lab(name, wp(*farp), t0 + 1.0, S(2) + .2, tc, dy=-34, cls="rl")
-    sfx("click-soft", t0, .18)
+    if km(dp, ALW) > 100:
+        far = max((q for _, pts in segs for q in pts if km(q, ALW) < 100), key=lambda q: km(q, ALW))
+        bb = (math.degrees(math.atan2((dp[1] - ALW[1]) * 100.4, (dp[0] - ALW[0]) * 111)) + 360) % 360
+        dn = dn + " " + ["&uarr;", "&nearr;", "&rarr;", "&searr;", "&darr;", "&swarr;", "&larr;", "&nwarr;"][int((bb + 22.5) // 45) % 8]; dp = far
+    # destination highlight: glowing town ring + name
+    x_, y_ = wp(*dp)
+    SVG.append(f'<g id="ds_{g}" style="opacity:0"><circle cx="{x_:.0f}" cy="{y_:.0f}" r="{4.5 * PXKM:.0f}" style="fill:#FFD400;fill-opacity:.35;stroke:#FFD400;stroke-width:5;vector-effect:non-scaling-stroke;filter:drop-shadow(0 0 14px #FFD400)"/></g>')
+    J.append(f'tl.fromTo("#ds_{g}", {{opacity:0, scale:.3, transformOrigin:"{x_:.0f}px {y_:.0f}px"}}, {{opacity:1, scale:1, duration:.35, ease:"back.out(2)", immediateRender:false}}, {t0 + .9:.2f}); tl.to("#ds_{g}", {{opacity:0, duration:.3}}, {S(2) + .1:.2f});')
+    lab(f"{dn}", wp(*dp), t0 + .9, S(2) + .2, tc, dy=-46, cls="big")
+    lab(name, wp(*dp), t0 + 1.0, S(2) + .2, tc, dy=26, cls="rl")
+    sfx("click-soft", t0, .18); sfx("pop", t0 + .9, .2)
+card("c_br", "br.jpg", "CHAMBAL CABLE BRIDGE", "NH-27 &middot; KOTA BYPASS", wt(1, "NH-27") - .1, wt(1, "Rawatbhata") - .1, top=800, tag="Kota", h=460)
 shade("Sangod", wt(1, "Sangod") - .1, wt(1, "Sangod") + 1.6); shade("Digod", wt(1, "Itawa") - .1, S(2) - .1)
 J.append(f'tl.to("#alw", {{opacity:.5, duration:.3}}, {S(1):.2f});')
 
@@ -234,8 +244,8 @@ card("c_exp", "exp.jpg", "DELHI&ndash;MUMBAI EXPRESSWAY", "KOTA ZILE SE", wt(2, 
 V_HOT = (wp(25.19, 75.87), 2700)
 th = zoom(S(3) - .1, V_HOT, 1.0)
 names(False, S(3) - .2); names(True, S(8) - .2); names(False, S(9) - .2)
-H.append('<div class="rate" id="rate"><small>KOTA SHEHAR &middot; AVERAGE LISTING RATE</small><b>&#8377;<em id="rv">0</em></b><span>PER SQ FT &middot; LAGBHAG</span></div>')
-show("#rate", S(3) + .1, wt(3, "Log") + .1, "{opacity:0, y:-30}", 'opacity:1, y:0, duration:.35, ease:"power3.out"'); count("rv", 0, 4600, wt(3, "4,600") - .7, .9); sfx("ping", wt(3, "4,600"), .25)
+H.append('<div class="rate" id="rate"><small>KOTA SHEHAR &middot; AVERAGE LISTING RATE</small><b>&#8377;<em id="rv">0</em></b><span>PER GAJ (SQ YARD) &middot; LAGBHAG</span></div>')
+show("#rate", S(3) + .1, wt(3, "Log") + .1, "{opacity:0, y:-30}", 'opacity:1, y:0, duration:.35, ease:"power3.out"'); count("rv", 0, 41000, wt(3, "41,000") - .7, .9); sfx("ping", wt(3, "41,000"), .25)
 def hot(gid, ws, t0, until, col="#FF5FD2"):
     SVG.append(f'<g id="{gid}" style="opacity:0">' + "".join(f'<path class="hw" pathLength="1" d="{pd([wp(*q) for q in pts])}" style="fill:none;stroke:{col};stroke-width:18;stroke-linecap:round;vector-effect:non-scaling-stroke;stroke-dasharray:1;stroke-dashoffset:1;filter:drop-shadow(0 0 14px {col})"/>' for pts in ws) + '</g>')
     J.append(f'tl.set("#{gid}", {{opacity:1}}, {t0:.2f}); tl.fromTo("#{gid} .hw", {{strokeDashoffset:1}}, {{strokeDashoffset:0, duration:.7, ease:"power2.out", immediateRender:false}}, {t0:.2f}); tl.to("#{gid}", {{opacity:0, duration:.3}}, {until - .3:.2f});')
@@ -245,8 +255,8 @@ mark(wp(*TW), wt(3, "Talwandi"), S(4) - .1, "mk_tw"); lab("TALWANDI", wp(*TW), w
 hot("hot_br", [p for _, p in ways("NH27", lambda b: 50 < b < 130, 14, True)], wt(3, "Baran") - .1, S(4), "#3FE0FF")
 lab("BARAN ROAD", wp(25.12, 75.97), wt(3, "Baran"), S(4) - .1, th, dy=0, cls="big")
 H.append('<div class="hl" id="hlist"><small>LOG YAHAN JA RAHE HAIN</small>'
-         '<div class="r" id="h1"><b>KUNHARI</b><i>~&#8377;3,355/sq ft</i></div>'
-         '<div class="r" id="h2"><b>TALWANDI</b><i>~&#8377;4,500/sq ft</i></div>'
+         '<div class="r" id="h1"><b>KUNHARI</b><i>~&#8377;30,000/gaj</i></div>'
+         '<div class="r" id="h2"><b>TALWANDI</b><i>~&#8377;40,500/gaj</i></div>'
          '<div class="r" id="h3"><b>BARAN ROAD</b><i>HOT ADDRESS</i></div></div>')
 show("#hlist", wt(3, "Log") - .1, wt(3, "Kyun") - .1, "{opacity:0, y:-30}", 'opacity:1, y:0, duration:.3')
 for k_, w_ in (("h1", "Kunhari"), ("h2", "Talwandi"), ("h3", "Baran")):
@@ -268,6 +278,7 @@ lab("&#9992; SHAMBHUPURA AIRPORT", wp(*AP), tap, S(5) - .1, tap, dy=-130, cls="b
 H.append('<div class="stat" id="aps"><div><b>&#8377;<em id="apc">0</em></b><span>CRORE</span></div><div><b id="aph">0</b><span>HECTARE</span></div></div>')
 show("#aps", wt(4, "1,507") - .2, S(5) - .1, "{opacity:0, y:30}", "opacity:1, y:0, duration:.35"); count("apc", 0, 1507, wt(4, "1,507")); count("aph", 0, 440, wt(4, "440"))
 H.append('<div class="mp" id="apt" style="top:470px">TARGET: OCTOBER 2027</div>'); show("#apt", wt(4, "target") - .1, S(5) - .1, "{opacity:0, scale:1.4}", 'opacity:1, scale:1, duration:.3, ease:"back.out(2)"')
+card("c_ap", "ap.jpg", "KOTA&ndash;BUNDI AIRPORT", "SHAMBHUPURA &middot; GREENFIELD", wt(4, "greenfield") - .1, S(5) - .05, top=880, tag="Proposed design (render)", h=330)
 H.append('<div class="ind" id="ind4">Runway graphic indicative &middot; foundation stone: 7 Mar 2026</div>'); show("#ind4", tap, S(5) - .1, "{opacity:0}", "opacity:1, duration:.3")
 sfx("whoosh", tap, .25); sfx("impact-bass-1", wt(4, "target"), .25)
 
@@ -279,6 +290,7 @@ for i_, (nm_, p_) in enumerate((("KUNHARI &middot; LANDMARK CITY", KU), ("TALWAN
 H.append('<div class="stat one" id="cos"><div><b>+<em id="cov">0</em>%</b><span>ADMISSIONS 2026&ndash;27</span></div></div>')
 show("#cos", wt(5, "20") - .2, S(6) - .1, "{opacity:0, y:30}", "opacity:1, y:0, duration:.35"); count("cov", 0, 30, wt(5, "20"), 1.0)
 H.append('<div class="mp" id="cod" style="top:520px">HOSTEL &middot; PG &middot; KIRAYA DEMAND WAPAS</div>'); show("#cod", wt(5, "hostel") - .1, S(6) - .1, "{opacity:0, y:-20}", "opacity:1, y:0, duration:.3")
+card("c_cp", "cp.jpg", "KOTA COACHING HUB", "STUDENTS WAPAS AA RAHE HAIN", S(5) + .3, S(6) - .05, top=880, tag="Kota", h=340)
 H.append('<div class="ind" id="ind5">2025: ~1.25 lakh students &middot; reports: PTI / FPJ 2026</div>'); show("#ind5", S(5) + .1, S(6) - .1, "{opacity:0}", "opacity:1, duration:.3")
 sfx("riser", S(5), .2)
 
@@ -289,6 +301,8 @@ RB = TOWN["Kota Barrage"]; GM = TOWN["Garadia Mahadev"]; MH = (24.93, 75.82)
 mark(wp(*RB), wt(6, "Chambal"), S(7) - .1, "mk_rf"); lab("CHAMBAL RIVERFRONT &middot; 26 GHAT", wp(*RB), wt(6, "Chambal"), S(7) - .1, ttr, dy=-55, cls="big")
 mark(wp(*MH), wt(6, "Mukundra"), S(7) - .1, "mk_mh"); lab("MUKUNDRA HILLS TIGER RESERVE", wp(*MH), wt(6, "Mukundra"), S(7) - .1, ttr, dy=55, cls="rl green")
 mark(wp(*GM), wt(6, "Garadia"), S(7) - .1, "mk_gm"); lab("GARADIA MAHADEV", wp(*GM), wt(6, "Garadia"), S(7) - .1, ttr, dy=-55, cls="tg")
+card("c_rf", "rf.jpg", "CHAMBAL RIVERFRONT", "26 GHAT", wt(6, "Chambal") + .1, wt(6, "Mukundra") - .05, top=860, tag="Kota", h=380)
+card("c_gm", "gm.jpg", "GARADIA MAHADEV", "CHAMBAL VIEWPOINT", wt(6, "Garadia") - .1, S(7) - .05, top=860, tag="Kota", h=380)
 shade(teh_of(MH) or "Ramganj Mandi", wt(6, "Mukundra") - .1, wt(6, "Garadia")); shade(teh_of(GM) or "Ladpura", wt(6, "Garadia") - .1, S(7))
 sfx("pop", wt(6, "Chambal"), .3); sfx("pop", wt(6, "Mukundra"), .3)
 
@@ -320,13 +334,14 @@ cand = sorted([(e["lat"], e["lon"]) for e in VIL if km((e["lat"], e["lon"]), ALW
 NG = len(cand)
 SVG.append('<defs><radialGradient id="cgl"><stop offset="0" stop-color="#FFD36B" stop-opacity=".75"/><stop offset=".6" stop-color="#FF9A3C" stop-opacity=".35"/><stop offset="1" stop-color="#FF9A3C" stop-opacity="0"/></radialGradient></defs>')
 SVG.append(f'<circle id="cg" cx="{CW[0]:.0f}" cy="{CW[1]:.0f}" r="{5 * PXKM:.0f}" style="fill:url(#cgl);opacity:0"/>')
-SVG.append('<g id="vg">' + "".join(f'<path class="vl" pathLength="1" d="M{wp(*q)[0]:.0f} {wp(*q)[1]:.0f} L{CW[0]:.0f} {CW[1]:.0f}" style="fill:none;stroke:#FFD36B;stroke-width:2;vector-effect:non-scaling-stroke;stroke-dasharray:1;stroke-dashoffset:1;opacity:0"/><circle class="vd" cx="{wp(*q)[0]:.0f}" cy="{wp(*q)[1]:.0f}" r="8" style="fill:#FFE9A8;opacity:0;filter:drop-shadow(0 0 6px #FFC42E)"/>' for q in cand) + '</g>')
+SVG.append('<g id="vg">' + "".join(f'<path class="vl" pathLength="1" d="M{wp(*q)[0]:.0f} {wp(*q)[1]:.0f} L{CW[0]:.0f} {CW[1]:.0f}" style="fill:none;stroke:#FFD36B;stroke-width:2;vector-effect:non-scaling-stroke;stroke-dasharray:1;stroke-dashoffset:1;opacity:0"/><circle class="vd" cx="{wp(*q)[0]:.0f}" cy="{wp(*q)[1]:.0f}" r="8" style="fill:#FFE9A8;opacity:0;filter:drop-shadow(0 0 10px #FFC42E) drop-shadow(0 0 3px #fff)"/>' for q in cand) + '</g>')
 RMX = max(km(q, ALW) for q in cand)
 SVG.append(f'<circle id="mpb" cx="{CW[0]:.0f}" cy="{CW[1]:.0f}" r="{4 * PXKM:.0f}" style="fill:none;stroke:{CYAN};stroke-width:5;stroke-dasharray:14 10;vector-effect:non-scaling-stroke;opacity:0;filter:drop-shadow(0 0 8px {CYAN})"/>')
 t86 = wt(9, "115") - .3
 J.append(f'tl.fromTo("#cg", {{opacity:0}}, {{opacity:1, duration:.5, immediateRender:false}}, {t9 - .3:.2f});')
 J.append(f'document.querySelectorAll("#vg .vd").forEach((e,i)=>{{ tl.fromTo(e, {{opacity:0}}, {{opacity:1, duration:.12, immediateRender:false}}, {t86:.2f} + i*.014); }});')
-J.append(f'document.querySelectorAll("#vg .vl").forEach((e,i)=>{{ tl.fromTo(e, {{strokeDashoffset:1, opacity:0}}, {{strokeDashoffset:0, opacity:.7, duration:.5, ease:"power2.in", immediateRender:false}}, {t86 + .4:.2f} + i*.014); }});')
+J.append(f'document.querySelectorAll("#vg .vl").forEach((e,i)=>{{ if(i%10) return; tl.fromTo(e, {{strokeDashoffset:1, opacity:0}}, {{strokeDashoffset:0, opacity:.55, duration:.6, ease:"power2.inOut", immediateRender:false}}, {t86 + .5:.2f} + i*.01); }});')
+J.append(f'tl.fromTo("#vg .vd", {{opacity:1}}, {{opacity:.45, duration:.35, yoyo:true, repeat:7, stagger:{{each:.004, from:"random"}}, ease:"sine.inOut", immediateRender:false}}, {t86 + 1.9:.2f});')
 J.append(f'tl.to("#cg", {{attr:{{r:{RMX * PXKM:.0f}}}, duration:2.2, ease:"power2.out"}}, {t86 + .6:.2f});')
 J.append(f'tl.fromTo("#mpb", {{opacity:0, attr:{{r:{4 * PXKM:.0f}}}}}, {{opacity:1, attr:{{r:{(RMX + .8) * PXKM:.0f}}}, duration:2.0, ease:"power2.out", immediateRender:false}}, {t86 + .9:.2f});')
 H.append('<div class="stat one" id="g86"><div><b id="gn">0</b><span>GAON &middot; MASTER PLAN 2031</span></div></div>'); show("#g86", t86, S(10) + .3, "{opacity:0, y:30}", "opacity:1, y:0, duration:.35"); count("gn", 0, 115, t86 + .05, 1.6)
@@ -343,7 +358,7 @@ sfx("sparkle", wt(10, "share"), .3)
 
 J.insert(0, cam_js())
 # ---------- captions ----------
-HI = ["NH-52", "NH-27", "Bundi", "Jaipur", "Jhalawar", "Baran", "Chittorgarh", "Mukundra", "4.9 km", "8-lane", "4,600", "Kunhari", "Talwandi", "Baran Road", "Kyun?", "airport", "1,507 crore", "440 hectare", "October 2027", "20 se 30 percent", "26 ghat", "Garadia Mahadev", "Gundi Fatehpur", "Kasar", "125 hectare", "Kota Junction", "2023", "115 gaon", "aapka gaon", "Comment", "share", "real estate"]
+HI = ["NH-52", "NH-27", "Bundi", "Jaipur", "Jhalawar", "Baran", "Chittorgarh", "Mukundra", "4.9 km", "8-lane", "41,000", "Kunhari", "Talwandi", "Baran Road", "Kyun?", "airport", "1,507 crore", "440 hectare", "October 2027", "20 se 30 percent", "26 ghat", "Garadia Mahadev", "Gundi Fatehpur", "Kasar", "125 hectare", "Kota Junction", "2023", "115 gaon", "aapka gaon", "Comment", "share", "real estate"]
 def hl(t):
     for h in sorted(HI, key=len, reverse=True):
         i = t.lower().find(h.lower())
