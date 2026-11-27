@@ -216,27 +216,14 @@ for g, ref, sec, name, t0, nk in GROUPS:
     # destination highlight: glowing town ring + name
     x_, y_ = wp(*dp)
     SVG.append(f'<g id="ds_{g}" style="opacity:0"><circle cx="{x_:.0f}" cy="{y_:.0f}" r="{4.5 * PXKM:.0f}" style="fill:#FFD400;fill-opacity:.35;stroke:#FFD400;stroke-width:5;vector-effect:non-scaling-stroke;filter:drop-shadow(0 0 14px #FFD400)"/></g>')
-    J.append(f'tl.fromTo("#ds_{g}", {{opacity:0, scale:.3, transformOrigin:"{x_:.0f}px {y_:.0f}px"}}, {{opacity:1, scale:1, duration:.35, ease:"back.out(2)", immediateRender:false}}, {t0 + .9:.2f}); tl.to("#ds_{g}", {{opacity:0, duration:.3}}, {wt(1, "Yaani") - .2:.2f});')
-    lab(f"{dn}", wp(*dp), t0 + .9, wt(1, "Yaani") - .1, tc, dy=-46, cls="big")
-    lab(name, wp(*dp), t0 + 1.0, wt(1, "Yaani") - .1, tc, dy=26, cls="rl")
+    J.append(f'tl.fromTo("#ds_{g}", {{opacity:0, scale:.3, transformOrigin:"{x_:.0f}px {y_:.0f}px"}}, {{opacity:1, scale:1, duration:.35, ease:"back.out(2)", immediateRender:false}}, {t0 + .9:.2f}); tl.to("#ds_{g}", {{opacity:0, duration:.3}}, {S(2) + .1:.2f});')
+    lab(f"{dn}", wp(*dp), t0 + .9, S(2) + .2, tc, dy=-46, cls="big")
+    lab(name, wp(*dp), t0 + 1.0, S(2) + .2, tc, dy=26, cls="rl")
     sfx("click-soft", t0, .18); sfx("pop", t0 + .9, .2)
 H.append('<div class="thumb" id="c_br"><div class="im" style="background-image:url(assets/img/br.jpg)"></div><b>CHAMBAL CABLE BRIDGE</b><span>NH-27 &middot; KOTA BYPASS</span></div>')
-show("#c_br", wt(1, "NH-27") - .1, wt(1, "Yaani") - .1, "{opacity:0, x:-60}", 'opacity:1, x:0, duration:.35, ease:"power3.out"')
+show("#c_br", wt(1, "NH-27") - .1, S(2) - .1, "{opacity:0, x:-60}", 'opacity:1, x:0, duration:.35, ease:"power3.out"')
 shade("Sangod", wt(1, "Sangod") - .1, wt(1, "Sangod") + 1.6); shade("Digod", wt(1, "Itawa") - .1, S(2) - .1)
 J.append(f'tl.to("#alw", {{opacity:.5, duration:.3}}, {S(1):.2f});')
-
-# ---------- 1b far connections (quick zoom-out) ----------
-tfz = zoom(wt(1, "Yaani") - .15, (wp(25.6, 75.95), 34000), .8)
-for i_, (fn, fp, fr, fw) in enumerate([('JAIPUR', (26.915, 75.819), 'NH-52', 'Jaipur'), ('UDAIPUR', (24.585, 73.712), 'NH-27', 'Udaipur'), ('GWALIOR', (26.218, 78.182), 'NH-27', 'Gwalior')]):
-    x1, y1 = CW; x2, y2 = wp(*fp); mx, my = (x1 + x2) / 2 - (y2 - y1) * .12, (y1 + y2) / 2 + (x2 - x1) * .12
-    SVG.append(f'<path id="fz{i_}" pathLength="1" d="M{x1:.0f} {y1:.0f} Q{mx:.0f} {my:.0f} {x2:.0f} {y2:.0f}" style="fill:none;stroke:#FFD400;stroke-width:6;stroke-dasharray:1;stroke-dashoffset:1;vector-effect:non-scaling-stroke;filter:drop-shadow(0 0 8px #FFD400);opacity:0"/>')
-    SVG.append(f'<circle id="fc{i_}" class="dot" cx="{x2:.0f}" cy="{y2:.0f}" r="20" style="fill:#FFD400;stroke:#fff;stroke-width:4;vector-effect:non-scaling-stroke;opacity:0"/>')
-    tt = max(tfz - .2, wt(1, fw) - .15)
-    draw(f"#fz{i_}", tt, .5, "power2.out"); hide(f"#fz{i_}", S(2) - .1, .2); show(f"#fc{i_}", tt + .4, S(2) - .05, "{opacity:0}", "opacity:1, duration:.15")
-    lab(fn, wp(*fp), tt + .4, S(2) - .05, tfz, dy=-44, cls="big")
-    lab(f"{fr} &middot; ~{km(fp, ALW):.0f} KM", wp(*fp), tt + .5, S(2) - .05, tfz, dy=24, cls="rl")
-    sfx("pop", tt + .4, .2)
-H.append('<div class="ind" id="indfz">Doori seedhi line mein (approx)</div>'); show("#indfz", tfz - .3, S(2) - .05, "{opacity:0}", "opacity:1, duration:.2")
 
 # ---------- 2 EXPRESSWAY + Mukundra tunnel ----------
 te = zoom(S(2) - .1, (wp(25.05, 76.0), 11500), 1.0)
