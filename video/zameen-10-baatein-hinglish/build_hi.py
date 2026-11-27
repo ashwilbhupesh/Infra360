@@ -70,6 +70,7 @@ for gi, g in enumerate(groups):
 FONTS = """
     @font-face { font-family: "Deva"; src: url("assets/fonts/deva.woff2") format("woff2"); font-weight: 100 900; }
     @font-face { font-family: "Inter"; src: url("assets/fonts/inter.woff2") format("woff2"); font-weight: 100 900; }
+    @font-face { font-family: "Anton"; src: url("assets/fonts/anton.woff2") format("woff2"); }
 """
 F = '"Inter", sans-serif'
 BASE = FONTS + f"""
@@ -98,7 +99,10 @@ BASE = FONTS + f"""
 """
 INSERTS = []
 def rel(t, s): return round(t - s, 2)
+SPECS = []
 def scene(cid, start, end, body, js, videos=()):
+    SPECS.append([cid, start, end, body, js, videos])
+def write_scene(cid, start, end, body, js, videos=(), last=False):
     start, end = round(start, 2), round(end, 2)
     dur = round(end - start, 2); INSERTS.append((cid, start, dur))
     vids = "".join(f'<div class="panel" id="{cid}-pw{k}"><video id="{cid}-v{k}" class="clip" src="assets/broll/{src}.mp4" data-start="0" data-duration="{dur}" muted playsinline></video></div>' for k, src in enumerate(videos))
@@ -119,7 +123,6 @@ def scene(cid, start, end, body, js, videos=()):
       tl.fromTo(["#{cid}-bg", "#{cid}-vids", "#{cid}-fg"], {{ opacity: 0 }}, {{ opacity: 1, duration: 0.18, ease: "power2.out" }}, 0);
       tl.fromTo("#{cid}-vids", {{ scale: 1.06 }}, {{ scale: 1.0, duration: {dur}, ease: "none" }}, 0);
 {js}
-      tl.to(["#{cid}-bg", "#{cid}-vids", "#{cid}-fg"], {{ opacity: 0, duration: 0.15, ease: "power2.in" }}, {round(dur - 0.15, 2)});
       window.__timelines["{cid}"] = tl;
     }})();
   </script>
@@ -243,6 +246,19 @@ rows10b = "".join(f'<div class="tag pop" id="c10b-c{k}" style="left:96px;top:{30
 scene("c10b", s, e, FADE + rows10b + '<div class="tag big amb pop" style="left:96px;top:760px" id="c10b-w">Sab likhit mein</div>',
       "\n".join(f'      IN("#c10b-c{k}", {rel(t, s)}, {{ x: -20, y: 0 }}, {{ x: 0 }});' for k, (_, t) in enumerate(items10b)) + f'\n      IN("#c10b-w", {rel(W(10, "likhit"), s)});', ["sign2"])
 
+# CTA — share card
+s = LE[10] + 0.1
+scene("c11", s, VIDEO_END, """
+      <div style="position:absolute;left:0;right:0;top:330px;text-align:center">
+        <svg id="c11-ic" width="220" height="220" viewBox="0 0 100 100" style="display:inline-block"><circle cx="72" cy="22" r="11" class="ln-a" style="fill:rgba(227,162,59,.2)"/><circle cx="28" cy="50" r="11" class="ln-a" style="fill:rgba(227,162,59,.2)"/><circle cx="72" cy="78" r="11" class="ln-a" style="fill:rgba(227,162,59,.2)"/><path class="ln-a" d="M38 45 L62 27 M38 55 L62 73"/></svg>
+        <div class="pop" id="c11-a" style="font:400 190px/1 Anton;color:#F5B04A;margin-top:20px">SHARE KARO</div>
+        <div class="pop" id="c11-b" style="font:800 50px/1.3 Inter;color:#F3E7D3;margin-top:24px">Jo zameen dekh raha hai,<br>usko bhejiye</div>
+      </div>""",
+      f'''      IN("#c11-ic", 0.05, {{ scale: .6 }}, {{ scale: 1 }}); IN("#c11-a", {rel(W(11, "save"), s)}, {{ scale: 1.3 }}, {{ scale: 1 }}); IN("#c11-b", {rel(W(11, "bhejiye"), s)});''')
+for i, sp in enumerate(SPECS):
+    if i + 1 < len(SPECS): sp[2] = max(sp[2], SPECS[i + 1][1] + 0.2)
+    write_scene(*sp)
+
 # ---------- chrome ----------
 HEADS = ["Maalik ki jaanch", "Zameen ke records", "Bechne ka haq", "Loan aur vivaad", "Zameen ka upyog", "Approvals ki jaanch", "Naap aur kabza", "Legal raasta", "Rok aur risk", "Kharcha + likhit shartein"]
 CHECKS = [(round(LS[k + 1] - 0.05, 2), HEADS[k]) for k in range(10)]
@@ -284,7 +300,6 @@ open(f"{P}/compositions/chrome.html", "w").write(f"""<template>
       tl.fromTo(".cv3", {{ scale: 1 }}, {{ scale: 1.12, duration: .18, yoyo: true, repeat: 3, ease: "power1.inOut" }}, 0.4);
       tl.to("#op", {{ opacity: 0, y: -10, duration: 0.2, ease: "power2.in" }}, {round(LS[1] - 0.25, 2)});
       tl.fromTo("#pg", {{ opacity: 0 }}, {{ opacity: 1, duration: 0.2 }}, {LS[1]});
-      tl.fromTo("#hd-end", {{ opacity: 0, y: 12 }}, {{ opacity: 1, y: 0, duration: 0.3, ease: "power3.out" }}, {LS[11]});
       tl.to("#pg", {{ opacity: 0, duration: 0.2 }}, {LS[11] - 0.1});{"".join(f'''
       tl.fromTo("#pg-{k+1}", {{ backgroundColor: "rgba(27,20,15,0.55)" }}, {{ backgroundColor: "#E3A23B", duration: 0.2 }}, {t});''' for k, (t, _) in enumerate(CHECKS))}{js}
       window.__timelines["chrome"] = tl;
