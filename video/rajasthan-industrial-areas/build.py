@@ -189,7 +189,7 @@ for i, a in enumerate(IA):
         lab(f"ol_{k}", (IP[k][0] + off[0] * OV_W / 1080, IP[k][1]), a[1], t + .1, S(1) - .3, 1.3, dy=off[1], cls="sm")
     sfx("click-soft", t, .12)
 H.append('<div id="hook"><small>RIICO &middot; 2 SAAL MEIN <em>30+</em></small><b>NAYE INDUSTRIAL AREAS</b><span>&#128278; SAVE KAR LO</span></div>')
-J.append(f'tl.fromTo("#hook", {{opacity:0, scale:1.1}}, {{opacity:1, scale:1, duration:.4, ease:"power3.out"}}, 0); tl.fromTo("#hook span", {{opacity:0, scale:1.4}}, {{opacity:1, scale:1, duration:.35, ease:"back.out(2)", immediateRender:false}}, 1.3); tl.to("#hook span", {{scale:1.08, duration:.35, yoyo:true, repeat:5}}, 1.7); tl.to("#hook", {{opacity:0, y:-30, duration:.3}}, {S(1) - .35:.2f});')
+J.append(f'tl.fromTo("#hook", {{opacity:0, scale:1.1}}, {{opacity:1, scale:1, duration:.4, ease:"power3.out"}}, .95); tl.fromTo("#hook span", {{opacity:0, scale:1.4}}, {{opacity:1, scale:1, duration:.35, ease:"back.out(2)", immediateRender:false}}, 1.3); tl.to("#hook span", {{scale:1.08, duration:.35, yoyo:true, repeat:5}}, 1.7); tl.to("#hook", {{opacity:0, y:-30, duration:.3}}, {S(1) - .35:.2f});')
 H.append('<div id="ns"><b>NORTH</b><i></i><b>SOUTH</b></div>')
 J.append(f'tl.fromTo("#ns", {{opacity:0}}, {{opacity:1, duration:.3}}, {wt(0, "Dekhte") - .1:.2f}); tl.fromTo("#ns i", {{scaleY:0}}, {{scaleY:1, duration:.8, ease:"power2.inOut"}}, {wt(0, "Dekhte"):.2f}); tl.to("#ns", {{opacity:0, duration:.3}}, {S(1) - .8:.2f});')
 sfx("impact-bass-1", 0, .45); sfx("riser", .5, .3)
@@ -481,6 +481,8 @@ for n, ph in enumerate(PH):
         ci += 1
 if os.path.exists(f"{P}/assets/face.mp4"):
     FD = .99
+    H.append('<div id="cover"><div class="cv1">RAJASTHAN ME RIICO KE</div><div class="cv2"><span>30</span> NAYE</div><div class="cv1 g">INDUSTRIAL AREAS</div></div>')
+    J.append(f'tl.set("#cover", {{opacity:1}}, 0); tl.fromTo("#cover", {{scale:1}}, {{scale:1.04, duration:{FD}, ease:"none"}}, 0); tl.to("#cover", {{opacity:0, duration:.15}}, {FD:.2f});')
     H.append(f'<video id="face" class="clip" src="assets/face.mp4" data-start="0" data-duration="{FD + .3}" data-track-index="2" muted playsinline></video>')
     J.append(f'tl.set("#face", {{opacity:1}}, 0); tl.to("#face", {{opacity:0, scale:1.06, duration:.15}}, {FD:.2f});')
 H.append('<div id="cred">Sources: RIICO MIS (June 2026), RIICO DAP 2025, Rising Rajasthan &middot; zones indicative, locations &amp; distances approximate (straight-line) &middot; roads/rail: Natural Earth &middot; Imagery: Sentinel-2 cloudless (EOX) &middot; photos: Wikimedia Commons (CC BY-SA) &amp; respective owners</div>')
@@ -505,6 +507,11 @@ CSS = """@font-face{font-family:Anton;src:url(assets/fonts/anton.woff2)}@font-fa
 .card small{display:inline-flex;align-items:center;gap:12px;font:700 26px Mont;letter-spacing:.22em;color:#F3E6C8}.card em{font-style:normal;padding:3px 10px;border-radius:3px;background:#3CE65A;color:#111;font:900 20px Mont;letter-spacing:.1em}.card em.s{background:#FF9A3C}
 .card b{display:block;margin-top:8px;font:400 76px/1 Anton;background:linear-gradient(180deg,#F7E3A8,#C9A24A);-webkit-background-clip:text;color:transparent}.card span{display:block;margin-top:8px;font:800 28px Mont;letter-spacing:.1em;color:#A8D8F0}
 .card .hot{display:inline-block;margin-top:14px;padding:8px 18px;border-radius:6px;background:linear-gradient(90deg,#FF7A45,#FFB020);color:#111;font:900 24px Mont;letter-spacing:.06em;box-shadow:0 0 24px rgba(255,150,40,.55)}.card .hot i{font-style:normal;font:400 30px Anton;margin-right:4px}.card .hot strong{font-weight:900}.card .hot{white-space:nowrap}
+#cover{position:absolute;left:0;right:0;top:300px;z-index:34;text-align:center;opacity:0;transform-origin:50% 50%}
+#cover .cv1{font:400 92px/1.02 Anton;color:#FFF8EE;-webkit-text-stroke:3px #111;paint-order:stroke fill;text-shadow:0 6px 0 #111,0 0 30px rgba(0,0,0,.8)}
+#cover .cv1.g{color:#FFD36B}
+#cover .cv2{font:400 190px/1 Anton;color:#FFD36B;-webkit-text-stroke:4px #111;paint-order:stroke fill;text-shadow:0 8px 0 #111,0 0 40px rgba(0,0,0,.8)}
+#cover .cv2 span{color:#FFF8EE}
 #hook small em{font-style:normal;color:#FFD36B;font-weight:900}
 .card .conn{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:14px}.card .conn i{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:30px;border:1px solid rgba(201,162,74,.7);background:rgba(255,255,255,.06);font:800 21px Mont;font-style:normal;color:#F3E6C8;letter-spacing:.04em}
 .card .conn svg,.rl svg{width:24px;height:24px;flex:none;color:#FFC42E}.rl.town.rail svg,.rl.edge.rail svg{color:#111}.rl.edge svg{color:#FFC42E}.rl.town.air svg{color:#0a6fb0}
