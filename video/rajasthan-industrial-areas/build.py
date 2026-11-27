@@ -480,9 +480,9 @@ for n, ph in enumerate(PH):
         J.append(f'tl.fromTo("#cp{ci}", {{opacity:0, scale:.88}}, {{opacity:1, scale:1, duration:.1}}, {a_:.2f}); tl.to("#cp{ci}", {{opacity:0, duration:.04}}, {b_ - .04:.2f});')
         ci += 1
 if os.path.exists(f"{P}/assets/face.mp4"):
-    FD = round(PH[0]["parts"][0]["e"] + .15, 2)
+    FD = .99
     H.append(f'<video id="face" class="clip" src="assets/face.mp4" data-start="0" data-duration="{FD + .3}" data-track-index="2" muted playsinline></video>')
-    J.append(f'tl.set("#face", {{opacity:1}}, 0); tl.to("#face", {{opacity:0, scale:1.06, duration:.3}}, {FD:.2f});')
+    J.append(f'tl.set("#face", {{opacity:1}}, 0); tl.to("#face", {{opacity:0, scale:1.06, duration:.15}}, {FD:.2f});')
 H.append('<div id="cred">Sources: RIICO MIS (June 2026), RIICO DAP 2025, Rising Rajasthan &middot; zones indicative, locations &amp; distances approximate (straight-line) &middot; roads/rail: Natural Earth &middot; Imagery: Sentinel-2 cloudless (EOX) &middot; photos: Wikimedia Commons (CC BY-SA) &amp; respective owners</div>')
 
 CSS = """@font-face{font-family:Anton;src:url(assets/fonts/anton.woff2)}@font-face{font-family:Mont;font-weight:700;src:url(assets/fonts/mont700.woff2)}@font-face{font-family:Mont;font-weight:800;src:url(assets/fonts/mont800.woff2)}@font-face{font-family:Mont;font-weight:900;src:url(assets/fonts/mont900.woff2)}
