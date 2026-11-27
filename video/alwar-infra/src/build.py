@@ -5,7 +5,7 @@ LINES = [
     "Chaliye, Alwar ka real estate samajhte hain.",
     "Alwar se chaaron taraf highways nikalte hain. NH-248A ek taraf Delhi-Gurugram ki or jaata hai, doosri taraf Sariska hote hue Jaipur ki or. Uttar mein Tijara-Bhiwadi, dakshin mein Rajgarh, aur Behror aur Bharatpur ki taraf state highways. Yaani Delhi, Jaipur aur Bharatpur tak seedha connection.",
     "Delhi-Mumbai Expressway Alwar zile se guzarta hai, aur Pinan par iska interchange hai.",
-    "Alwar shehar mein abhi average listing rate lagbhag 32,000 rupaye per gaj hai. Log ab Tijara Road, Telco Circle, Shalimar Nagar aur Alwar Bypass ki taraf ja rahe hain. Kyun? Kyunki Delhi aur Bhiwadi ki connectivity isi taraf hai, aur UIT 6,000 hectare mein nayi colonies ka plan bana rahi hai. Investment ke liye Tijara Road, Bypass aur expressway cut ke aas-paas ki zameen par nazar rakhiye, lekin kagaz jaanch ke hi.",
+    "Alwar shehar mein abhi average listing rate lagbhag 32,000 rupaye per gaj hai. Log ab Tijara Road, Telco Circle, Shalimar Nagar aur Alwar Bypass ki taraf ja rahe hain. Kyun? Kyunki Delhi aur Bhiwadi ki connectivity isi taraf hai, aur UIT 6,000 hectare mein nayi colonies ka plan bana rahi hai. Investment ke liye Tijara Road aur Bypass, Pinan aur Baroda Meo ke expressway exits, aur MIA aur Rundh Sonkhari jaise industrial areas ke paas ki zameen par nazar rakhiye, lekin kagaz jaanch ke hi.",
     "Delhi se Alwar Namo Bharat rapid rail approved hai. 164 km, 22 station, lekin Alwar tak ye teesre phase mein aayegi.",
     "Sariska mein ab 58 tiger hain, aur 100 hectare ka naya biological park bhi aa raha hai.",
     "RIICO ka naya Rundh Sonkhari demand mein doosre number par hai, aur Matsya Industrial Area 1,800 acre se bhi bada hai.",
@@ -131,8 +131,16 @@ def count(i, a, b, t, d=.8, fmt=""):
 def card(i, img, title, sub, t, until, top=1000, tag="Representative photo", h=420):
     H.append(f'<div class="pc" id="{i}" style="top:{top}px"><div class="im" style="height:{h}px;background-image:url(assets/img/{img})"></div><b>{title}</b><span>{sub}</span><i>{tag}</i></div>')
     show("#" + i, t, until, "{opacity:0, y:60, scale:.9}", 'opacity:1, y:0, scale:1, duration:.4, ease:"power3.out"'); sfx("whoosh", t, .2)
+NC = [0]
+def circ(p, t, until, r=None, col="#FFD400"):
+    i = f"ci{NC[0]}"; NC[0] += 1
+    c, w = cam_at(t + 1.2); r = r or w / 13
+    x, y = p
+    SVG.append(f'<circle id="{i}" pathLength="1" cx="{x:.0f}" cy="{y:.0f}" r="{r:.0f}" transform="rotate(-90 {x:.0f} {y:.0f})" style="fill:none;stroke:{col};stroke-width:9;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;vector-effect:non-scaling-stroke;filter:drop-shadow(0 0 10px {col});opacity:0"/>')
+    J.append(f'tl.fromTo("#{i}", {{strokeDashoffset:1, opacity:1}}, {{strokeDashoffset:0, opacity:1, duration:.5, ease:"power2.out", immediateRender:false}}, {t:.2f}); tl.to("#{i}", {{opacity:0, duration:.25}}, {until - .25:.2f});')
 def mark(p, t, until, k):
     x, y = p
+    circ(p, t, until)
     SVG.append(f'<g id="{k}" style="opacity:0"><circle class="dot" cx="{x:.0f}" cy="{y:.0f}" r="20" style="fill:#fff;stroke:{CYAN};stroke-width:4;vector-effect:non-scaling-stroke"/>'
                + "".join(f'<circle class="wv_{k}" cx="{x:.0f}" cy="{y:.0f}" r="1" style="fill:none;stroke:{CYAN};stroke-width:3;vector-effect:non-scaling-stroke;opacity:0"/>' for _ in range(3)) + '</g>')
     J.append(f'tl.fromTo("#{k}", {{opacity:0}}, {{opacity:1, duration:.2, immediateRender:false}}, {t:.2f}); tl.to("#{k}", {{opacity:0, duration:.2}}, {until - .2:.2f});')
@@ -198,8 +206,9 @@ for g, ref, sec, name, t0 in GROUPS:
         x_, y_ = wp(*dp)
         SVG.append(f'<g id="ds_{g}" style="opacity:0"><circle cx="{x_:.0f}" cy="{y_:.0f}" r="{3.5 * PXKM:.0f}" style="fill:#FFD400;fill-opacity:.35;stroke:#FFD400;stroke-width:5;vector-effect:non-scaling-stroke;filter:drop-shadow(0 0 14px #FFD400)"/></g>')
         J.append(f'tl.fromTo("#ds_{g}", {{opacity:0}}, {{opacity:1, duration:.35, immediateRender:false}}, {t0 + .9:.2f}); tl.to("#ds_{g}", {{opacity:0, duration:.3}}, {S(2) + .1:.2f});')
-        lab(DST[0], wp(*dp), t0 + .9, S(2) + .2, tc, dy=-46, cls="big")
-        lab(name.split(" &middot; ")[0], wp(*dp), t0 + 1.0, S(2) + .2, tc, dy=26, cls="rl")
+        circ(wp(*dp), t0 + .1, S(2) + .2, 8 * PXKM)
+        lab(DST[0], wp(*dp), t0 + .3, S(2) + .2, tc, dy=-88, cls="big")
+        lab(name.split(" &middot; ")[0], wp(*dp), t0 + .5, S(2) + .2, tc, dy=72, cls="rl")
         sfx("pop", t0 + .9, .2)
     sfx("click-soft", t0, .18)
 J.append(f'tl.to("#alw", {{opacity:.5, duration:.3}}, {S(1):.2f});')
@@ -242,8 +251,8 @@ shade("Alwar", wt(3, "Tijara") - .1, S(4) - .2, .18)
 hot("hot_tj", tj, wt(3, "Tijara"))
 BY = [[(p["lat"], p["lon"]) for p in w["geometry"]] for w in json.load(open("byp.json"))["elements"]]
 hot("hot_by", BY, wt(3, "Bypass") - .1, "#3FE0FF")
-lab("TIJARA ROAD", wp(27.66, 76.70), wt(3, "Tijara"), S(4) - .3, th, dy=0, cls="big pink")
-lab("ALWAR BYPASS", wp(27.512, 76.585), wt(3, "Bypass"), S(4) - .3, th, dy=0, cls="big")
+lab("TIJARA ROAD", wp(27.66, 76.70), wt(3, "Tijara"), wt(3, "Investment") - .1, th, dy=0, cls="big pink")
+lab("ALWAR BYPASS", wp(27.512, 76.585), wt(3, "Bypass"), wt(3, "Investment") - .1, th, dy=0, cls="big")
 H.append('<div class="hl" id="hlist"><small>LOG YAHAN JA RAHE HAIN</small>'
          '<div class="r" id="h1"><b>TIJARA ROAD &middot; TELCO CIRCLE</b><i>~&#8377;24,000/gaj</i></div>'
          '<div class="r" id="h2"><b>SHALIMAR NAGAR</b><i>UIT AUCTION</i></div>'
@@ -252,9 +261,14 @@ show("#hlist", wt(3, "Log") - .1, wt(3, "Kyun") - .1, "{opacity:0, y:-30}", 'opa
 for k_, w_ in (("h1", "Tijara"), ("h2", "Shalimar"), ("h3", "Bypass")):
     show("#" + k_, wt(3, w_) - .1, None, "{opacity:0, x:-40}", 'opacity:1, x:0, duration:.3, ease:"power3.out"'); sfx("click-soft", wt(3, w_), .2)
 H.append('<div class="why" id="why"><b>KYUN?</b><div class="r" id="w1">&#10148; DELHI &middot; BHIWADI CONNECTIVITY</div><div class="r" id="w2">&#10148; UIT: 6,000 HECTARE NAYI COLONIES</div></div>')
-H.append('<div class="why inv" id="inv"><b>INVESTMENT OPPORTUNITY</b><div class="r" id="iv0">&#10003; TIJARA ROAD &middot; BYPASS</div><div class="r" id="iv1">&#10003; EXPRESSWAY CUT KE PAAS</div><div class="r" id="iv2">&#10003; DELHI SIDE CORRIDOR</div><div class="warn">&#9888; KAGAZ JAANCH KE HI</div></div>')
+H.append('<div class="why inv" id="inv"><b>INVESTMENT OPPORTUNITY</b><div class="r" id="iv0">&#10003; TIJARA ROAD &middot; BYPASS</div><div class="r" id="iv1">&#10003; EXPRESSWAY EXITS &middot; PINAN &middot; BARODA MEO</div><div class="r" id="iv2">&#10003; INDUSTRIAL &middot; MIA &middot; RUNDH SONKHARI</div><div class="warn">&#9888; KAGAZ JAANCH KE HI</div></div>')
 show("#inv", wt(3, "Investment") - .1, S(4) - .1, "{opacity:0, scale:1.2}", 'opacity:1, scale:1, duration:.3, ease:"back.out(2)"'); sfx("impact-bass-1", wt(3, "Investment"), .25)
-for n_ in range(3): show(f"#iv{n_}", wt(3, "Investment") + .3 + n_ * .5, None, "{opacity:0, x:-40}", 'opacity:1, x:0, duration:.3')
+for n_, (_, kw_) in enumerate([('TIJARA ROAD &middot; BYPASS', 'Tijara'), ('EXPRESSWAY EXITS &middot; PINAN &middot; BARODA MEO', 'exits'), ('INDUSTRIAL &middot; MIA &middot; RUNDH SONKHARI', 'industrial')]): show(f"#iv{n_}", wt(3, kw_, {'Tijara': 2}.get(kw_, 1)) - .1, None, "{opacity:0, x:-40}", 'opacity:1, x:0, duration:.3')
+tiv = zoom(wt(3, "Investment") - .1, (wp(27.42, 76.80), 7600), 1.0)
+for n_, (nm_, pp_, kw_) in enumerate([('PINAN EXIT', (27.268, 76.751), 'Pinan'), ('BARODA MEO EXIT', (27.4787, 76.8410), 'Baroda'), ('MIA', (27.5217, 76.6842), 'MIA'), ('RUNDH SONKHARI', (27.24, 77.02), 'Rundh'), ('TIJARA ROAD / BYPASS', (27.58, 76.64), 'Tijara')]):
+    tt_ = max(tiv, wt(3, kw_, {'Tijara': 2}.get(kw_, 1)))
+    circ(wp(*pp_), tt_, S(4) - .1, None, "#3CE65A")
+    lab(nm_, wp(*pp_), tt_ + .15, S(4) - .1, tiv, dy=-70, cls="big green"); sfx("pop", tt_, .2)
 show("#inv .warn", wt(3, "kagaz") - .1, None, "{opacity:0, scale:1.3}", 'opacity:1, scale:1, duration:.3')
 show("#why", wt(3, "Kyun") - .1, wt(3, "Investment") - .1, "{opacity:0, scale:1.3}", 'opacity:1, scale:1, duration:.3, ease:"back.out(2)"'); sfx("impact-bass-1", wt(3, "Kyun"), .25)
 show("#w1", wt(3, "Delhi"), None, "{opacity:0, x:-40}", 'opacity:1, x:0, duration:.3'); show("#w2", wt(3, "6,000") - .1, None, "{opacity:0, x:-40}", 'opacity:1, x:0, duration:.3')
