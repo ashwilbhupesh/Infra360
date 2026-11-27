@@ -132,8 +132,7 @@ def mark(p, t, until, k):
     J.append(f'document.querySelectorAll(".wv_{k}").forEach((e,i)=>{{ tl.fromTo(e, {{attr:{{r:0}}, opacity:.9}}, {{attr:{{r:{w / 14:.0f}}}, opacity:0, duration:1.4, ease:"power1.out", repeat:{max(0, int((until - t) / 1.4) - 1)}, immediateRender:false}}, {t:.2f} + i*.45); }});')
 
 # ---------- 0 HOOK: space -> Rajasthan -> Alwar ----------
-zoom(.15, V_RAJ, 1.1)
-ta = zoom(1.25, V_DIST, 1.2)
+ta = zoom(.1, V_DIST, 2.7)
 J.append(f'tl.set("#dimal", {{opacity:0}}, 0); tl.to("#dimal", {{opacity:1, duration:.5}}, {ta - .5:.2f}); tl.to("#rajl", {{opacity:0, duration:.4}}, {ta - .4:.2f});')
 J.append(f'tl.fromTo("#alw", {{opacity:0}}, {{opacity:1, duration:.4, immediateRender:false}}, {ta - .6:.2f}); tl.fromTo("#alw", {{fillOpacity:0}}, {{fillOpacity:.22, duration:.25, yoyo:true, repeat:1, immediateRender:false}}, {ta - .2:.2f});')
 H.append('<div id="cover"><div class="c1">ALWAR KA</div><div class="c2">REAL ESTATE</div><div class="c3">INFRA &middot; ROADS &middot; RAIL &middot; 86 GAON</div></div>')
