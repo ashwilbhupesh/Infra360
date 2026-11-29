@@ -4,7 +4,7 @@ P = "proj"
 LINES = [
     "Chaliye, Jodhpur ka real estate samajhte hain, aur end mein bataunga kahan invest karna sahi rahega.",
     "Jodhpur se highways Ajmer-Jaipur, Nagaur-Bikaner, Jaisalmer, Barmer aur Pali tak jaate hain.",
-    "Amritsar-Jamnagar Expressway Jodhpur zile mein Balesar aur Agolai ke paas se guzarta hai.",
+    "Amritsar-Jamnagar Expressway Jodhpur zile mein Balesar aur Agolai ke paas se guzarta hai. Aur Jaipur se Pachpadra tak 350 km ka naya greenfield expressway bhi Jodhpur hote hue aa raha hai.",
     "Jodhpur airport ka naya 480 crore ka terminal shuru ho chuka hai, aur railway station ka 474 crore mein heritage makeover ho raha hai.",
     "Boranada mein RIICO ka Medical Device Park aa raha hai, aur Jodhpur-Pali-Marwar industrial area DMIC ka hissa hai.",
     "AIIMS aur IIT Jodhpur shehar ko medical aur education hub bana rahe hain.",
@@ -241,9 +241,21 @@ J.append(f'tl.set("#dme", {{opacity:1}}, {td:.2f}); document.querySelectorAll("#
 J.append(f'tl.to("#dme .dm", {{strokeWidth:5, duration:.3}}, {S(3) - .2:.2f}); tl.to("#dme", {{opacity:0, duration:.3}}, {S(3) + .3:.2f});')
 lab("AMRITSAR&ndash;JAMNAGAR EXPRESSWAY", wp(26.95, 72.55), td + .4, S(3) + .2, te, dy=0, cls="rl blue")
 for nm_, pp_, kw_, dy_ in (("BALESAR", (26.39, 72.49), "Balesar", -94), ("AGOLAI EXIT", (26.29, 72.585), "Agolai", 94)):
-    tq = wt(2, kw_); circ(wp(*pp_), tq, S(3) + .1, 6 * PXKM)
-    lab(nm_, wp(*pp_), tq + .15, S(3) + .1, te, dy=dy_, cls="big"); sfx("pop", tq, .25)
-shade("Balesar", wt(2, "Balesar") - .1, S(3))
+    tq = wt(2, kw_); circ(wp(*pp_), tq, wt(2, "Pachpadra") - .3, 6 * PXKM)
+    lab(nm_, wp(*pp_), tq + .15, wt(2, "Pachpadra") - .3, te, dy=dy_, cls="big"); sfx("pop", tq, .25)
+shade("Balesar", wt(2, "Balesar") - .1, wt(2, "Pachpadra") - .3)
+# Jaipur-Pachpadra greenfield (alignment not final -> indicative dashed line)
+JPP = [(26.59, 74.86), (26.42, 74.20), (26.30, 73.55), (26.20, 73.10), (26.05, 72.70), (25.93, 72.27)]
+tjp = wt(2, "Pachpadra") - .4
+J.append(f'tl.to("#dme", {{opacity:.35, duration:.3}}, {tjp:.2f});')
+SVG.append(f'<path id="jpp" pathLength="1" d="{pd([wp(*q) for q in JPP])}" style="fill:none;stroke:#FF5FD2;stroke-width:10;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke;stroke-dasharray:1;stroke-dashoffset:1;filter:drop-shadow(0 0 12px #FF5FD2);opacity:0"/>')
+SVG.append(f'<path id="jpp2" d="{pd([wp(*q) for q in JPP])}" style="fill:none;stroke:#fff;stroke-width:3;stroke-dasharray:10 12;vector-effect:non-scaling-stroke;opacity:0"/>')
+draw("#jpp", tjp, 1.4, "power1.inOut"); show("#jpp2", tjp + 1.3, S(3) + .1, "{opacity:0}", "opacity:.9, duration:.3"); hide("#jpp", S(3) + .1)
+lab("JAIPUR &rarr;", wp(26.40, 73.95), tjp + .2, S(3) + .1, te, dy=0, cls="big pink")
+circ(wp(25.93, 72.27), wt(2, "Pachpadra"), S(3) + .1, 6 * PXKM, "#FF5FD2"); lab("PACHPADRA &middot; REFINERY", wp(25.93, 72.27), wt(2, "Pachpadra") + .1, S(3) + .1, te, dy=80, cls="big pink")
+lab("350 KM GREENFIELD", wp(26.12, 72.95), wt(2, "350") - .1, S(3) + .1, te, dy=70, cls="hot")
+H.append('<div class="ind" id="indjp">Jaipur&ndash;Pachpadra: NHAI ko saunpa gaya &middot; alignment indicative</div>'); show("#indjp", tjp, S(3) + .1, "{opacity:0}", "opacity:1, duration:.3")
+sfx("whoosh", tjp, .3)
 names(False, S(3) - .2)
 
 # ---------- 3 AIRPORT + STATION ----------
@@ -378,7 +390,7 @@ show("#cta", S(9), None, "{opacity:0, y:40}", 'opacity:1, y:0, duration:.4, ease
 J.append(f'tl.to("#cta .c", {{scale:1.07, duration:.3, yoyo:true, repeat:3}}, {wt(9, "Comment"):.2f}); tl.to("#cta .s", {{scale:1.1, duration:.3, yoyo:true, repeat:3}}, {wt(9, "bataiye"):.2f});')
 sfx("sparkle", wt(9, "bataiye"), .3)
 
-H.append('<div id="credits"><b>CREDITS &amp; SOURCES</b><p>Map data &copy; OpenStreetMap contributors (ODbL)<br>Satellite: Sentinel-2 cloudless 2023 by EOX (CC BY 4.0)<br>Airport: AAI &middot; BusinessToday &middot; GKToday<br>Station: Indian Railways &middot; Free Press Journal &middot; Patrika<br>Industry: RIICO &middot; Rising Rajasthan<br>Master plan: JDA Jodhpur (Master Plan 2031)<br>Rates: realtypromoo.com (broker / portal estimates)<br>Graphics: indicative locations</p><i>ASHWILLPOWER</i></div>')
+H.append('<div id="credits"><b>CREDITS &amp; SOURCES</b><p>Map data &copy; OpenStreetMap contributors (ODbL)<br>Satellite: Sentinel-2 cloudless 2023 by EOX (CC BY 4.0)<br>Expressways: NHAI &middot; Patrika &middot; NBM&amp;CW<br>Airport: AAI &middot; BusinessToday &middot; GKToday<br>Station: Indian Railways &middot; Free Press Journal &middot; Patrika<br>Industry: RIICO &middot; Rising Rajasthan<br>Master plan: JDA Jodhpur (Master Plan 2031)<br>Rates: realtypromoo.com (broker / portal estimates)<br>Graphics: indicative locations</p><i>ASHWILLPOWER</i></div>')
 show("#credits", E(9) + .6, None, "{opacity:0}", 'opacity:1, duration:.4')
 H.append('<div id="nudge"><span id="ng1"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-9.2-8.6C1.3 8.4 3 5 6.3 5c2 0 3.3 1.2 5.7 3.5C14.4 6.2 15.7 5 17.7 5 21 5 22.7 8.4 21.2 11.4 19 15.6 12 20 12 20z" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></svg>LIKE</span><span id="ng2"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></svg>COMMENT</span><span id="ng3"><svg viewBox="0 0 24 24"><path d="M21 3L10 14M21 3l-7 18-4-7-7-4z" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></svg>SHARE</span></div>')
 for t0_, t1_ in ((S(1) + 1.6, S(1) + 4.5), (S(5) + .2, S(5) + 3.0), (S(8) + 1.6, S(8) + 4.5)):
@@ -387,7 +399,7 @@ for t0_, t1_ in ((S(1) + 1.6, S(1) + 4.5), (S(5) + .2, S(5) + 3.0), (S(8) + 1.6,
         J.append(f'tl.fromTo("#ng{k_+1}", {{scale:1}}, {{scale:1.12, duration:.18, yoyo:true, repeat:1, ease:"sine.inOut", immediateRender:false}}, {t0_ + .5 + k_ * .35:.2f});')
 J.insert(0, cam_js())
 # ---------- captions ----------
-HI = ["Ajmer-Jaipur", "Nagaur-Bikaner", "Jaisalmer", "Barmer", "Pali", "Amritsar-Jamnagar", "Balesar", "Agolai", "480 crore", "474 crore", "Boranada", "Medical Device Park", "DMIC", "AIIMS", "IIT Jodhpur", "Mehrangarh", "Umaid Bhawan", "395 gaon", "23,000", "Pal Road", "Chopasni Housing Board", "Pali Road", "Investment", "kagaz jaanch", "Comment", "share", "real estate", "end mein"]
+HI = ["Ajmer-Jaipur", "Nagaur-Bikaner", "Jaisalmer", "Barmer", "Pali", "Amritsar-Jamnagar", "Pachpadra", "350 km", "Balesar", "Agolai", "480 crore", "474 crore", "Boranada", "Medical Device Park", "DMIC", "AIIMS", "IIT Jodhpur", "Mehrangarh", "Umaid Bhawan", "395 gaon", "23,000", "Pal Road", "Chopasni Housing Board", "Pali Road", "Investment", "kagaz jaanch", "Comment", "share", "real estate", "end mein"]
 def hl(t):
     for h in sorted(HI, key=len, reverse=True):
         i = t.lower().find(h.lower())
