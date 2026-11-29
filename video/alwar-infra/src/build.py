@@ -2,7 +2,7 @@
 import json, math, os
 P = "proj"
 LINES = [
-    "Chaliye, Alwar ka real estate samajhte hain.",
+    "Chaliye, Alwar ka real estate samajhte hain, aur end mein bataunga kahan invest karna sahi rahega.",
     "Alwar se highways Delhi-Gurugram, Sariska hote hue Jaipur, Tijara-Bhiwadi, Rajgarh, Behror aur Bharatpur tak jaate hain.",
     "Delhi-Mumbai Expressway Alwar zile se guzarta hai, aur Pinan par iska interchange hai.",
     "Delhi se Alwar Namo Bharat rapid rail approved hai, 164 km, 22 station, lekin Alwar tak teesre phase mein.",
@@ -383,9 +383,19 @@ H.append('<div class="ind" id="ind9b">Alwar Central: Squareyards, Sep 2026 &midd
 
 J.append(f'tl.to(["#cg", "#vg", "#mpb"], {{opacity:0, duration:.35}}, {S(8) - .2:.2f}); tl.set(["#cg", "#vg", "#mpb"], {{visibility:"hidden"}}, {S(8) + .2:.2f});')
 H.append('<div id="teaser">&#9889; END MEIN: KAHAN INVEST KAREIN?</div>')
-J.append(f'tl.fromTo("#teaser", {{opacity:0, scale:1.3}}, {{opacity:1, scale:1, duration:.35, ease:"back.out(2)", immediateRender:false}}, {FDX + .45:.2f});')
-J.append(f'tl.fromTo("#teaser", {{boxShadow:"0 0 0px rgba(60,230,90,0)"}}, {{boxShadow:"0 0 26px rgba(60,230,90,.9)", duration:.4, yoyo:true, repeat:5, ease:"sine.inOut", immediateRender:false}}, {FDX + .8:.2f});')
-J.append(f'tl.to("#teaser", {{top:300, scale:.82, duration:.6, ease:"power2.inOut"}}, {ta - .3:.2f}); tl.to("#teaser", {{opacity:0, duration:.4}}, {S(1) + 4.2:.2f});')
+J.append(f'tl.set("#teaser", {{top:300, scale:.82}}, 0); tl.fromTo("#teaser", {{opacity:0, y:-12}}, {{opacity:1, y:0, duration:.4, immediateRender:false}}, {ta - .1:.2f}); tl.fromTo("#teaser", {{boxShadow:"0 0 0px rgba(60,230,90,0)"}}, {{boxShadow:"0 0 26px rgba(60,230,90,.9)", duration:.4, yoyo:true, repeat:3, ease:"sine.inOut", immediateRender:false}}, {ta + .2:.2f});')
+J.append(f'tl.to("#teaser", {{opacity:0, duration:.4}}, {S(1) + 4.2:.2f});')
+# ---------- hook: INVEST neon + preview of the investment spots ----------
+tE = max(FDX + .3, wt(0, "end") - .05)
+H.append('<div id="neon">INVEST</div>')
+J.append(f'tl.to("#title", {{opacity:0, scale:.9, duration:.3}}, {tE - .05:.2f});')
+J.append(f'tl.fromTo("#neon", {{opacity:0}}, {{opacity:1, duration:.06, yoyo:true, repeat:5, immediateRender:false}}, {tE:.2f}); tl.set("#neon", {{opacity:1}}, {tE + .4:.2f}); tl.fromTo("#neon", {{textShadow:"0 0 10px #FF3246,0 0 30px #FF3246,0 0 60px #FF3246"}}, {{textShadow:"0 0 18px #FF5A6A,0 0 50px #FF3246,0 0 110px #FF3246", duration:.45, yoyo:true, repeat:5, ease:"sine.inOut", immediateRender:false}}, {tE + .4:.2f}); tl.to("#neon", {{opacity:0, duration:.35}}, {ta - .3:.2f});')
+sfx("impact-bass-1", tE, .4)
+HV = (wp(27.45, 76.80), 6000); CAMS.insert(1, (round(tE + .1, 2), .7, HV[0], HV[1]))
+for n_, (nm_, pp_, dy_, dx_) in enumerate([('TIJARA ROAD', (27.66, 76.70), -62, 0), ('BYPASS', (27.512, 76.585), 62, -120), ('MIA', (27.5217, 76.6842), 62, -40), ('BARODA MEO EXIT', (27.4787, 76.8410), -62, 40), ('PINAN EXIT', (27.268, 76.751), 62, -60), ('RUNDH SONKHARI', (27.24, 77.02), -62, 40)]):
+    tq = tE + .65 + n_ * .2
+    circ(wp(*pp_), tq, ta, HV[1] / 13, "#3CE65A")
+    q_ = wp(*pp_); lab(nm_, (q_[0] + dx_ * HV[1] / 1080, q_[1]), tq + .1, ta, tE + 1.0, dy=dy_, cls="gl"); sfx("pop", tq, .15)
 # ---------- section meter ----------
 SECS = [("CONNECTIVITY", S(1), S(4)), ("DEVELOPMENTS", S(4), S(8)), ("INVESTMENT", S(8), S(9))]
 H.append('<div id="meter">' + "".join(f'<div class="sg" id="sg{i}"><i id="sf{i}"></i><s id="sh{i}"></s><u id="bt{i}">&#9889;</u><b>{i + 1}. {n}</b></div>' for i, (n, _, _) in enumerate(SECS)) + '</div>')
@@ -495,6 +505,7 @@ CSS = """@font-face{font-family:Anton;src:url(assets/fonts/anton.woff2)}@font-fa
 .chap{position:absolute;left:0;right:0;top:760px;margin:0 auto;width:max-content;z-index:41;opacity:0;text-align:center;padding:18px 44px 22px;border-radius:14px;background:rgba(6,10,18,.9);border:3px solid #FFD400;box-shadow:0 0 40px rgba(255,212,0,.35)}
 .chap small{display:block;font:900 26px Mont;letter-spacing:.2em;color:#FFD400}.chap b{display:block;margin-top:4px;font:400 96px/1 Anton;color:#fff;letter-spacing:.03em}
 #teaser{position:absolute;left:0;right:0;top:700px;margin:0 auto;width:max-content;z-index:42;opacity:0;padding:12px 28px;border-radius:40px;background:rgba(6,10,18,.88);border:2.5px solid #3CE65A;color:#fff;font:900 34px Mont;letter-spacing:.04em}
+#neon{position:absolute;left:0;right:0;top:300px;text-align:center;z-index:42;opacity:0;font:400 230px/1 Anton;letter-spacing:.06em;color:#FFD6DA;-webkit-text-stroke:3px #FF3246;text-shadow:0 0 10px #FF3246,0 0 30px #FF3246,0 0 60px #FF3246}
 #cta{position:absolute;left:60px;right:60px;top:560px;opacity:0;text-align:center;z-index:22}#cta b{display:block;padding:26px;border-radius:8px;background:rgba(6,10,18,.95);border:2px solid #FFC42E;color:#fff;font:400 92px/1.05 Anton}
 #cta span{display:inline-block;margin-top:26px;padding:14px 34px;border-radius:6px;font:900 42px Mont;letter-spacing:.18em}#cta .c{background:#FFC42E;color:#111}#cta .s{margin-left:18px;background:#3FE0FF;color:#06101c}
 .cp{position:absolute;left:40px;right:40px;top:1470px;text-align:center;opacity:0;z-index:35}
