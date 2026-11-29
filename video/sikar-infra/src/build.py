@@ -5,11 +5,11 @@ LINES = [
     "Chaliye, Sikar ka real estate samajhte hain, aur end mein bataunga kahan invest karna sahi rahega.",
     "Sikar se highways Jaipur, Churu, Jhunjhunu, Khandela aur Didwana-Nagaur tak jaate hain.",
     "Kotputli-Kishangarh greenfield expressway Sikar zile mein Khandela, Palsana aur Khatu Shyam ji ke paas se guzrega, aur Kotputli-Bikaner expressway bhi prastavit hai.",
-    "Ringas se Khatu Shyam ji tak 254 crore ki nayi rail line ban rahi hai.",
-    "Khatu Shyam ji mein har saal 50 lakh se 1 crore shraddhalu aate hain, aur 100 crore ka corridor ban raha hai.",
+    "Ringas se Khatu Shyam ji tak nayi rail line ban rahi hai.",
+    "Khatu Shyam ji mein har saal 50 lakh se 1 crore shraddhalu aate hain, aur naya corridor ban raha hai.",
     "RIICO ka Ganeshwar industrial area demand mein pehle number par hai.",
     "Sikar mein lagbhag 1 lakh bacche coaching ke liye aate hain, isliye ise education city kehte hain.",
-    "Aur Sikar, Churu aur Jhunjhunu mein 1,277 crore ke 83 projects shuru hue hain.",
+    "Aur Sikar, Churu aur Jhunjhunu mein 83 naye vikas projects shuru hue hain.",
     "Sikar shehar mein average rate lagbhag 28,000 rupaye per gaj hai. Log Piprali Road aur Nawalgarh Road ki taraf ja rahe hain, kyunki coaching ke students se hostel aur kiraye ki demand hai, aur Khatu Shyam ji ke paas hotel aur dharamshala ki demand badh rahi hai. Investment ke liye Piprali Road, Khatu Shyam ji, Ringas, expressway ke aas-paas aur Ganeshwar dekhiye, lekin kagaz jaanch ke hi.",
     "Comment karke bataiye, aur share karo.",
 ]
@@ -256,15 +256,15 @@ SVG.append(f'<path id="rkl" pathLength="1" d="{pd([wp(*RG), wp(27.37, 75.48), wp
 draw("#rkl", wt(3, "Ringas"), 1.2, "power1.inOut"); hide("#rkl", S(4) - .1)
 mark(wp(*RG), wt(3, "Ringas"), S(4) - .1, "mk_rg"); lab("&#128646; RINGAS JN", wp(*RG), wt(3, "Ringas"), S(4) - .1, trl, dy=-60, cls="big")
 mark(wp(*KH), wt(3, "Khatu"), S(4) - .1, "mk_kh"); lab("KHATU SHYAM JI", wp(*KH), wt(3, "Khatu"), S(4) - .1, trl, dy=-60, cls="big")
-H.append('<div class="stat" id="rks"><div><b>&#8377;<em id="rkc">0</em> CR</b><span>NAYI RAIL LINE</span></div><div><b><em id="rkk">0</em> KM</b><span>RINGAS &rarr; KHATU</span></div></div>')
-show("#rks", wt(3, "254") - .2, S(4) - .1, "{opacity:0, y:30}", "opacity:1, y:0, duration:.35"); count("rkc", 0, 254, wt(3, "254"), .8); count("rkk", 0, 17, wt(3, "254"), .8)
+H.append('<div class="stat one" id="rks"><div><b><em id="rkk">0</em> KM</b><span>NAYI RAIL LINE &middot; RINGAS &rarr; KHATU</span></div></div>')
+show("#rks", wt(3, "rail") - .2, S(4) - .1, "{opacity:0, y:30}", "opacity:1, y:0, duration:.35"); count("rkk", 0, 17, wt(3, "rail"), .8)
 sfx("whoosh", wt(3, "Ringas"), .25)
 
 # ---------- 4 KHATU SHYAM JI ----------
 tkh = zoom(S(4) - .1, (wp(27.37, 75.40), 1500), 1.0)
 mark(wp(*KH), S(4) + .1, S(5) - .1, "mk_kh2"); lab("KHATU SHYAM JI", wp(*KH), S(4) + .2, S(5) - .1, tkh, dy=-70, cls="big")
 H.append('<div class="stat one" id="khs"><div><b>50 LAKH &ndash; 1 CR</b><span>SHRADDHALU HAR SAAL</span></div></div>'); show("#khs", wt(4, "50") - .2, S(5) - .1, "{opacity:0, y:30}", "opacity:1, y:0, duration:.35")
-H.append('<div class="mp" id="khc">&#8377;100 CR CORRIDOR</div>'); show("#khc", wt(4, "corridor") - .3, S(5) - .1, "{opacity:0, scale:1.3}", 'opacity:1, scale:1, duration:.3, ease:"back.out(2)"')
+H.append('<div class="mp" id="khc">KHATU SHYAM CORRIDOR</div>'); show("#khc", wt(4, "corridor") - .3, S(5) - .1, "{opacity:0, scale:1.3}", 'opacity:1, scale:1, duration:.3, ease:"back.out(2)"')
 H.append('<div class="ind" id="indkh">Railway Minister: 50&ndash;60 lakh &middot; Patrika: ~1 crore</div>'); show("#indkh", S(4) + .1, S(5) - .1, "{opacity:0}", "opacity:1, duration:.3")
 sfx("sparkle", wt(4, "50"), .25)
 
@@ -288,11 +288,11 @@ sfx("riser", S(6), .2)
 
 # ---------- 7 STATE PROJECTS ----------
 tpj = zoom(S(7) - .1, V_DIST, 1.0)
-H.append('<div class="stat" id="pjs"><div><b>&#8377;<em id="pjc">0</em> CR</b><span>VIKAS PROJECTS</span></div><div><b id="pjn">0</b><span>PROJECTS</span></div></div>')
-show("#pjs", wt(7, "1,277") - .3, S(8) - .1, "{opacity:0, y:30}", "opacity:1, y:0, duration:.35"); count("pjc", 0, 1277, wt(7, "1,277"), .9); count("pjn", 0, 83, wt(7, "83"), .7)
+H.append('<div class="stat one" id="pjs"><div><b id="pjn">0</b><span>NAYE VIKAS PROJECTS</span></div></div>')
+show("#pjs", wt(7, "83") - .3, S(8) - .1, "{opacity:0, y:30}", "opacity:1, y:0, duration:.35"); count("pjn", 0, 83, wt(7, "83"), .8)
 H.append('<div class="mp" id="pjd">SIKAR &middot; CHURU &middot; JHUNJHUNU</div>'); show("#pjd", wt(7, "Sikar") - .1, S(8) - .1, "{opacity:0, y:-20}", "opacity:1, y:0, duration:.3")
 J.append(f'tl.fromTo("#alw", {{fillOpacity:0}}, {{fillOpacity:.25, duration:.4, yoyo:true, repeat:3, immediateRender:false}}, {S(7):.2f});')
-sfx("ping", wt(7, "1,277"), .25)
+sfx("ping", wt(7, "83"), .25)
 
 # ---------- 8 RATES + WHERE + INVESTMENT ----------
 th = zoom(S(8) - .1, (wp(27.60, 75.14), 1900), 1.0)
@@ -373,7 +373,7 @@ for t0_, t1_ in ((S(1) + 1.6, S(1) + 4.5), (S(5) + .2, S(5) + 3.0), (S(8) + 1.6,
         J.append(f'tl.fromTo("#ng{k_+1}", {{scale:1}}, {{scale:1.12, duration:.18, yoyo:true, repeat:1, ease:"sine.inOut", immediateRender:false}}, {t0_ + .5 + k_ * .35:.2f});')
 J.insert(0, cam_js())
 # ---------- captions ----------
-HI = ["Jaipur", "Churu", "Jhunjhunu", "Khandela", "Didwana-Nagaur", "Kotputli-Kishangarh", "Palsana", "Khatu Shyam ji", "Kotputli-Bikaner", "Ringas", "254 crore", "1 crore", "100 crore", "Ganeshwar", "pehle number", "1 lakh", "education city", "1,277 crore", "83 projects", "28,000", "Piprali Road", "Nawalgarh Road", "Investment", "kagaz jaanch", "Comment", "share", "real estate", "end mein"]
+HI = ["Jaipur", "Churu", "Jhunjhunu", "Khandela", "Didwana-Nagaur", "Kotputli-Kishangarh", "Palsana", "Khatu Shyam ji", "Kotputli-Bikaner", "Ringas", "nayi rail line", "1 crore", "corridor", "Ganeshwar", "pehle number", "1 lakh", "education city", "83 naye vikas projects", "28,000", "Piprali Road", "Nawalgarh Road", "Investment", "kagaz jaanch", "Comment", "share", "real estate", "end mein"]
 def hl(t):
     for h in sorted(HI, key=len, reverse=True):
         i = t.lower().find(h.lower())
