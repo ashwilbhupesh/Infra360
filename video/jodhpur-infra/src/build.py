@@ -4,7 +4,7 @@ P = "proj"
 LINES = [
     "Chaliye, Jodhpur ka real estate samajhte hain, aur end mein bataunga kahan invest karna sahi rahega.",
     "Jodhpur se highways Ajmer-Jaipur, Nagaur-Bikaner, Jaisalmer, Barmer aur Pali tak jaate hain.",
-    "Amritsar-Jamnagar Expressway Jodhpur zile mein Balesar aur Agolai ke paas se guzarta hai. Aur Jaipur se Pachpadra tak 350 km ka naya greenfield expressway bhi Jodhpur hote hue aa raha hai.",
+    "Amritsar-Jamnagar Expressway Jodhpur zile mein Balesar aur Agolai ke paas se guzarta hai. Aur Jaipur se Pachpadra tak 350 km ka naya greenfield expressway bhi Jodhpur hote hue aa raha hai, jisse Jaipur-Jodhpur ka safar lagbhag dedh ghanta kam ho jayega.",
     "Jodhpur airport ka naya 480 crore ka terminal shuru ho chuka hai, aur railway station ka 474 crore mein heritage makeover ho raha hai.",
     "Boranada mein RIICO ka Medical Device Park aa raha hai, aur Jodhpur-Pali-Marwar industrial area DMIC ka hissa hai.",
     "AIIMS aur IIT Jodhpur shehar ko medical aur education hub bana rahe hain.",
@@ -368,6 +368,20 @@ for n_, (nm_, pp_, _, dy_, dx_) in enumerate(INV):
     tq = tE + .5 + n_ * .16
     circ(wp(*pp_), tq, ta - .1, HV[1] / 13, "#3CE65A")
     q_ = wp(*pp_); lab(nm_.replace(" &middot; ", " "), (q_[0] + dx_ * HV[1] / 1080, q_[1]), tq + .1, ta, tE + 1.0, dy=dy_, cls="gl"); sfx("pop", tq, .15)
+# ---------- photo thumbnails ----------
+def tnp(k, img, t1, t2, side="r", top=1000, pos="center", tag=""):
+    H.append(f'<div class="tn {side}" id="tn_{k}" style="top:{top}px"><div class="im" style="background-image:url(assets/img/{img});background-position:{pos}"></div>' + (f'<i class="tg2">{tag}</i>' if tag else '') + '</div>')
+    show(f"#tn_{k}", t1, t2, "{opacity:0, scale:.8}", 'opacity:1, scale:1, duration:.3, ease:"back.out(1.6)"')
+tnp("ex", "expressway.jpg", wt(2, "Expressway") + .3, wt(2, "Pachpadra") - .4, "l", 1180, "center", "Representative photo")
+H.append('<div class="news" id="nws"><img src="assets/img/news_hl.jpg"/><i>Dainik Bhaskar &middot; purani report (Pachpadra&ndash;Lalsot)</i></div>')
+show("#nws", wt(2, "dedh") - .3, S(3) - .1, "{opacity:0, y:40, scale:.9}", 'opacity:1, y:0, scale:1, duration:.35, ease:"power3.out"')
+tnp("ap", "airport.jpg", wt(3, "airport") + .2, wt(3, "railway") - .1, "l", 1180)
+tnp("st", "station.jpg", wt(3, "railway"), S(4) - .1, "r", 1180)
+tnp("in", "industry.jpg", wt(4, "Boranada") + .3, S(5) - .1, "l", 1180, "center", "Representative photo")
+tnp("ai", "aiims.jpg", wt(5, "AIIMS") - .1, S(6) - .1, "l", 1180)
+tnp("it", "iit.jpg", wt(5, "IIT"), S(6) - .1, "r", 1180)
+tnp("mg", "mehrangarh.jpg", wt(6, "Mehrangarh"), wt(6, "Umaid") - .05, "l", 1180, "70% center")
+tnp("ub", "umaid.jpg", wt(6, "Umaid"), S(7) - .1, "r", 1180)
 # ---------- section meter ----------
 SECS = [("CONNECTIVITY", S(1) + .4, S(4)), ("DEVELOPMENTS", S(4), S(8)), ("INVESTMENT", S(8), S(9))]
 H.append('<div id="meter">' + "".join(f'<div class="sg" id="sg{i}"><i id="sf{i}"></i><s id="sh{i}"></s><u id="bt{i}">&#9889;</u><b>{i + 1}. {n}</b></div>' for i, (n, _, _) in enumerate(SECS)) + '</div>')
@@ -390,7 +404,7 @@ show("#cta", S(9), None, "{opacity:0, y:40}", 'opacity:1, y:0, duration:.4, ease
 J.append(f'tl.to("#cta .c", {{scale:1.07, duration:.3, yoyo:true, repeat:3}}, {wt(9, "Comment"):.2f}); tl.to("#cta .s", {{scale:1.1, duration:.3, yoyo:true, repeat:3}}, {wt(9, "bataiye"):.2f});')
 sfx("sparkle", wt(9, "bataiye"), .3)
 
-H.append('<div id="credits"><b>CREDITS &amp; SOURCES</b><p>Map data &copy; OpenStreetMap contributors (ODbL)<br>Satellite: Sentinel-2 cloudless 2023 by EOX (CC BY 4.0)<br>Expressways: NHAI &middot; Patrika &middot; NBM&amp;CW<br>Airport: AAI &middot; BusinessToday &middot; GKToday<br>Station: Indian Railways &middot; Free Press Journal &middot; Patrika<br>Industry: RIICO &middot; Rising Rajasthan<br>Master plan: JDA Jodhpur (Master Plan 2031)<br>Rates: realtypromoo.com (broker / portal estimates)<br>Graphics: indicative locations</p><i>ASHWILLPOWER</i></div>')
+H.append('<div id="credits"><b>CREDITS &amp; SOURCES</b><p>Map data &copy; OpenStreetMap contributors (ODbL)<br>Satellite: Sentinel-2 cloudless 2023 by EOX (CC BY 4.0)<br>Expressways: NHAI &middot; Patrika &middot; NBM&amp;CW<br>Airport: AAI &middot; BusinessToday &middot; GKToday<br>Station: Indian Railways &middot; Free Press Journal &middot; Patrika<br>Industry: RIICO &middot; Rising Rajasthan<br>Master plan: JDA Jodhpur (Master Plan 2031)<br>Rates: realtypromoo.com (broker / portal estimates)<br>Photos: respective owners &middot; news: Dainik Bhaskar &middot; graphics indicative</p><i>ASHWILLPOWER</i></div>')
 show("#credits", E(9) + .6, None, "{opacity:0}", 'opacity:1, duration:.4')
 H.append('<div id="nudge"><span id="ng1"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-9.2-8.6C1.3 8.4 3 5 6.3 5c2 0 3.3 1.2 5.7 3.5C14.4 6.2 15.7 5 17.7 5 21 5 22.7 8.4 21.2 11.4 19 15.6 12 20 12 20z" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></svg>LIKE</span><span id="ng2"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></svg>COMMENT</span><span id="ng3"><svg viewBox="0 0 24 24"><path d="M21 3L10 14M21 3l-7 18-4-7-7-4z" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></svg>SHARE</span></div>')
 for t0_, t1_ in ((S(1) + 1.6, S(1) + 4.5), (S(5) + .2, S(5) + 3.0), (S(8) + 1.6, S(8) + 4.5)):
@@ -399,7 +413,7 @@ for t0_, t1_ in ((S(1) + 1.6, S(1) + 4.5), (S(5) + .2, S(5) + 3.0), (S(8) + 1.6,
         J.append(f'tl.fromTo("#ng{k_+1}", {{scale:1}}, {{scale:1.12, duration:.18, yoyo:true, repeat:1, ease:"sine.inOut", immediateRender:false}}, {t0_ + .5 + k_ * .35:.2f});')
 J.insert(0, cam_js())
 # ---------- captions ----------
-HI = ["Ajmer-Jaipur", "Nagaur-Bikaner", "Jaisalmer", "Barmer", "Pali", "Amritsar-Jamnagar", "Pachpadra", "350 km", "Balesar", "Agolai", "480 crore", "474 crore", "Boranada", "Medical Device Park", "DMIC", "AIIMS", "IIT Jodhpur", "Mehrangarh", "Umaid Bhawan", "395 gaon", "23,000", "Pal Road", "Chopasni Housing Board", "Pali Road", "Investment", "kagaz jaanch", "Comment", "share", "real estate", "end mein"]
+HI = ["Ajmer-Jaipur", "Nagaur-Bikaner", "Jaisalmer", "Barmer", "Pali", "Amritsar-Jamnagar", "Pachpadra", "350 km", "dedh ghanta", "Balesar", "Agolai", "480 crore", "474 crore", "Boranada", "Medical Device Park", "DMIC", "AIIMS", "IIT Jodhpur", "Mehrangarh", "Umaid Bhawan", "395 gaon", "23,000", "Pal Road", "Chopasni Housing Board", "Pali Road", "Investment", "kagaz jaanch", "Comment", "share", "real estate", "end mein"]
 def hl(t):
     for h in sorted(HI, key=len, reverse=True):
         i = t.lower().find(h.lower())
@@ -481,6 +495,8 @@ CSS = """@font-face{font-family:Anton;src:url(assets/fonts/anton.woff2)}@font-fa
 .chap small{display:block;font:900 26px Mont;letter-spacing:.2em;color:#FFD400}.chap b{display:block;margin-top:4px;font:400 96px/1 Anton;color:#fff;letter-spacing:.03em}
 #teaser{position:absolute;left:0;right:0;top:700px;margin:0 auto;width:max-content;z-index:42;opacity:0;padding:12px 28px;border-radius:40px;background:rgba(6,10,18,.88);border:2.5px solid #3CE65A;color:#fff;font:900 34px Mont;letter-spacing:.04em}
 #neon{position:absolute;left:0;right:0;top:300px;text-align:center;z-index:42;opacity:0;font:400 230px/1 Anton;letter-spacing:.06em;color:#FFD6DA;-webkit-text-stroke:3px #FF3246;text-shadow:0 0 10px #FF3246,0 0 30px #FF3246,0 0 60px #FF3246}
+.tn{position:absolute;width:520px;opacity:0;z-index:16;padding:6px;border-radius:10px;background:rgba(6,10,18,.94);border:2px solid #fff;box-shadow:0 14px 36px rgba(0,0,0,.6)}.tn.r{right:36px}.tn.l{left:36px}.tn .im{height:250px;border-radius:6px;background-size:cover;background-position:center}.tn .tg2{position:absolute;right:12px;top:12px;padding:2px 8px;border-radius:4px;background:rgba(0,0,0,.7);font:700 14px Mont;font-style:normal;color:#ddd}
+.news{position:absolute;left:60px;right:60px;top:1000px;opacity:0;z-index:17;padding:8px;border-radius:12px;background:#fff;box-shadow:0 20px 50px rgba(0,0,0,.7)}.news img{display:block;width:100%;border-radius:6px}.news i{display:block;margin-top:6px;font:700 16px Mont;font-style:normal;color:#555;text-align:right}
 #cta{position:absolute;left:60px;right:60px;top:560px;opacity:0;text-align:center;z-index:22}#cta b{display:block;padding:26px;border-radius:8px;background:rgba(6,10,18,.95);border:2px solid #FFC42E;color:#fff;font:400 92px/1.05 Anton}
 #cta span{display:inline-block;margin-top:26px;padding:14px 34px;border-radius:6px;font:900 42px Mont;letter-spacing:.18em}#cta .c{background:#FFC42E;color:#111}#cta .s{margin-left:18px;background:#3FE0FF;color:#06101c}
 .cp{position:absolute;left:40px;right:40px;top:1470px;text-align:center;opacity:0;z-index:35}
