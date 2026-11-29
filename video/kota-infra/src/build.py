@@ -4,7 +4,7 @@ P = "proj"
 LINES = [
     "Chaliye, Kota ka real estate samajhte hain.",
     "Kota se highways Bundi hote hue Jaipur, Jhalawar, Baran, Chittorgarh, Rawatbhata, Sangod aur Itawa tak jaate hain.",
-    "Delhi-Mumbai Expressway Kota se guzarta hai, aur Mukundra Hills mein tiger reserve ke neeche 8-lane highway underground jayega.",
+    "Delhi-Mumbai Expressway Kota zile mein Digod, Mukundra Hills aur Ramganj Mandi ke paas se guzarta hai.",
     "Shambhupura mein naya greenfield airport ban raha hai, target October 2027.",
     "RIICO ka Gundi Fatehpur aur Kasar mein 125 hectare ka naya industrial area aa raha hai.",
     "Coaching hostels mein bhi bacche wapas aa rahe hain.",
@@ -242,26 +242,21 @@ shade("Sangod", wt(1, "Sangod") - .1, wt(1, "Sangod") + 1.6); shade("Digod", wt(
 J.append(f'tl.to("#alw", {{opacity:.5, duration:.3}}, {S(1):.2f});')
 
 # ---------- 2 EXPRESSWAY + Mukundra tunnel ----------
-te = zoom(S(2) - .1, (wp(25.05, 76.0), 11500), 1.0)
+te = zoom(S(2) - .1, (wp(24.98, 76.02), 9800), 1.0)
 J.append(f'tl.to("#alw", {{opacity:1, duration:.3}}, {te - .3:.2f});')
 DME = [w for w in RD if "NE-4" in w["tags"].get("ref", "")]
 SVG.append('<g id="dme" style="opacity:0">' + "".join(f'<path class="dm" pathLength="1" d="{pd([wp(p["lat"], p["lon"]) for p in w["geometry"]])}" style="fill:none;stroke:{BLUE};stroke-width:9;stroke-linecap:round;vector-effect:non-scaling-stroke;stroke-dasharray:1;stroke-dashoffset:1;filter:drop-shadow(0 0 10px {BLUE})" data-l="{w["geometry"][0]["lat"]:.4f}"/>' for w in DME) + '</g>')
 td = max(te - .2, wt(2, "Expressway") - .2)
 J.append(f'tl.set("#dme", {{opacity:1}}, {td:.2f}); document.querySelectorAll("#dme .dm").forEach(e=>{{ const l=+e.dataset.l; tl.fromTo(e, {{strokeDashoffset:1}}, {{strokeDashoffset:0, duration:.25, ease:"none", immediateRender:false}}, {td:.2f} + (25.65-l)/1.0*1.1); }});')
 J.append(f'tl.to("#dme .dm", {{strokeWidth:5, duration:.3}}, {S(3) - .2:.2f}); tl.to("#dme", {{opacity:0, duration:.3}}, {S(3) + .3:.2f});')
-lab("DELHI&ndash;MUMBAI EXPRESSWAY", wp(25.35, 76.38), td + .4, S(3) + .2, te, dy=0, cls="rl blue")
+lab("DELHI&ndash;MUMBAI EXPRESSWAY", wp(25.50, 76.36), td + .4, S(3) + .2, te, dy=0, cls="rl blue")
 TUN = [w for w in DME if w["tags"].get("tunnel") == "yes"]
 tp_ = (sum(p["lat"] for w in TUN for p in w["geometry"]) / max(1, sum(len(w["geometry"]) for w in TUN)), sum(p["lon"] for w in TUN for p in w["geometry"]) / max(1, sum(len(w["geometry"]) for w in TUN))) if TUN else (24.85, 75.95)
 tt_ = wt(2, "Mukundra")
-SVG.append('<g id="tun" style="opacity:0">' + "".join(f'<path d="{pd([wp(p["lat"], p["lon"]) for p in w["geometry"]])}" style="fill:none;stroke:#FF4D6D;stroke-width:22;stroke-linecap:round;vector-effect:non-scaling-stroke;filter:drop-shadow(0 0 12px #FF4D6D)"/>' for w in TUN) + '</g>')
-show("#tun", tt_, S(3) + .1, "{opacity:0}", "opacity:1, duration:.3")
-mark(wp(*tp_), tt_, S(3) + .1, "mk_tun"); lab("MUKUNDRA TUNNEL", wp(*tp_), tt_ + .1, S(3) + .1, te, dy=-55, cls="big")
-lab("8-LANE &middot; UNDERGROUND &middot; TIGER RESERVE KE NEECHE", wp(*tp_), wt(2, "underground"), S(3) + .1, te, dy=55, cls="hot")
+for nm_, pp_, kw_, dy_ in (("DIGOD", (25.20, 76.08), "Digod", -64), ("MUKUNDRA HILLS", tp_, "Mukundra", -64), ("RAMGANJ MANDI", (24.63, 76.04), "Ramganj", 64)):
+    tq = wt(2, kw_); circ(wp(*pp_), tq, S(3) + .1, 5 * PXKM)
+    lab(nm_, wp(*pp_), tq + .15, S(3) + .1, te, dy=dy_ - 30 if dy_ < 0 else dy_ + 30, cls="big"); sfx("pop", tq, .25)
 shade(teh_of(tp_) or "Ramganj Mandi", tt_ - .1, S(3))
-card("c_tg2", "tig.jpg", "MUKUNDRA HILLS", "TIGER RESERVE", wt(2, "Mukundra") - .1, wt(2, "8-lane") - .2, top=860, tag="Representative photo", h=400)
-card("c_tun", "tun.jpg", "8-LANE &middot; UNDERGROUND", "TIGER RESERVE KE NEECHE", wt(2, "8-lane") - .15, S(3) - .05, top=860, tag="Representative photo", h=400)
-sfx("pop", tt_, .3)
-card("c_exp", "exp.jpg", "DELHI&ndash;MUMBAI EXPRESSWAY", "KOTA ZILE SE", wt(2, "guzarta"), tt_ - .1, top=860, h=380)
 
 KU = TOWN["Kunhari, Kota"]; TW = TOWN["Talwandi, Kota"]
 names(False, S(3) - .2)
@@ -305,10 +300,10 @@ ttr = zoom(S(6) - .1, V_TR, 1.0)
 RB = TOWN["Kota Barrage"]; GM = TOWN["Garadia Mahadev"]; MH = (24.93, 75.82)
 mark(wp(*RB), wt(6, "Chambal"), S(7) - .1, "mk_rf"); lab("CHAMBAL RIVERFRONT &middot; 26 GHAT", wp(*RB), wt(6, "Chambal"), S(7) - .1, ttr, dy=-55, cls="big")
 mark(wp(*MH), wt(6, "Mukundra"), S(7) - .1, "mk_mh"); lab("MUKUNDRA HILLS TIGER RESERVE", wp(*MH), wt(6, "Mukundra"), S(7) - .1, ttr, dy=55, cls="rl green")
-mark(wp(*GM), wt(6, "Garadia"), S(7) - .1, "mk_gm"); lab("GARADIA MAHADEV", wp(*GM), wt(6, "Garadia"), S(7) - .1, ttr, dy=-55, cls="tg")
-card("c_rf", "rf.jpg", "CHAMBAL RIVERFRONT", "26 GHAT", wt(6, "Chambal") + .1, wt(6, "Mukundra") - .05, top=860, tag="Kota", h=380)
-card("c_tg", "tig.jpg", "MUKUNDRA HILLS", "TIGER RESERVE &middot; SAFARI", wt(6, "Mukundra") - .05, wt(6, "Garadia") - .15, top=820, tag="Representative photo", h=460)
-card("c_gm", "gm.jpg", "GARADIA MAHADEV", "CHAMBAL VIEWPOINT", wt(6, "Garadia") - .1, S(7) - .05, top=860, tag="Kota", h=380)
+mark(wp(*GM), wt(6, "Garadia"), S(7) - .1, "mk_gm"); lab("GARADIA MAHADEV", (wp(*GM)[0] - 90 * V_TR[1] / 1080, wp(*GM)[1]), wt(6, "Garadia"), S(7) - .1, ttr, dy=62, cls="big")
+for k_, img_, t1_, t2_, side_ in (("rf", "rf.jpg", wt(6, "Chambal"), wt(6, "Mukundra") - .05, "r"), ("tg", "tig.jpg", wt(6, "Mukundra"), wt(6, "Garadia") - .05, "r"), ("gm", "gm.jpg", wt(6, "Garadia"), S(7) - .05, "r")):
+    H.append(f'<div class="tn {side_}" id="tn_{k_}"><div class="im" style="background-image:url(assets/img/{img_})"></div></div>')
+    show(f"#tn_{k_}", t1_, t2_, "{opacity:0, scale:.8}", 'opacity:1, scale:1, duration:.3, ease:"back.out(1.6)"')
 shade(teh_of(MH) or "Ramganj Mandi", wt(6, "Mukundra") - .1, wt(6, "Garadia")); shade(teh_of(GM) or "Ladpura", wt(6, "Garadia") - .1, S(7))
 sfx("pop", wt(6, "Chambal"), .3); sfx("pop", wt(6, "Mukundra"), .3)
 
@@ -383,7 +378,7 @@ H.append('<div id="credits"><b>CREDITS &amp; SOURCES</b><p>Map data &copy; OpenS
 show("#credits", E(9) + .6, None, "{opacity:0}", 'opacity:1, duration:.4')
 J.insert(0, cam_js())
 # ---------- captions ----------
-HI = ["NH-52", "NH-27", "Bundi", "Jaipur", "Jhalawar", "Baran", "Chittorgarh", "Mukundra", "8-lane", "underground", "41,000", "Kunhari", "Talwandi", "Baran Road", "Kyun?", "Investment", "kagaz jaanch", "seedha connection", "airport", "October 2027", "hostels", "wapas", "26 ghat", "Garadia Mahadev", "Gundi Fatehpur", "Kasar", "125 hectare", "Kota Junction", "2023", "115 gaon", "aapka gaon", "Comment", "share", "real estate"]
+HI = ["NH-52", "NH-27", "Bundi", "Jaipur", "Jhalawar", "Baran", "Chittorgarh", "Mukundra", "Digod", "Ramganj Mandi", "41,000", "Kunhari", "Talwandi", "Baran Road", "Kyun?", "Investment", "kagaz jaanch", "seedha connection", "airport", "October 2027", "hostels", "wapas", "26 ghat", "Garadia Mahadev", "Gundi Fatehpur", "Kasar", "125 hectare", "Kota Junction", "2023", "115 gaon", "aapka gaon", "Comment", "share", "real estate"]
 def hl(t):
     for h in sorted(HI, key=len, reverse=True):
         i = t.lower().find(h.lower())
@@ -455,6 +450,7 @@ CSS = """@font-face{font-family:Anton;src:url(assets/fonts/anton.woff2)}@font-fa
 #title{position:absolute;left:0;right:0;top:300px;text-align:center;z-index:34}#title span{display:block;font:400 230px/1 Anton;color:#FF3246;text-shadow:0 8px 40px rgba(0,0,0,.8);opacity:0}
 #title b{display:block;font:400 120px/1 Anton;color:#fff;letter-spacing:.04em;opacity:0}#title i{display:inline-block;margin-top:18px;padding:10px 30px;border-radius:40px;background:#FFC42E;color:#111;font:900 42px Mont;font-style:normal;letter-spacing:.06em;opacity:0}
 #grit{position:absolute;inset:0;z-index:4;opacity:0;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,rgba(0,0,0,0) 40%,rgba(0,0,0,.65) 100%),repeating-radial-gradient(circle at 30% 20%,rgba(255,255,255,.025) 0 2px,rgba(0,0,0,0) 2px 5px)}
+.tn{position:absolute;top:250px;width:440px;opacity:0;z-index:16;padding:6px;border-radius:10px;background:rgba(6,10,18,.94);border:2px solid #fff;box-shadow:0 14px 36px rgba(0,0,0,.6)}.tn.r{right:40px}.tn.l{left:40px}.tn .im{height:270px;border-radius:6px;background-size:cover;background-position:center}
 #cta{position:absolute;left:60px;right:60px;top:560px;opacity:0;text-align:center;z-index:22}#cta b{display:block;padding:26px;border-radius:8px;background:rgba(6,10,18,.95);border:2px solid #FFC42E;color:#fff;font:400 92px/1.05 Anton}
 #cta span{display:inline-block;margin-top:26px;padding:14px 34px;border-radius:6px;font:900 42px Mont;letter-spacing:.18em}#cta .c{background:#FFC42E;color:#111}#cta .s{margin-left:18px;background:#3FE0FF;color:#06101c}
 .cp{position:absolute;left:40px;right:40px;top:1470px;text-align:center;opacity:0;z-index:35}
