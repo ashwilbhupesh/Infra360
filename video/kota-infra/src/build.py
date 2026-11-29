@@ -238,6 +238,13 @@ for g, ref, sec, name, t0, nk in GROUPS:
     sfx("click-soft", t0, .18); sfx("pop", t0 + .9, .2)
 H.append('<div class="thumb" id="c_br"><div class="im" style="background-image:url(assets/img/br.jpg)"></div><b>CHAMBAL CABLE BRIDGE</b><span>KOTA BYPASS</span></div>')
 show("#c_br", wt(1, "Baran") - .1, S(2) - .1, "{opacity:0, x:-60}", 'opacity:1, x:0, duration:.35, ease:"power3.out"')
+B0 = TOWN["Bundi"]; JP = TOWN["Jaipur"]
+ja0 = wp(B0[0] + .20, B0[1] + .005); ja1 = wp(B0[0] + .62, B0[1] + .03)
+SVG.append(f'<defs><marker id="ahj" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#FFD400"/></marker></defs>')
+SVG.append(f'<path id="arj" pathLength="1" d="M{ja0[0]:.0f} {ja0[1]:.0f} L{ja1[0]:.0f} {ja1[1]:.0f}" marker-end="url(#ahj)" style="fill:none;stroke:#FFD400;stroke-width:8;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;vector-effect:non-scaling-stroke;filter:drop-shadow(0 0 8px #FFD400);opacity:0"/>')
+draw("#arj", wt(1, "Jaipur") - .1, .5, "power2.out"); hide("#arj", S(2) + .1)
+lab("JAIPUR &uarr;", wp(B0[0] + .70, B0[1] + .035), wt(1, "Jaipur") + .3, S(2) + .2, tc, dy=0, cls="big")
+sfx("whoosh-short", wt(1, "Jaipur") - .1, .25)
 shade("Sangod", wt(1, "Sangod") - .1, wt(1, "Sangod") + 1.6); shade("Digod", wt(1, "Itawa") - .1, S(2) - .1)
 J.append(f'tl.to("#alw", {{opacity:.5, duration:.3}}, {S(1):.2f});')
 
