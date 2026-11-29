@@ -3,16 +3,16 @@ import json, math, os
 P = "proj"
 LINES = [
     "Chaliye, Kota ka real estate samajhte hain.",
-    "Kota se chaaron taraf highways nikalte hain. Ek taraf Bundi hote hue Jaipur, doosri taraf Jhalawar. Phir Baran aur Chittorgarh ki taraf, aur Rawatbhata, Sangod aur Itawa ki taraf bhi. Yaani Jaipur, Udaipur aur Gwalior tak seedha connection.",
-    "Delhi-Mumbai Expressway Kota zile se guzarta hai, aur Mukundra Hills mein tiger reserve ke neeche 4.9 km ka 8-lane tunnel ban raha hai.",
-    "Kota shehar mein average listing rate lagbhag 41,000 rupaye per gaj hai. Log ab Kunhari, Talwandi aur Baran Road ki taraf ja rahe hain. Kyun? Kyunki naya airport Bundi road ki taraf hai, aur coaching ke students wapas aa rahe hain. Investment ke liye airport wali Bundi road side, Kunhari aur Talwandi ke coaching areas mein rental, expressway ke exits ke paas, aur Gundi Fatehpur aur Kasar jaise industrial areas ke aas-paas ki zameen achha option hai, lekin kagaz jaanch ke hi.",
-    "Shambhupura mein 1,507 crore ka naya greenfield airport ban raha hai, 440 hectare mein, aur target October 2027 hai.",
-    "Coaching mein 2026-27 ke admissions 20 se 30 percent badhe hain, matlab hostel aur kiraye ki demand wapas.",
-    "Chambal Riverfront par 26 ghat hain, aur Mukundra Hills tiger reserve aur Garadia Mahadev tourism badha rahe hain.",
-    "RIICO ka naya Gundi Fatehpur, aur Kasar mein 125 hectare ka naya industrial area aa raha hai.",
-    "Kota Junction Delhi-Mumbai main rail line par hai, aur Kota Development Authority 2023 se shehar ka vikas sambhal rahi hai.",
-    "Kota Master Plan 2031 mein 115 gaon shamil hain. Kahin aapka gaon toh nahi?",
-    "Comment karo aapka gaon kaunsa hai, aur jo Kota mein zameen dekh raha hai, usko share karo.",]
+    "Kota se highways Bundi hote hue Jaipur, Jhalawar, Baran, Chittorgarh, Rawatbhata, Sangod aur Itawa tak jaate hain.",
+    "Delhi-Mumbai Expressway Kota se guzarta hai, aur Mukundra Hills mein tiger reserve ke neeche 4.9 km ka 8-lane tunnel ban raha hai.",
+    "Kota shehar mein average rate lagbhag 41,000 rupaye per gaj hai. Log Kunhari, Talwandi aur Baran Road ki taraf ja rahe hain. Investment ke liye Bundi road, coaching areas, expressway exits aur Gundi Fatehpur, Kasar jaise industrial areas ke paas dekhiye, lekin kagaz jaanch ke hi.",
+    "Shambhupura mein 1,507 crore ka naya greenfield airport ban raha hai, 440 hectare mein, target October 2027.",
+    "Coaching admissions 20 se 30 percent badhe hain, matlab hostel aur kiraye ki demand wapas.",
+    "Chambal Riverfront, Mukundra Hills tiger reserve aur Garadia Mahadev tourism badha rahe hain.",
+    "RIICO ka Gundi Fatehpur aur Kasar mein 125 hectare ka naya industrial area aa raha hai.",
+    "Master Plan 2031 mein 115 gaon shamil hain. Kahin aapka gaon toh nahi?",
+    "Comment karo aapka gaon kaunsa hai, aur share karo.",
+]
 VOICE = os.path.exists("rec/phrases.json")
 if VOICE: PH = json.load(open("rec/phrases.json"))
 else:
@@ -35,7 +35,7 @@ def wt(k, w, n=1):
     s = PH[k]["t"].lower(); i = -1
     for _ in range(n): i = s.find(w.lower(), i + 1)
     assert i >= 0, (k, w); return round(tchar(k, i), 2)
-END = round(E(10) + 3.6, 2)
+END = round(E(9) + 3.6, 2)
 
 def wp(lat, lon):
     n = 2 ** 13
@@ -190,9 +190,9 @@ J.append(f'tl.set("#tnames", {{opacity:1}}, {ta - .3:.2f});')
 J.append(f'document.querySelectorAll(".tnm").forEach((e,i)=>{{ tl.fromTo(e, {{opacity:0}}, {{opacity:1, duration:.25, immediateRender:false}}, {ta - .3:.2f} + i*.12); }});')
 J.append(f'tl.fromTo(".th", {{fillOpacity:0}}, {{fillOpacity:.18, duration:.2, yoyo:true, repeat:1, stagger:.12, immediateRender:false}}, {ta - .3:.2f});')
 tr_ = ta + .3
-J.append(f'tl.set("#rail", {{opacity:1}}, {tr_:.2f}); tl.fromTo("#rail .rw", {{strokeDashoffset:1}}, {{strokeDashoffset:0, duration:.9, ease:"power1.inOut", immediateRender:false}}, {tr_:.2f}); tl.to("#rail .rw", {{strokeWidth:3, opacity:.6, duration:.4}}, {wt(1, "Ek taraf") - .2:.2f});')
-lab("&#128646; RAIL: DELHI&ndash;MUMBAI LINE", wp(25.45, 76.05), tr_ + .3, wt(1, "Ek taraf"), ta, dy=0, cls="rl white")
-J.append(f'tl.to(".tnm", {{opacity:.55, duration:.3}}, {wt(1, "Ek taraf") - .2:.2f});')
+J.append(f'tl.set("#rail", {{opacity:1}}, {tr_:.2f}); tl.fromTo("#rail .rw", {{strokeDashoffset:1}}, {{strokeDashoffset:0, duration:.9, ease:"power1.inOut", immediateRender:false}}, {tr_:.2f}); tl.to("#rail .rw", {{strokeWidth:3, opacity:.6, duration:.4}}, {wt(1, "Bundi") - .2:.2f});')
+lab("&#128646; RAIL: DELHI&ndash;MUMBAI LINE", wp(25.45, 76.05), tr_ + .3, wt(1, "Bundi"), ta, dy=0, cls="rl white")
+J.append(f'tl.to(".tnm", {{opacity:.55, duration:.3}}, {wt(1, "Bundi") - .2:.2f});')
 def shade(nm, t, until, op=.42):
     if nm not in TEH: return
     k = list(TEH).index(nm) + 1
@@ -237,7 +237,7 @@ for g, ref, sec, name, t0, nk in GROUPS:
     lab(f"{dn}", wp(*dp), t0 + .3, S(2) + .2, tc, dy=-88, cls="big")
     sfx("click-soft", t0, .18); sfx("pop", t0 + .9, .2)
 H.append('<div class="thumb" id="c_br"><div class="im" style="background-image:url(assets/img/br.jpg)"></div><b>CHAMBAL CABLE BRIDGE</b><span>KOTA BYPASS</span></div>')
-show("#c_br", wt(1, "Phir") - .1, S(2) - .1, "{opacity:0, x:-60}", 'opacity:1, x:0, duration:.35, ease:"power3.out"')
+show("#c_br", wt(1, "Baran") - .1, S(2) - .1, "{opacity:0, x:-60}", 'opacity:1, x:0, duration:.35, ease:"power3.out"')
 shade("Sangod", wt(1, "Sangod") - .1, wt(1, "Sangod") + 1.6); shade("Digod", wt(1, "Itawa") - .1, S(2) - .1)
 J.append(f'tl.to("#alw", {{opacity:.5, duration:.3}}, {S(1):.2f});')
 
@@ -265,7 +265,7 @@ card("c_exp", "exp.jpg", "DELHI&ndash;MUMBAI EXPRESSWAY", "KOTA ZILE SE", wt(2, 
 # ---------- 3 RATES + HOT AREAS + WHY ----------
 V_HOT = (wp(25.19, 75.87), 2700)
 th = zoom(S(3) - .1, V_HOT, 1.0)
-names(False, S(3) - .2); names(True, S(8) - .2); names(False, S(9) - .2)
+names(False, S(3) - .2)
 H.append('<div class="rate" id="rate"><small>KOTA SHEHAR &middot; AVERAGE LISTING RATE</small><b>&#8377;<em id="rv">0</em></b><span>PER GAJ (SQ YARD) &middot; LAGBHAG</span></div>')
 show("#rate", S(3) + .1, wt(3, "Log") + .1, "{opacity:0, y:-30}", 'opacity:1, y:0, duration:.35, ease:"power3.out"'); count("rv", 0, 41000, wt(3, "41,000") - .7, .9); sfx("ping", wt(3, "41,000"), .25)
 def hot(gid, ws, t0, until, col="#FF5FD2"):
@@ -280,23 +280,19 @@ H.append('<div class="hl" id="hlist"><small>LOG YAHAN JA RAHE HAIN</small>'
          '<div class="r" id="h1"><b>KUNHARI</b><i>~&#8377;30,000/gaj</i></div>'
          '<div class="r" id="h2"><b>TALWANDI</b><i>~&#8377;40,500/gaj</i></div>'
          '<div class="r" id="h3"><b>BARAN ROAD</b><i>HOT ADDRESS</i></div></div>')
-show("#hlist", wt(3, "Log") - .1, wt(3, "Kyun") - .1, "{opacity:0, y:-30}", 'opacity:1, y:0, duration:.3')
+show("#hlist", wt(3, "Log") - .1, wt(3, "Investment") - .1, "{opacity:0, y:-30}", 'opacity:1, y:0, duration:.3')
 for k_, w_ in (("h1", "Kunhari"), ("h2", "Talwandi"), ("h3", "Baran")):
     show("#" + k_, wt(3, w_) - .1, None, "{opacity:0, x:-40}", 'opacity:1, x:0, duration:.3, ease:"power3.out"'); sfx("click-soft", wt(3, w_), .2)
-H.append('<div class="why" id="why"><b>KYUN?</b><div class="r" id="w1">&#10148; NAYA AIRPORT &middot; BUNDI ROAD SIDE</div><div class="r" id="w2">&#10148; COACHING STUDENTS WAPAS</div></div>')
 H.append('<div class="why inv" id="inv"><b>INVESTMENT OPPORTUNITY</b><div class="r" id="iv0">&#10003; BUNDI ROAD &middot; AIRPORT SIDE</div><div class="r" id="iv1">&#10003; KUNHARI &middot; TALWANDI &middot; RENTAL</div><div class="r" id="iv2">&#10003; EXPRESSWAY EXITS</div><div class="r" id="iv3">&#10003; INDUSTRIAL &middot; GUNDI FATEHPUR &middot; KASAR</div><div class="warn">&#9888; KAGAZ JAANCH KE HI</div></div>')
 show("#inv", wt(3, "Investment") - .1, S(4) - .1, "{opacity:0, scale:1.2}", 'opacity:1, scale:1, duration:.3, ease:"back.out(2)"'); sfx("impact-bass-1", wt(3, "Investment"), .25)
-for n_, (_, kw_) in enumerate([('BUNDI ROAD &middot; AIRPORT SIDE', 'Bundi road'), ('KUNHARI &middot; TALWANDI &middot; RENTAL', 'coaching'), ('EXPRESSWAY EXITS', 'exits'), ('INDUSTRIAL &middot; GUNDI FATEHPUR &middot; KASAR', 'industrial')]): show(f"#iv{n_}", wt(3, kw_, {'Bundi road': 2, 'Kunhari': 2}.get(kw_, 1)) - .1, None, "{opacity:0, x:-40}", 'opacity:1, x:0, duration:.3')
+for n_, (_, kw_) in enumerate([('BUNDI ROAD &middot; AIRPORT SIDE', 'Bundi road'), ('KUNHARI &middot; TALWANDI &middot; RENTAL', 'coaching'), ('EXPRESSWAY EXITS', 'exits'), ('INDUSTRIAL &middot; GUNDI FATEHPUR &middot; KASAR', 'industrial')]): show(f"#iv{n_}", wt(3, kw_, {}.get(kw_, 1)) - .1, None, "{opacity:0, x:-40}", 'opacity:1, x:0, duration:.3')
 tiv = zoom(wt(3, "Investment") - .1, (wp(25.07, 75.93), 6300), 1.0)
-for n_, (nm_, pp_, kw_, dy_, dx_) in enumerate([('BUNDI ROAD SIDE', (25.27, 75.82), 'Bundi road', -62, 0), ('KUNHARI / TALWANDI', (25.18, 75.84), 'Kunhari', 62, -150), ('EXIT &middot; NH-27', (25.167, 76.081), 'exits', -62, 80), ('EXIT &middot; NH-52', (24.900, 75.960), 'exits', -62, 170), ('KASAR', (24.993, 75.924), 'Kasar', 62, -140), ('GUNDI FATEHPUR', (24.82, 75.95), 'Gundi', 62, -60)]):
-    tt_ = max(tiv, wt(3, kw_, {'Bundi road': 2, 'Kunhari': 2}.get(kw_, 1)))
+for n_, (nm_, pp_, kw_, dy_, dx_) in enumerate([('BUNDI ROAD SIDE', (25.27, 75.82), 'Bundi road', -62, 0), ('KUNHARI / TALWANDI', (25.18, 75.84), 'coaching', 62, -150), ('EXIT &middot; NH-27', (25.167, 76.081), 'exits', -62, 80), ('EXIT &middot; NH-52', (24.900, 75.960), 'exits', -62, 170), ('KASAR', (24.993, 75.924), 'Kasar', 62, -140), ('GUNDI FATEHPUR', (24.82, 75.95), 'Gundi', 62, -60)]):
+    tt_ = max(tiv, wt(3, kw_, {}.get(kw_, 1)))
     circ(wp(*pp_), tt_, S(4) - .1, None, "#3CE65A")
     q_ = wp(*pp_); w_ = cam_at(tiv + .1)[1]
     lab(nm_, (q_[0] + dx_ * w_ / 1080, q_[1]), tt_ + .15, S(4) - .1, tiv, dy=dy_, cls="gl"); sfx("pop", tt_, .2)
 show("#inv .warn", wt(3, "kagaz") - .1, None, "{opacity:0, scale:1.3}", 'opacity:1, scale:1, duration:.3')
-show("#why", wt(3, "Kyun") - .1, wt(3, "Investment") - .1, "{opacity:0, scale:1.3}", 'opacity:1, scale:1, duration:.3, ease:"back.out(2)"'); sfx("impact-bass-1", wt(3, "Kyun"), .25)
-show("#w1", wt(3, "airport"), None, "{opacity:0, x:-40}", 'opacity:1, x:0, duration:.3'); show("#w2", wt(3, "coaching") - .1, None, "{opacity:0, x:-40}", 'opacity:1, x:0, duration:.3')
-J.append(f'tl.set("#rd_n", {{opacity:1}}, {wt(3, "airport"):.2f}); tl.set("#rd_n .rd", {{strokeDashoffset:0}}, {wt(3, "airport"):.2f}); tl.fromTo("#rd_n .rd", {{opacity:.3, strokeWidth:6}}, {{opacity:1, strokeWidth:16, duration:.3, repeat:3, yoyo:true, immediateRender:false}}, {wt(3, "airport"):.2f}); tl.to("#rd_n", {{opacity:0, duration:.3}}, {S(4) - .2:.2f});')
 H.append('<div class="ind" id="ind3">Listing portals / 2bigha (2026) &middot; registry rate alag ho sakta hai</div>'); show("#ind3", S(3) + .1, S(4) - .1, "{opacity:0}", "opacity:1, duration:.3")
 
 # ---------- 4 AIRPORT ----------
@@ -351,17 +347,10 @@ shade(teh_of(GF) or "Ramganj Mandi", wt(7, "Gundi") - .1, wt(7, "Kasar")); shade
 card("c_ind", "ind.jpg", "RIICO INDUSTRIAL AREAS", "KOTA", wt(7, "industrial") - .2, S(8) - .05, top=900, h=340)
 sfx("pop", wt(7, "Gundi"), .3); sfx("pop", wt(7, "Kasar"), .3)
 
-# ---------- 8 RAIL + KDA ----------
-trl = zoom(S(8) - .1, (wp(25.15, 75.95), 11000), 1.0)
-KJ = TOWN["Kota Junction"]; mark(wp(*KJ), wt(8, "Junction"), S(9) - .1, "mk_kj")
-lab("&#128646; KOTA JUNCTION", wp(*KJ), wt(8, "Junction"), S(9) - .1, trl, dy=-55, cls="big")
-J.append(f'tl.set("#rail", {{opacity:1}}, {S(8):.2f}); tl.fromTo("#rail .rw", {{strokeWidth:3, opacity:.6}}, {{strokeWidth:9, opacity:1, duration:.3, repeat:3, yoyo:true, immediateRender:false}}, {wt(8, "rail"):.2f}); tl.to("#rail", {{opacity:.5, duration:.3}}, {S(9) - .2:.2f});')
-H.append('<div class="mp" id="kda" style="top:300px">KOTA DEVELOPMENT AUTHORITY &middot; 2023</div>'); show("#kda", wt(8, "Development") - .1, S(9) - .1, "{opacity:0, scale:1.3}", 'opacity:1, scale:1, duration:.3, ease:"back.out(2)"')
-
 # ---------- 9 MASTER PLAN 115 GAON ----------
 V_86 = (wp(25.18, 75.84), 2500)
-t9 = zoom(S(9) - .1, V_86, 1.1)
-J.append(f'tl.to("#night", {{opacity:.72, duration:.6}}, {S(9) - .1:.2f}); tl.to("#alw", {{opacity:0, duration:.3}}, {S(9):.2f}); tl.to("#rail", {{opacity:0, duration:.3}}, {S(9):.2f});')
+t9 = zoom(S(8) - .1, V_86, 1.1)
+J.append(f'tl.to("#night", {{opacity:.72, duration:.6}}, {S(8) - .1:.2f}); tl.to("#alw", {{opacity:0, duration:.3}}, {S(8):.2f}); tl.to("#rail", {{opacity:0, duration:.3}}, {S(8):.2f});')
 VIL = json.load(open("vil.json"))["elements"]
 cand = sorted([(e["lat"], e["lon"]) for e in VIL if km((e["lat"], e["lon"]), ALW) > 3.5], key=lambda q: km(q, ALW))[:115]
 NG = len(cand)
@@ -370,27 +359,27 @@ SVG.append(f'<circle id="cg" cx="{CW[0]:.0f}" cy="{CW[1]:.0f}" r="{5 * PXKM:.0f}
 SVG.append('<g id="vg">' + "".join(f'<path class="vl" pathLength="1" d="M{wp(*q)[0]:.0f} {wp(*q)[1]:.0f} L{CW[0]:.0f} {CW[1]:.0f}" style="fill:none;stroke:#FFD36B;stroke-width:2;vector-effect:non-scaling-stroke;stroke-dasharray:1;stroke-dashoffset:1;opacity:0"/><circle class="vd" cx="{wp(*q)[0]:.0f}" cy="{wp(*q)[1]:.0f}" r="8" style="fill:#FFE9A8;opacity:0;filter:drop-shadow(0 0 10px #FFC42E) drop-shadow(0 0 3px #fff)"/>' for q in cand) + '</g>')
 RMX = max(km(q, ALW) for q in cand)
 SVG.append(f'<circle id="mpb" cx="{CW[0]:.0f}" cy="{CW[1]:.0f}" r="{4 * PXKM:.0f}" style="fill:none;stroke:{CYAN};stroke-width:5;stroke-dasharray:14 10;vector-effect:non-scaling-stroke;opacity:0;filter:drop-shadow(0 0 8px {CYAN})"/>')
-t86 = wt(9, "115") - .3
+t86 = wt(8, "115") - .3
 J.append(f'tl.fromTo("#cg", {{opacity:0}}, {{opacity:1, duration:.5, immediateRender:false}}, {t9 - .3:.2f});')
 J.append(f'document.querySelectorAll("#vg .vd").forEach((e,i)=>{{ tl.fromTo(e, {{opacity:0}}, {{opacity:1, duration:.12, immediateRender:false}}, {t86:.2f} + i*.014); }});')
 J.append(f'document.querySelectorAll("#vg .vl").forEach((e,i)=>{{ if(i%10) return; tl.fromTo(e, {{strokeDashoffset:1, opacity:0}}, {{strokeDashoffset:0, opacity:.55, duration:.6, ease:"power2.inOut", immediateRender:false}}, {t86 + .5:.2f} + i*.01); }});')
 J.append(f'tl.fromTo("#vg .vd", {{opacity:1}}, {{opacity:.45, duration:.35, yoyo:true, repeat:7, stagger:{{each:.004, from:"random"}}, ease:"sine.inOut", immediateRender:false}}, {t86 + 1.9:.2f});')
 J.append(f'tl.to("#cg", {{attr:{{r:{RMX * PXKM:.0f}}}, duration:2.2, ease:"power2.out"}}, {t86 + .6:.2f});')
 J.append(f'tl.fromTo("#mpb", {{opacity:0, attr:{{r:{4 * PXKM:.0f}}}}}, {{opacity:1, attr:{{r:{(RMX + .8) * PXKM:.0f}}}, duration:2.0, ease:"power2.out", immediateRender:false}}, {t86 + .9:.2f});')
-H.append('<div class="stat one" id="g86"><div><b id="gn">0</b><span>GAON &middot; MASTER PLAN 2031</span></div></div>'); show("#g86", t86, S(10) + .3, "{opacity:0, y:30}", "opacity:1, y:0, duration:.35"); count("gn", 0, 115, t86 + .05, 1.6)
-H.append('<div id="aap">AAPKA GAON?</div>'); show("#aap", wt(9, "Kahin") - .1, S(10) + .3, "{opacity:0, scale:2}", 'opacity:1, scale:1, duration:.35, ease:"back.out(2)"')
-J.append(f'tl.to("#aap", {{scale:1.08, duration:.3, yoyo:true, repeat:5}}, {wt(9, "Kahin") + .3:.2f});')
-H.append('<div class="ind" id="ind9">Illustrative &middot; gaon ki list official nahi</div>'); show("#ind9", t86, S(10) + .3, "{opacity:0}", "opacity:1, duration:.3")
-sfx("riser", t86 - .2, .25); sfx("sparkle", wt(9, "Kahin"), .3)
+H.append('<div class="stat one" id="g86"><div><b id="gn">0</b><span>GAON &middot; MASTER PLAN 2031</span></div></div>'); show("#g86", t86, S(9) + .3, "{opacity:0, y:30}", "opacity:1, y:0, duration:.35"); count("gn", 0, 115, t86 + .05, 1.6)
+H.append('<div id="aap">AAPKA GAON?</div>'); show("#aap", wt(8, "Kahin") - .1, S(9) + .3, "{opacity:0, scale:2}", 'opacity:1, scale:1, duration:.35, ease:"back.out(2)"')
+J.append(f'tl.to("#aap", {{scale:1.08, duration:.3, yoyo:true, repeat:5}}, {wt(8, "Kahin") + .3:.2f});')
+H.append('<div class="ind" id="ind9">Illustrative &middot; gaon ki list official nahi</div>'); show("#ind9", t86, S(9) + .3, "{opacity:0}", "opacity:1, duration:.3")
+sfx("riser", t86 - .2, .25); sfx("sparkle", wt(8, "Kahin"), .3)
 
 # ---------- 10 CTA ----------
 H.append('<div id="cta"><b>AAPKA GAON KAUNSA?</b><span class="c">COMMENT KARO</span><span class="s">&#10150; SHARE KARO</span></div>')
-show("#cta", S(10), None, "{opacity:0, y:40}", 'opacity:1, y:0, duration:.4, ease:"power3.out"')
-J.append(f'tl.to("#cta .c", {{scale:1.07, duration:.3, yoyo:true, repeat:3}}, {wt(10, "Comment"):.2f}); tl.to("#cta .s", {{scale:1.1, duration:.3, yoyo:true, repeat:3}}, {wt(10, "share"):.2f});')
-sfx("sparkle", wt(10, "share"), .3)
+show("#cta", S(9), None, "{opacity:0, y:40}", 'opacity:1, y:0, duration:.4, ease:"power3.out"')
+J.append(f'tl.to("#cta .c", {{scale:1.07, duration:.3, yoyo:true, repeat:3}}, {wt(9, "Comment"):.2f}); tl.to("#cta .s", {{scale:1.1, duration:.3, yoyo:true, repeat:3}}, {wt(9, "share"):.2f});')
+sfx("sparkle", wt(9, "share"), .3)
 
 H.append('<div id="credits"><b>CREDITS &amp; SOURCES</b><p>Map data &copy; OpenStreetMap contributors (ODbL)<br>Satellite: Sentinel-2 cloudless 2023 by EOX (CC BY 4.0)<br>Airport: AAI &middot; Rajasthan Govt &middot; Swarajya, Sangri Today<br>Expressway: NHAI &middot; India TV &middot; ParkPing<br>Industry &amp; KDA: RIICO &middot; Patrika &middot; PRS (KDA Act 2023)<br>Coaching: PTI &middot; ThePrint &middot; Free Press Journal<br>Rates: 99acres &middot; 2bigha (listing rates, indicative)<br>Master plan: 1acre.in &middot; Tourism: Curly Tales, Kota Tourism<br>Photos: respective owners &middot; airport image = proposed render</p><i>ASHWILLPOWER</i></div>')
-show("#credits", E(10) + .6, None, "{opacity:0}", 'opacity:1, duration:.4')
+show("#credits", E(9) + .6, None, "{opacity:0}", 'opacity:1, duration:.4')
 J.insert(0, cam_js())
 # ---------- captions ----------
 HI = ["NH-52", "NH-27", "Bundi", "Jaipur", "Jhalawar", "Baran", "Chittorgarh", "Mukundra", "4.9 km", "8-lane", "41,000", "Kunhari", "Talwandi", "Baran Road", "Kyun?", "Investment", "kagaz jaanch", "seedha connection", "airport", "1,507 crore", "440 hectare", "October 2027", "20 se 30 percent", "26 ghat", "Garadia Mahadev", "Gundi Fatehpur", "Kasar", "125 hectare", "Kota Junction", "2023", "115 gaon", "aapka gaon", "Comment", "share", "real estate"]
