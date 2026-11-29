@@ -5,9 +5,9 @@ LINES = [
     "Chaliye, Kota ka real estate samajhte hain.",
     "Kota se highways Bundi hote hue Jaipur, Jhalawar, Baran, Chittorgarh, Rawatbhata, Sangod aur Itawa tak jaate hain.",
     "Delhi-Mumbai Expressway Kota se guzarta hai, aur Mukundra Hills mein tiger reserve ke neeche 8-lane highway underground jayega.",
-    "Shambhupura mein 1,507 crore ka naya greenfield airport ban raha hai, 440 hectare mein, target October 2027.",
+    "Shambhupura mein naya greenfield airport ban raha hai, target October 2027.",
     "RIICO ka Gundi Fatehpur aur Kasar mein 125 hectare ka naya industrial area aa raha hai.",
-    "Coaching admissions 20 se 30 percent badhe hain, matlab hostel aur kiraye ki demand wapas.",
+    "Coaching hostels mein bhi bacche wapas aa rahe hain.",
     "Chambal Riverfront, Mukundra Hills tiger reserve aur Garadia Mahadev tourism badha rahe hain.",
     "Kota shehar mein average rate lagbhag 41,000 rupaye per gaj hai. Log Kunhari, Talwandi aur Baran Road ki taraf ja rahe hain. Investment ke liye Bundi road, coaching areas, expressway exits aur Gundi Fatehpur, Kasar jaise industrial areas ke paas dekhiye, lekin kagaz jaanch ke hi.",
     "Master Plan 2031 mein 115 gaon shamil hain. Kahin aapka gaon toh nahi?",
@@ -258,7 +258,8 @@ show("#tun", tt_, S(3) + .1, "{opacity:0}", "opacity:1, duration:.3")
 mark(wp(*tp_), tt_, S(3) + .1, "mk_tun"); lab("MUKUNDRA TUNNEL", wp(*tp_), tt_ + .1, S(3) + .1, te, dy=-55, cls="big")
 lab("8-LANE &middot; UNDERGROUND &middot; TIGER RESERVE KE NEECHE", wp(*tp_), wt(2, "underground"), S(3) + .1, te, dy=55, cls="hot")
 shade(teh_of(tp_) or "Ramganj Mandi", tt_ - .1, S(3))
-card("c_tun", "tun.jpg", "8-LANE TUNNEL &middot; MUKUNDRA", "TIGER RESERVE KE NEECHE", wt(2, "underground") - .2, S(3) - .05, top=860, tag="Representative photo", h=400)
+card("c_tg2", "tig.jpg", "MUKUNDRA HILLS", "TIGER RESERVE", wt(2, "Mukundra") - .1, wt(2, "8-lane") - .2, top=860, tag="Representative photo", h=400)
+card("c_tun", "tun.jpg", "8-LANE &middot; UNDERGROUND", "TIGER RESERVE KE NEECHE", wt(2, "8-lane") - .15, S(3) - .05, top=860, tag="Representative photo", h=400)
 sfx("pop", tt_, .3)
 card("c_exp", "exp.jpg", "DELHI&ndash;MUMBAI EXPRESSWAY", "KOTA ZILE SE", wt(2, "guzarta"), tt_ - .1, top=860, h=380)
 
@@ -272,8 +273,6 @@ SVG.append(f'<g id="ap" style="opacity:0"><circle cx="{ax:.0f}" cy="{ay:.0f}" r=
            f'<path id="rwy" pathLength="1" d="M{ax - rl / 2 * .94:.0f} {ay + rl / 2 * .34:.0f} L{ax + rl / 2 * .94:.0f} {ay - rl / 2 * .34:.0f}" style="fill:none;stroke:#fff;stroke-width:20;stroke-linecap:butt;vector-effect:non-scaling-stroke;stroke-dasharray:1;stroke-dashoffset:1;filter:drop-shadow(0 0 10px #fff)"/></g>')
 show("#ap", tap - .2, S(4) - .1, "{opacity:0}", "opacity:1, duration:.3"); draw("#rwy", tap, .9)
 lab("&#9992; SHAMBHUPURA AIRPORT", wp(*AP), tap, S(4) - .1, tap, dy=-130, cls="big")
-H.append('<div class="stat" id="aps"><div><b>&#8377;<em id="apc">0</em></b><span>CRORE</span></div><div><b id="aph">0</b><span>HECTARE</span></div></div>')
-show("#aps", wt(3, "1,507") - .2, S(4) - .1, "{opacity:0, y:30}", "opacity:1, y:0, duration:.35"); count("apc", 0, 1507, wt(3, "1,507")); count("aph", 0, 440, wt(3, "440"))
 H.append('<div class="mp" id="apt" style="top:540px">TARGET: OCTOBER 2027</div>'); show("#apt", wt(3, "target") - .1, S(4) - .1, "{opacity:0, scale:1.4}", 'opacity:1, scale:1, duration:.3, ease:"back.out(2)"')
 card("c_ap", "ap.jpg", "KOTA&ndash;BUNDI AIRPORT", "SHAMBHUPURA &middot; GREENFIELD", wt(3, "greenfield") - .1, S(4) - .05, top=880, tag="Proposed design (render)", h=330)
 H.append('<div class="ind" id="ind4">Runway graphic indicative &middot; foundation stone: 7 Mar 2026</div>'); show("#ind4", tap, S(4) - .1, "{opacity:0}", "opacity:1, duration:.3")
@@ -296,9 +295,6 @@ tco = zoom(S(5) - .1, (wp(25.17, 75.85), 2300), 1.0)
 J.append(f'tl.to("#night", {{opacity:.5, duration:.4}}, {S(5):.2f}); tl.to("#night", {{opacity:0, duration:.4}}, {S(6) - .2:.2f});')
 for i_, (nm_, p_) in enumerate((("KUNHARI &middot; LANDMARK CITY", KU), ("TALWANDI &middot; CORAL PARK", TW))):
     mark(wp(*p_), S(5) + .2 + i_ * .3, S(6) - .1, f"mk_co{i_}"); lab(nm_, wp(*p_), S(5) + .3 + i_ * .3, S(6) - .1, tco, dy=-55, cls="tg hi")
-H.append('<div class="stat one" id="cos"><div><b>+<em id="cov">0</em>%</b><span>ADMISSIONS 2026&ndash;27</span></div></div>')
-show("#cos", wt(5, "20") - .2, S(6) - .1, "{opacity:0, y:30}", "opacity:1, y:0, duration:.35"); count("cov", 0, 30, wt(5, "20"), 1.0)
-H.append('<div class="mp" id="cod" style="top:560px">HOSTEL &middot; PG &middot; KIRAYA DEMAND WAPAS</div>'); show("#cod", wt(5, "hostel") - .1, S(6) - .1, "{opacity:0, y:-20}", "opacity:1, y:0, duration:.3")
 card("c_cp", "cp.jpg", "KOTA COACHING HUB", "STUDENTS WAPAS AA RAHE HAIN", S(5) + .3, S(6) - .05, top=880, tag="Kota", h=340)
 H.append('<div class="ind" id="ind5">2025: ~1.25 lakh students &middot; reports: PTI / FPJ 2026</div>'); show("#ind5", S(5) + .1, S(6) - .1, "{opacity:0}", "opacity:1, duration:.3")
 sfx("riser", S(5), .2)
@@ -319,6 +315,11 @@ sfx("pop", wt(6, "Chambal"), .3); sfx("pop", wt(6, "Mukundra"), .3)
 # ---------- 3 RATES + HOT AREAS + WHY ----------
 V_HOT = (wp(25.19, 75.87), 2700)
 th = zoom(S(7) - .1, V_HOT, 1.0)
+CHC = wp(25.150, 75.858)
+SVG.append(f'<ellipse id="cityhl" cx="{CHC[0]:.0f}" cy="{CHC[1]:.0f}" rx="{6.4*PXKM:.0f}" ry="{8.4*PXKM:.0f}" transform="rotate(-20 {CHC[0]:.0f} {CHC[1]:.0f})" style="fill:#FFD400;fill-opacity:.22;stroke:#FFD400;stroke-width:6;stroke-dasharray:14 9;vector-effect:non-scaling-stroke;filter:drop-shadow(0 0 12px #FFD400);opacity:0"/>')
+show("#cityhl", wt(7, "shehar") - .2, wt(7, "Log") + .2, "{opacity:0}", "opacity:1, duration:.35")
+J.append(f'tl.fromTo("#cityhl", {{fillOpacity:.1}}, {{fillOpacity:.32, duration:.4, repeat:3, yoyo:true, immediateRender:false}}, {wt(7, "shehar"):.2f});')
+lab("KOTA SHEHAR", (CHC[0], CHC[1] - 9.2 * PXKM), wt(7, "shehar"), wt(7, "Log") + .2, th, dy=0, cls="big")
 H.append('<div class="rate" id="rate"><small>KOTA SHEHAR &middot; AVERAGE LISTING RATE</small><b>&#8377;<em id="rv">0</em></b><span>PER GAJ (SQ YARD) &middot; LAGBHAG</span></div>')
 show("#rate", S(7) + .1, wt(7, "Log") + .1, "{opacity:0, y:-30}", 'opacity:1, y:0, duration:.35, ease:"power3.out"'); count("rv", 0, 41000, wt(7, "41,000") - .7, .9); sfx("ping", wt(7, "41,000"), .25)
 def hot(gid, ws, t0, until, col="#FF5FD2"):
@@ -382,7 +383,7 @@ H.append('<div id="credits"><b>CREDITS &amp; SOURCES</b><p>Map data &copy; OpenS
 show("#credits", E(9) + .6, None, "{opacity:0}", 'opacity:1, duration:.4')
 J.insert(0, cam_js())
 # ---------- captions ----------
-HI = ["NH-52", "NH-27", "Bundi", "Jaipur", "Jhalawar", "Baran", "Chittorgarh", "Mukundra", "8-lane", "underground", "41,000", "Kunhari", "Talwandi", "Baran Road", "Kyun?", "Investment", "kagaz jaanch", "seedha connection", "airport", "1,507 crore", "440 hectare", "October 2027", "20 se 30 percent", "26 ghat", "Garadia Mahadev", "Gundi Fatehpur", "Kasar", "125 hectare", "Kota Junction", "2023", "115 gaon", "aapka gaon", "Comment", "share", "real estate"]
+HI = ["NH-52", "NH-27", "Bundi", "Jaipur", "Jhalawar", "Baran", "Chittorgarh", "Mukundra", "8-lane", "underground", "41,000", "Kunhari", "Talwandi", "Baran Road", "Kyun?", "Investment", "kagaz jaanch", "seedha connection", "airport", "October 2027", "hostels", "wapas", "26 ghat", "Garadia Mahadev", "Gundi Fatehpur", "Kasar", "125 hectare", "Kota Junction", "2023", "115 gaon", "aapka gaon", "Comment", "share", "real estate"]
 def hl(t):
     for h in sorted(HI, key=len, reverse=True):
         i = t.lower().find(h.lower())
