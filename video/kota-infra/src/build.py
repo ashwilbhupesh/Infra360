@@ -137,7 +137,7 @@ def card(i, img, title, sub, t, until, top=1000, tag="Representative photo", h=4
 NC = [0]
 def circ(p, t, until, r=None, col="#FFD400"):
     i = f"ci{NC[0]}"; NC[0] += 1
-    c, w = cam_at(t + 1.2); r = r or w / 13
+    until = max(until, t + .75); c, w = cam_at(t + 1.2); r = r or w / 13
     x, y = p
     SVG.append(f'<circle id="{i}" pathLength="1" cx="{x:.0f}" cy="{y:.0f}" r="{r:.0f}" transform="rotate(-90 {x:.0f} {y:.0f})" style="fill:none;stroke:{col};stroke-width:9;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;vector-effect:non-scaling-stroke;filter:drop-shadow(0 0 10px {col});opacity:0"/>')
     J.append(f'tl.fromTo("#{i}", {{strokeDashoffset:1, opacity:1}}, {{strokeDashoffset:0, opacity:1, duration:.55, ease:"power2.out", immediateRender:false}}, {t:.2f}); tl.to("#{i}", {{opacity:0, duration:.4}}, {until - .4:.2f});')

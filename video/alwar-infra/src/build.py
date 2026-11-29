@@ -2,16 +2,16 @@
 import json, math, os
 P = "proj"
 LINES = [
-    "Chaliye, Alwar ka real estate samajhte hain, aur end mein bataunga kahan invest karna sahi rahega.",
+    "Chaliye, Alwar ki real estate ko samajhte hain, aur end mein bataunga kahan invest karna chahiye.",
     "Alwar se highways Delhi-Gurugram, Sariska hote hue Jaipur, Tijara-Bhiwadi, Rajgarh, Behror aur Bharatpur tak jaate hain.",
-    "Delhi-Mumbai Expressway Alwar zile se guzarta hai, aur Pinan par iska interchange hai.",
-    "Delhi se Alwar Namo Bharat rapid rail approved hai, 164 km, 22 station, lekin Alwar tak teesre phase mein.",
-    "Sariska mein ab 58 tiger, aur 100 hectare ka naya biological park aa raha hai.",
-    "RIICO ka Rundh Sonkhari demand mein doosre number par, aur Matsya Industrial Area 1,800 acre ka.",
-    "Shehar mein 32 crore ka night tourism route, 10 crore ka planetarium aur 60 crore ka naya bus stand ban raha hai.",
-    "Master Plan 2051 mein 86 gaon ko shehar mein jodne ka prastav hai.",
-    "Alwar shehar mein average rate lagbhag 32,000 rupaye per gaj hai. Log Tijara Road aur Telco Circle ki taraf ja rahe hain, kyunki ye Delhi aur Bhiwadi wali side hai. Alwar Bypass ki taraf, kyunki wahan se highway seedha milta hai. Aur Shalimar Nagar mein UIT ke plots aa rahe hain. Investment ke liye Pinan aur Baroda Meo ke expressway exits, aur MIA aur Rundh Sonkhari jaise industrial areas ke paas dekhiye, lekin kagaz jaanch ke hi.",
-    "Comment karke bataiye, aur share karo.",
+    "Delhi-Mumbai Expressway bhi Alwar zile se guzarta hai, aur Pinan par iska interchange hai.",
+    "Delhi se Alwar Namo Bharat rapid rail bhi approved hai.",
+    "Sariska mein ye 58 tiger hain, aur 100 hectare ka naya biological park bhi aa raha hai.",
+    "RIICO ka Rundh Sonkhari demand mein doosre number par hai, aur bada sa Matsya Industrial Area bhi aa raha hai.",
+    "Night tourism, planetarium aur naya bus stand bhi ban rahe hain.",
+    "Master Plan 2051 ke andar 86 naye gaon ko bhi shehar mein jodne ka prastav hai.",
+    "Alwar shehar mein average rate lagbhag 32,000 rupaye per square yard hai. Log Tijara Road aur Telco Circle ki taraf ja rahe hain, kyunki ye Delhi aur Bhiwadi wali side hai. Alwar Bypass ki taraf, kyunki wahan se highway seedha milta hai. Aur Shalimar Nagar mein UIT ke plots aa rahe hain. Investment ke liye Pinan aur Baroda Meo ke expressway exits, aur Matsya Industrial Area aur Rundh Sonkhari ke paas dekhiye, lekin hamesha kagaz zaroor jaanch lijiyega.",
+    "Follow kijiye agar aapko aur bhi aisi jaankari jaanni hai, aur comment karke bataiye ki aap Alwar se hain.",
 ]
 VOICE = os.path.exists("rec/phrases.json")
 if VOICE: PH = json.load(open("rec/phrases.json"))
@@ -137,7 +137,7 @@ def card(i, img, title, sub, t, until, top=1000, tag="Representative photo", h=4
 NC = [0]
 def circ(p, t, until, r=None, col="#FFD400"):
     i = f"ci{NC[0]}"; NC[0] += 1
-    c, w = cam_at(t + 1.2); r = r or w / 13
+    until = max(until, t + .75); c, w = cam_at(t + 1.2); r = r or w / 13
     x, y = p
     SVG.append(f'<circle id="{i}" pathLength="1" cx="{x:.0f}" cy="{y:.0f}" r="{r:.0f}" transform="rotate(-90 {x:.0f} {y:.0f})" style="fill:none;stroke:{col};stroke-width:9;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;vector-effect:non-scaling-stroke;filter:drop-shadow(0 0 10px {col});opacity:0"/>')
     J.append(f'tl.fromTo("#{i}", {{strokeDashoffset:1, opacity:1}}, {{strokeDashoffset:0, opacity:1, duration:.55, ease:"power2.out", immediateRender:false}}, {t:.2f}); tl.to("#{i}", {{opacity:0, duration:.4}}, {until - .4:.2f});')
@@ -261,11 +261,9 @@ for i, (n, q) in enumerate(STN):
         lab(n, wp(*q), tt, S(4) - .1, tr, dy=-40 if n != "SNB" else 40, cls="tg" if n != "ALWAR" else "tg hi")
 SVG.append(f'<circle id="train" r="1" cx="{SP[0][0]:.0f}" cy="{SP[0][1]:.0f}" style="fill:#fff;opacity:0;filter:drop-shadow(0 0 14px #fff)"/>')
 J.append(f'tl.set("#train", {{opacity:1, attr:{{r:{V_NCR[1] / 90:.0f}}}}}, {t1:.2f});' + "".join(f'tl.to("#train", {{attr:{{cx:{x:.0f}, cy:{y:.0f}}}, duration:{1.6 / (len(SP) - 1):.3f}, ease:"none"}}, {t1 + 1.6 * i / (len(SP) - 1):.3f});' for i, (x, y) in enumerate(SP[1:])) + f'tl.to("#train", {{opacity:0, duration:.2}}, {S(4) - .2:.2f});')
-H.append('<div class="stat" id="rst"><div><b id="rkm">0</b><span>KM</span></div><div><b id="rsn">0</b><span>STATION</span></div></div>')
-show("#rst", wt(3, "164") - .1, S(4) - .1, "{opacity:0, y:30}", "opacity:1, y:0, duration:.35"); count("rkm", 0, 164, wt(3, "164")); count("rsn", 0, 22, wt(3, "22"))
-J.append(f'tl.fromTo("#rr3", {{opacity:0}}, {{opacity:1, duration:.2, repeat:5, yoyo:true, immediateRender:false}}, {wt(3, "teesre"):.2f}); tl.to("#rr3", {{opacity:0, duration:.2}}, {S(4) - .2:.2f}); tl.to("#rr", {{opacity:0, duration:.3}}, {S(4) - .2:.2f});')
-lab("ALWAR TAK: PHASE 3", wp(27.75, 76.30), wt(3, "teesre"), S(4) - .1, tr, dy=0, cls="big")
-card("c_rr", "namo_delhi.jpg", "NAMO BHARAT &middot; DELHI&ndash;ALWAR", "APPROVED &middot; RRTS", wt(3, "approved") - .1, wt(3, "164") - .1, top=880, tag="Prateekatmak chitra (AI)", h=340)
+J.append(f'tl.fromTo("#rr3", {{opacity:0}}, {{opacity:1, duration:.2, repeat:5, yoyo:true, immediateRender:false}}, {wt(3, "approved"):.2f}); tl.to("#rr3", {{opacity:0, duration:.2}}, {S(4) - .2:.2f}); tl.to("#rr", {{opacity:0, duration:.3}}, {S(4) - .2:.2f});')
+lab("ALWAR TAK: PHASE 3", wp(27.75, 76.30), wt(3, "approved"), S(4) - .1, tr, dy=-260, cls="big")
+card("c_rr", "namo_delhi.jpg", "NAMO BHARAT &middot; DELHI&ndash;ALWAR", "APPROVED &middot; RRTS", wt(3, "Namo") - .1, S(4) - .05, top=880, tag="Prateekatmak chitra (AI)", h=340)
 sfx("whoosh", t1, .25)
 
 # ---------- 4 SARISKA tigers + biological park ----------
@@ -301,7 +299,7 @@ H.append('<div class="pj" id="pjs">'
          '<div class="p" id="pj1"><div class="im" style="background-image:url(assets/img/moosi.jpg)"></div><b>&#8377;<em id="pv1">0</em> CR</b><span>NIGHT TOURISM ROUTE &middot; 2 KM</span></div>'
          '<div class="p" id="pj2"><div class="im" style="background-image:url(assets/img/palace.jpg)"></div><b>&#8377;<em id="pv2">0</em> CR</b><span>PLANETARIUM</span></div>'
          '<div class="p" id="pj3"><div class="im" style="background-image:url(assets/img/bus.jpg)"></div><b>&#8377;<em id="pv3">0</em> CR</b><span>NAYA BUS STAND &middot; HANUMAN CIRCLE</span></div></div>')
-for i, (w_, v) in enumerate((("32", 32), ("10", 10), ("60", 60))):
+for i, (w_, v) in enumerate((("Night", 32), ("planetarium", 10), ("bus", 60))):
     tt = wt(6, w_) - .2; show(f"#pj{i + 1}", tt, S(7) - .05, "{opacity:0, x:-60}", 'opacity:1, x:0, duration:.35, ease:"power3.out"'); count(f"pv{i + 1}", 0, v, tt + .1, .6); sfx("click-soft", tt, .25)
 J.append(f'tl.to("#night", {{opacity:0, duration:.4}}, {S(7):.2f});')
 
@@ -373,7 +371,7 @@ H.append('<div class="why inv" id="inv"><b>INVESTMENT OPPORTUNITY</b><div class=
 show("#inv", wt(8, "Investment") - .1, S(9) - .1, "{opacity:0, scale:1.2}", 'opacity:1, scale:1, duration:.3, ease:"back.out(2)"'); sfx("impact-bass-1", wt(8, "Investment"), .25)
 for n_, (_, kw_) in enumerate([('EXPRESSWAY EXITS &middot; PINAN &middot; BARODA MEO', 'exits'), ('INDUSTRIAL &middot; MIA &middot; RUNDH SONKHARI', 'industrial')]): show(f"#iv{n_ + 1}", wt(8, kw_, {'Tijara': 2}.get(kw_, 1)) - .1, None, "{opacity:0, x:-40}", 'opacity:1, x:0, duration:.3')
 tiv = zoom(wt(8, "Investment") - .1, (wp(27.45, 76.80), 6000), 1.0)
-for n_, (nm_, pp_, kw_, dy_, dx_) in enumerate([('MIA', (27.5217, 76.6842), 'MIA', 62, -40), ('BARODA MEO EXIT', (27.4787, 76.8410), 'Baroda', -62, 40), ('PINAN EXIT', (27.268, 76.751), 'Pinan', 62, -60), ('RUNDH SONKHARI', (27.24, 77.02), 'Rundh', -62, 40)]):
+for n_, (nm_, pp_, kw_, dy_, dx_) in enumerate([('MIA', (27.5217, 76.6842), 'Matsya', 62, -40), ('BARODA MEO EXIT', (27.4787, 76.8410), 'Baroda', -62, 40), ('PINAN EXIT', (27.268, 76.751), 'Pinan', 62, -60), ('RUNDH SONKHARI', (27.24, 77.02), 'Rundh', -62, 40)]):
     tt_ = max(tiv, wt(8, kw_, {'Tijara': 2}.get(kw_, 1)))
     circ(wp(*pp_), tt_, S(9) - .1, None, "#3CE65A")
     q_ = wp(*pp_); w_ = cam_at(tiv + .1)[1]
@@ -393,8 +391,8 @@ J.append(f'tl.fromTo("#neon", {{opacity:0}}, {{opacity:1, duration:.06, yoyo:tru
 sfx("impact-bass-1", tE, .4)
 HV = (wp(27.45, 76.80), 6000); CAMS.insert(1, (round(tE + .1, 2), .7, HV[0], HV[1]))
 for n_, (nm_, pp_, dy_, dx_) in enumerate([('TIJARA ROAD', (27.66, 76.70), -62, 0), ('BYPASS', (27.512, 76.585), 62, -120), ('MIA', (27.5217, 76.6842), 62, -40), ('BARODA MEO EXIT', (27.4787, 76.8410), -62, 40), ('PINAN EXIT', (27.268, 76.751), 62, -60), ('RUNDH SONKHARI', (27.24, 77.02), -62, 40)]):
-    tq = tE + .65 + n_ * .2
-    circ(wp(*pp_), tq, ta, HV[1] / 13, "#3CE65A")
+    tq = tE + .5 + n_ * .16
+    circ(wp(*pp_), tq, ta - .1, HV[1] / 13, "#3CE65A")
     q_ = wp(*pp_); lab(nm_, (q_[0] + dx_ * HV[1] / 1080, q_[1]), tq + .1, ta, tE + 1.0, dy=dy_, cls="gl"); sfx("pop", tq, .15)
 # ---------- section meter ----------
 SECS = [("CONNECTIVITY", S(1), S(4)), ("DEVELOPMENTS", S(4), S(8)), ("INVESTMENT", S(8), S(9))]
@@ -415,8 +413,8 @@ for i, (n, a_, b_) in enumerate(SECS):
 # ---------- 10 CTA ----------
 H.append('<div id="cta"><b>COMMENT KARKE BATAIYE</b><span class="c">COMMENT KARO</span><span class="s">&#10150; SHARE KARO</span></div>')
 show("#cta", S(9), None, "{opacity:0, y:40}", 'opacity:1, y:0, duration:.4, ease:"power3.out"')
-J.append(f'tl.to("#cta .c", {{scale:1.07, duration:.3, yoyo:true, repeat:3}}, {wt(9, "Comment"):.2f}); tl.to("#cta .s", {{scale:1.1, duration:.3, yoyo:true, repeat:3}}, {wt(9, "share"):.2f});')
-sfx("sparkle", wt(9, "share"), .3)
+J.append(f'tl.to("#cta .c", {{scale:1.07, duration:.3, yoyo:true, repeat:3}}, {wt(9, "Comment"):.2f}); tl.to("#cta .s", {{scale:1.1, duration:.3, yoyo:true, repeat:3}}, {wt(9, "bataiye"):.2f});')
+sfx("sparkle", wt(9, "bataiye"), .3)
 
 H.append('<div id="credits"><b>CREDITS &amp; SOURCES</b><p>Map data &copy; OpenStreetMap contributors (ODbL)<br>Satellite: Sentinel-2 cloudless 2023 by EOX (CC BY 4.0)<br>Expressway: NHAI &middot; Patrika &middot; Swarajya<br>RRTS: NCRTC &middot; Housing.com &middot; MyPropertyPoint<br>Sariska &amp; park: Free Press Journal &middot; Adda247<br>Industry: RIICO &middot; NIIR &middot; DCMSME<br>City projects &amp; master plan: Patrika<br>Rates: Squareyards &middot; 99acres &middot; UIT auction (eAuctionsIndia)<br>Photos: respective owners &middot; AI images marked prateekatmak</p><i>ASHWILLPOWER</i></div>')
 show("#credits", E(9) + .6, None, "{opacity:0}", 'opacity:1, duration:.4')
