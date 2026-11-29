@@ -3,7 +3,7 @@ import json, math, os
 P = "proj"
 LINES = [
     "Chaliye, Alwar ka real estate samajhte hain.",
-    "Alwar se chaaron taraf highways nikalte hain. NH-248A ek taraf Delhi-Gurugram ki or jaata hai, doosri taraf Sariska hote hue Jaipur ki or. Uttar mein Tijara-Bhiwadi, dakshin mein Rajgarh, aur Behror aur Bharatpur ki taraf state highways. Yaani Delhi, Jaipur aur Bharatpur tak seedha connection.",
+    "Alwar se chaaron taraf highways nikalte hain. Ek taraf Delhi-Gurugram ki or, doosri taraf Sariska hote hue Jaipur ki or. Uttar mein Tijara-Bhiwadi, dakshin mein Rajgarh, aur Behror aur Bharatpur ki taraf bhi. Yaani Delhi, Jaipur aur Bharatpur tak seedha connection.",
     "Delhi-Mumbai Expressway Alwar zile se guzarta hai, aur Pinan par iska interchange hai.",
     "Alwar shehar mein abhi average listing rate lagbhag 32,000 rupaye per gaj hai. Log ab Tijara Road, Telco Circle, Shalimar Nagar aur Alwar Bypass ki taraf ja rahe hain. Kyun? Kyunki Delhi aur Bhiwadi ki connectivity isi taraf hai, aur UIT 6,000 hectare mein nayi colonies ka plan bana rahi hai. Investment ke liye Tijara Road aur Bypass, Pinan aur Baroda Meo ke expressway exits, aur MIA aur Rundh Sonkhari jaise industrial areas ke paas ki zameen par nazar rakhiye, lekin kagaz jaanch ke hi.",
     "Delhi se Alwar Namo Bharat rapid rail approved hai. 164 km, 22 station, lekin Alwar tak ye teesre phase mein aayegi.",
@@ -159,10 +159,10 @@ J.append(f'tl.set("#tnames", {{opacity:1}}, {ta - .3:.2f});')
 J.append(f'document.querySelectorAll(".tnm").forEach((e,i)=>{{ tl.fromTo(e, {{opacity:0}}, {{opacity:1, duration:.25, immediateRender:false}}, {ta - .3:.2f} + i*.12); }});')
 J.append(f'tl.fromTo(".th", {{fillOpacity:0}}, {{fillOpacity:.18, duration:.2, yoyo:true, repeat:1, stagger:.12, immediateRender:false}}, {ta - .3:.2f});')
 tr_ = ta + .9
-J.append(f'tl.set("#rail", {{opacity:1}}, {tr_:.2f}); tl.fromTo("#rail .rw", {{strokeDashoffset:1}}, {{strokeDashoffset:0, duration:.9, ease:"power1.inOut", immediateRender:false}}, {tr_:.2f}); tl.to("#rail .rw", {{strokeWidth:3, opacity:.6, duration:.4}}, {wt(1, "NH-248A") - .2:.2f});')
-lab("&#128646; RAIL: DELHI&ndash;MUMBAI LINE", wp(27.76, 76.50), tr_ + .3, wt(1, "NH-248A"), ta, dy=0, cls="rl white")
-lab("&#128646; BANDIKUI&ndash;BHARATPUR", wp(27.12, 76.95), tr_ + .5, wt(1, "NH-248A"), ta, dy=0, cls="rl white")
-J.append(f'tl.to(".tnm", {{opacity:.55, duration:.3}}, {wt(1, "NH-248A") - .2:.2f});')
+J.append(f'tl.set("#rail", {{opacity:1}}, {tr_:.2f}); tl.fromTo("#rail .rw", {{strokeDashoffset:1}}, {{strokeDashoffset:0, duration:.9, ease:"power1.inOut", immediateRender:false}}, {tr_:.2f}); tl.to("#rail .rw", {{strokeWidth:3, opacity:.6, duration:.4}}, {wt(1, "Ek taraf") - .2:.2f});')
+lab("&#128646; RAIL: DELHI&ndash;MUMBAI LINE", wp(27.76, 76.50), tr_ + .3, wt(1, "Ek taraf"), ta, dy=0, cls="rl white")
+lab("&#128646; BANDIKUI&ndash;BHARATPUR", wp(27.12, 76.95), tr_ + .5, wt(1, "Ek taraf"), ta, dy=0, cls="rl white")
+J.append(f'tl.to(".tnm", {{opacity:.55, duration:.3}}, {wt(1, "Ek taraf") - .2:.2f});')
 def shade(nm, t, until, op=.42):
     J.append(f'tl.fromTo("#th_{nm}", {{fillOpacity:0}}, {{fillOpacity:{op}, duration:.3, immediateRender:false}}, {t:.2f}); tl.to("#th_{nm}", {{fillOpacity:0, duration:.3}}, {until - .3:.2f});')
     J.append(f'tl.fromTo("#tnames text:nth-child({list(TEH).index(nm) + 1})", {{fill:"#fff"}}, {{fill:"#FFD400", duration:.2, immediateRender:false}}, {t:.2f}); tl.to("#tnames text:nth-child({list(TEH).index(nm) + 1})", {{fill:"#fff", duration:.2}}, {until - .2:.2f});')
@@ -208,7 +208,6 @@ for g, ref, sec, name, t0 in GROUPS:
         J.append(f'tl.fromTo("#ds_{g}", {{opacity:0}}, {{opacity:1, duration:.35, immediateRender:false}}, {t0 + .9:.2f}); tl.to("#ds_{g}", {{opacity:0, duration:.3}}, {S(2) + .1:.2f});')
         circ(wp(*dp), t0 + .1, S(2) + .2, 8 * PXKM)
         lab(DST[0], wp(*dp), t0 + .3, S(2) + .2, tc, dy=-88, cls="big")
-        lab(name.split(" &middot; ")[0], wp(*dp), t0 + .5, S(2) + .2, tc, dy=72, cls="rl")
         sfx("pop", t0 + .9, .2)
     sfx("click-soft", t0, .18)
 J.append(f'tl.to("#alw", {{opacity:.5, duration:.3}}, {S(1):.2f});')
