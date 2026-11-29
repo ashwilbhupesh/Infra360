@@ -4,12 +4,12 @@ P = "proj"
 LINES = [
     "Chaliye, Kota ka real estate samajhte hain.",
     "Kota se highways Bundi hote hue Jaipur, Jhalawar, Baran, Chittorgarh, Rawatbhata, Sangod aur Itawa tak jaate hain.",
-    "Delhi-Mumbai Expressway Kota se guzarta hai, aur Mukundra Hills mein tiger reserve ke neeche 4.9 km ka 8-lane tunnel ban raha hai.",
-    "Kota shehar mein average rate lagbhag 41,000 rupaye per gaj hai. Log Kunhari, Talwandi aur Baran Road ki taraf ja rahe hain. Investment ke liye Bundi road, coaching areas, expressway exits aur Gundi Fatehpur, Kasar jaise industrial areas ke paas dekhiye, lekin kagaz jaanch ke hi.",
+    "Delhi-Mumbai Expressway Kota se guzarta hai, aur Mukundra Hills mein tiger reserve ke neeche 8-lane highway underground jayega.",
     "Shambhupura mein 1,507 crore ka naya greenfield airport ban raha hai, 440 hectare mein, target October 2027.",
+    "RIICO ka Gundi Fatehpur aur Kasar mein 125 hectare ka naya industrial area aa raha hai.",
     "Coaching admissions 20 se 30 percent badhe hain, matlab hostel aur kiraye ki demand wapas.",
     "Chambal Riverfront, Mukundra Hills tiger reserve aur Garadia Mahadev tourism badha rahe hain.",
-    "RIICO ka Gundi Fatehpur aur Kasar mein 125 hectare ka naya industrial area aa raha hai.",
+    "Kota shehar mein average rate lagbhag 41,000 rupaye per gaj hai. Log Kunhari, Talwandi aur Baran Road ki taraf ja rahe hain. Investment ke liye Bundi road, coaching areas, expressway exits aur Gundi Fatehpur, Kasar jaise industrial areas ke paas dekhiye, lekin kagaz jaanch ke hi.",
     "Master Plan 2031 mein 115 gaon shamil hain. Kahin aapka gaon toh nahi?",
     "Comment karo aapka gaon kaunsa hai, aur share karo.",
 ]
@@ -179,11 +179,11 @@ ta = round(S(1) - .2, 2)
 J.append(f'tl.set("#dimal", {{opacity:1}}, 0); tl.set("#rajl", {{opacity:0}}, 0);')
 J.append(f'tl.set("#dimal", {{opacity:0}}, 0); tl.to("#dimal", {{opacity:1, duration:.5}}, {ta - .5:.2f}); tl.to("#rajl", {{opacity:0, duration:.4}}, {ta - .4:.2f});')
 J.append(f'tl.fromTo("#alw", {{opacity:0}}, {{opacity:1, duration:.4, immediateRender:false}}, {ta - .6:.2f});')
-H.append('<div id="title"><span>KOTA</span><b>REAL ESTATE</b><i>STRUCTURE SAMJHO</i></div><div id="grit"></div>')
+H.append('<div id="title"><span>KOTA</span><b>REAL ESTATE</b></div><div id="grit"></div>')
 J.append('tl.set("#teh", {opacity:0}, 0); tl.to("#teh", {opacity:1, duration:.4}, %s);' % (ta - .2))
 J.append('tl.set("#cred", {opacity:0}, 0); tl.to("#cred", {opacity:1, duration:.3}, %s);' % ta)
 J.append('tl.set("#dk", {opacity:.86}, 0); tl.set("#grit", {opacity:1}, 0); tl.fromTo("#rdb", {strokeDashoffset:1}, {strokeDashoffset:0, duration:1.2, ease:"power2.inOut"}, .05); tl.fromTo("#rdf", {fillOpacity:0}, {fillOpacity:.14, duration:.5}, 1.0); tl.fromTo("#rdg", {opacity:0}, {opacity:1, duration:.4}, 1.0);')
-J.append(f'tl.fromTo("#title span", {{opacity:0, scale:2}}, {{opacity:1, scale:1, duration:.3, ease:"back.out(2)"}}, .1); tl.fromTo("#title b", {{opacity:0, y:30}}, {{opacity:1, y:0, duration:.3}}, .35); tl.fromTo("#title i", {{opacity:0, scale:1.6}}, {{opacity:1, scale:1, duration:.25, ease:"back.out(2)"}}, {max(.6, wt(0, "samajhte") - .1):.2f});')
+J.append(f'tl.fromTo("#title span", {{opacity:0, scale:2}}, {{opacity:1, scale:1, duration:.3, ease:"back.out(2)"}}, .1); tl.fromTo("#title b", {{opacity:0, y:30}}, {{opacity:1, y:0, duration:.3}}, .35);')
 J.append(f'tl.to("#title", {{opacity:0, duration:.25}}, {ta - .25:.2f}); tl.to(["#dk", "#grit"], {{opacity:0, duration:.4}}, {ta - .2:.2f}); tl.to(["#rdb", "#rdg", "#rdf"], {{opacity:0, duration:.4}}, {ta:.2f});')
 sfx("impact-bass-1", .05, .45); sfx("whoosh", 0, .3)
 J.append(f'tl.set("#tnames", {{opacity:1}}, {ta - .3:.2f});')
@@ -256,59 +256,40 @@ tt_ = wt(2, "Mukundra")
 SVG.append('<g id="tun" style="opacity:0">' + "".join(f'<path d="{pd([wp(p["lat"], p["lon"]) for p in w["geometry"]])}" style="fill:none;stroke:#FF4D6D;stroke-width:22;stroke-linecap:round;vector-effect:non-scaling-stroke;filter:drop-shadow(0 0 12px #FF4D6D)"/>' for w in TUN) + '</g>')
 show("#tun", tt_, S(3) + .1, "{opacity:0}", "opacity:1, duration:.3")
 mark(wp(*tp_), tt_, S(3) + .1, "mk_tun"); lab("MUKUNDRA TUNNEL", wp(*tp_), tt_ + .1, S(3) + .1, te, dy=-55, cls="big")
-lab("4.9 KM &middot; 8-LANE &middot; TIGER RESERVE KE NEECHE", wp(*tp_), wt(2, "4.9"), S(3) + .1, te, dy=55, cls="hot")
+lab("8-LANE &middot; UNDERGROUND &middot; TIGER RESERVE KE NEECHE", wp(*tp_), wt(2, "underground"), S(3) + .1, te, dy=55, cls="hot")
 shade(teh_of(tp_) or "Ramganj Mandi", tt_ - .1, S(3))
-card("c_tun", "tun.jpg", "8-LANE TUNNEL &middot; MUKUNDRA", "TIGER RESERVE KE NEECHE", wt(2, "tunnel") - .2, S(3) - .05, top=860, tag="Representative photo", h=400)
+card("c_tun", "tun.jpg", "8-LANE TUNNEL &middot; MUKUNDRA", "TIGER RESERVE KE NEECHE", wt(2, "underground") - .2, S(3) - .05, top=860, tag="Representative photo", h=400)
 sfx("pop", tt_, .3)
 card("c_exp", "exp.jpg", "DELHI&ndash;MUMBAI EXPRESSWAY", "KOTA ZILE SE", wt(2, "guzarta"), tt_ - .1, top=860, h=380)
 
-# ---------- 3 RATES + HOT AREAS + WHY ----------
-V_HOT = (wp(25.19, 75.87), 2700)
-th = zoom(S(3) - .1, V_HOT, 1.0)
-names(False, S(3) - .2)
-H.append('<div class="rate" id="rate"><small>KOTA SHEHAR &middot; AVERAGE LISTING RATE</small><b>&#8377;<em id="rv">0</em></b><span>PER GAJ (SQ YARD) &middot; LAGBHAG</span></div>')
-show("#rate", S(3) + .1, wt(3, "Log") + .1, "{opacity:0, y:-30}", 'opacity:1, y:0, duration:.35, ease:"power3.out"'); count("rv", 0, 41000, wt(3, "41,000") - .7, .9); sfx("ping", wt(3, "41,000"), .25)
-def hot(gid, ws, t0, until, col="#FF5FD2"):
-    SVG.append(f'<g id="{gid}" style="opacity:0">' + "".join(f'<path class="hw" pathLength="1" d="{pd([wp(*q) for q in pts])}" style="fill:none;stroke:{col};stroke-width:18;stroke-linecap:round;vector-effect:non-scaling-stroke;stroke-dasharray:1;stroke-dashoffset:1;filter:drop-shadow(0 0 14px {col})"/>' for pts in ws) + '</g>')
-    J.append(f'tl.set("#{gid}", {{opacity:1}}, {t0:.2f}); tl.fromTo("#{gid} .hw", {{strokeDashoffset:1}}, {{strokeDashoffset:0, duration:.7, ease:"power2.out", immediateRender:false}}, {t0:.2f}); tl.to("#{gid}", {{opacity:0, duration:.3}}, {until - .3:.2f});')
 KU = TOWN["Kunhari, Kota"]; TW = TOWN["Talwandi, Kota"]
-mark(wp(*KU), wt(3, "Kunhari"), wt(3, "Investment") - .1, "mk_ku"); lab("KUNHARI", wp(*KU), wt(3, "Kunhari"), wt(3, "Investment") - .1, th, dy=-55, cls="big pink")
-mark(wp(*TW), wt(3, "Talwandi"), wt(3, "Investment") - .1, "mk_tw"); lab("TALWANDI", wp(*TW), wt(3, "Talwandi"), wt(3, "Investment") - .1, th, dy=-55, cls="big pink")
-hot("hot_br", [p for _, p in ways("NH27", lambda b: 50 < b < 130, 14, True)], wt(3, "Baran") - .1, S(4), "#3FE0FF")
-lab("BARAN ROAD", wp(25.12, 75.97), wt(3, "Baran"), wt(3, "Investment") - .1, th, dy=0, cls="big")
-H.append('<div class="hl" id="hlist"><small>LOG YAHAN JA RAHE HAIN</small>'
-         '<div class="r" id="h1"><b>KUNHARI</b><i>~&#8377;30,000/gaj</i></div>'
-         '<div class="r" id="h2"><b>TALWANDI</b><i>~&#8377;40,500/gaj</i></div>'
-         '<div class="r" id="h3"><b>BARAN ROAD</b><i>HOT ADDRESS</i></div></div>')
-show("#hlist", wt(3, "Log") - .1, wt(3, "Investment") - .1, "{opacity:0, y:-30}", 'opacity:1, y:0, duration:.3')
-for k_, w_ in (("h1", "Kunhari"), ("h2", "Talwandi"), ("h3", "Baran")):
-    show("#" + k_, wt(3, w_) - .1, None, "{opacity:0, x:-40}", 'opacity:1, x:0, duration:.3, ease:"power3.out"'); sfx("click-soft", wt(3, w_), .2)
-H.append('<div class="why inv" id="inv"><b>INVESTMENT OPPORTUNITY</b><div class="r" id="iv0">&#10003; BUNDI ROAD &middot; AIRPORT SIDE</div><div class="r" id="iv1">&#10003; KUNHARI &middot; TALWANDI &middot; RENTAL</div><div class="r" id="iv2">&#10003; EXPRESSWAY EXITS</div><div class="r" id="iv3">&#10003; INDUSTRIAL &middot; GUNDI FATEHPUR &middot; KASAR</div><div class="warn">&#9888; KAGAZ JAANCH KE HI</div></div>')
-show("#inv", wt(3, "Investment") - .1, S(4) - .1, "{opacity:0, scale:1.2}", 'opacity:1, scale:1, duration:.3, ease:"back.out(2)"'); sfx("impact-bass-1", wt(3, "Investment"), .25)
-for n_, (_, kw_) in enumerate([('BUNDI ROAD &middot; AIRPORT SIDE', 'Bundi road'), ('KUNHARI &middot; TALWANDI &middot; RENTAL', 'coaching'), ('EXPRESSWAY EXITS', 'exits'), ('INDUSTRIAL &middot; GUNDI FATEHPUR &middot; KASAR', 'industrial')]): show(f"#iv{n_}", wt(3, kw_, {}.get(kw_, 1)) - .1, None, "{opacity:0, x:-40}", 'opacity:1, x:0, duration:.3')
-tiv = zoom(wt(3, "Investment") - .1, (wp(25.07, 75.93), 6300), 1.0)
-for n_, (nm_, pp_, kw_, dy_, dx_) in enumerate([('BUNDI ROAD SIDE', (25.27, 75.82), 'Bundi road', -62, 0), ('KUNHARI / TALWANDI', (25.18, 75.84), 'coaching', 62, -150), ('EXIT &middot; NH-27', (25.167, 76.081), 'exits', -62, 80), ('EXIT &middot; NH-52', (24.900, 75.960), 'exits', -62, 170), ('KASAR', (24.993, 75.924), 'Kasar', 62, -140), ('GUNDI FATEHPUR', (24.82, 75.95), 'Gundi', 62, -60)]):
-    tt_ = max(tiv, wt(3, kw_, {}.get(kw_, 1)))
-    circ(wp(*pp_), tt_, S(4) - .1, None, "#3CE65A")
-    q_ = wp(*pp_); w_ = cam_at(tiv + .1)[1]
-    lab(nm_, (q_[0] + dx_ * w_ / 1080, q_[1]), tt_ + .15, S(4) - .1, tiv, dy=dy_, cls="gl"); sfx("pop", tt_, .2)
-show("#inv .warn", wt(3, "kagaz") - .1, None, "{opacity:0, scale:1.3}", 'opacity:1, scale:1, duration:.3')
-H.append('<div class="ind" id="ind3">Listing portals / 2bigha (2026) &middot; registry rate alag ho sakta hai</div>'); show("#ind3", S(3) + .1, S(4) - .1, "{opacity:0}", "opacity:1, duration:.3")
-
+names(False, S(3) - .2)
 # ---------- 4 AIRPORT ----------
 AP = TOWN["Shambhupura, Bundi"]; V_AP = (wp(AP[0] - .03, AP[1] + .01), 2000)
-tap = zoom(S(4) - .1, V_AP, 1.0)
+tap = zoom(S(3) - .1, V_AP, 1.0)
 ax, ay = wp(*AP); rl = 3.2 * PXKM
 SVG.append(f'<g id="ap" style="opacity:0"><circle cx="{ax:.0f}" cy="{ay:.0f}" r="{2.2 * PXKM:.0f}" style="fill:#3FE0FF;fill-opacity:.18;stroke:#3FE0FF;stroke-width:4;stroke-dasharray:10 8;vector-effect:non-scaling-stroke"/>'
            f'<path id="rwy" pathLength="1" d="M{ax - rl / 2 * .94:.0f} {ay + rl / 2 * .34:.0f} L{ax + rl / 2 * .94:.0f} {ay - rl / 2 * .34:.0f}" style="fill:none;stroke:#fff;stroke-width:20;stroke-linecap:butt;vector-effect:non-scaling-stroke;stroke-dasharray:1;stroke-dashoffset:1;filter:drop-shadow(0 0 10px #fff)"/></g>')
-show("#ap", tap - .2, S(5) - .1, "{opacity:0}", "opacity:1, duration:.3"); draw("#rwy", tap, .9)
-lab("&#9992; SHAMBHUPURA AIRPORT", wp(*AP), tap, S(5) - .1, tap, dy=-130, cls="big")
+show("#ap", tap - .2, S(4) - .1, "{opacity:0}", "opacity:1, duration:.3"); draw("#rwy", tap, .9)
+lab("&#9992; SHAMBHUPURA AIRPORT", wp(*AP), tap, S(4) - .1, tap, dy=-130, cls="big")
 H.append('<div class="stat" id="aps"><div><b>&#8377;<em id="apc">0</em></b><span>CRORE</span></div><div><b id="aph">0</b><span>HECTARE</span></div></div>')
-show("#aps", wt(4, "1,507") - .2, S(5) - .1, "{opacity:0, y:30}", "opacity:1, y:0, duration:.35"); count("apc", 0, 1507, wt(4, "1,507")); count("aph", 0, 440, wt(4, "440"))
-H.append('<div class="mp" id="apt" style="top:540px">TARGET: OCTOBER 2027</div>'); show("#apt", wt(4, "target") - .1, S(5) - .1, "{opacity:0, scale:1.4}", 'opacity:1, scale:1, duration:.3, ease:"back.out(2)"')
-card("c_ap", "ap.jpg", "KOTA&ndash;BUNDI AIRPORT", "SHAMBHUPURA &middot; GREENFIELD", wt(4, "greenfield") - .1, S(5) - .05, top=880, tag="Proposed design (render)", h=330)
-H.append('<div class="ind" id="ind4">Runway graphic indicative &middot; foundation stone: 7 Mar 2026</div>'); show("#ind4", tap, S(5) - .1, "{opacity:0}", "opacity:1, duration:.3")
-sfx("whoosh", tap, .25); sfx("impact-bass-1", wt(4, "target"), .25)
+show("#aps", wt(3, "1,507") - .2, S(4) - .1, "{opacity:0, y:30}", "opacity:1, y:0, duration:.35"); count("apc", 0, 1507, wt(3, "1,507")); count("aph", 0, 440, wt(3, "440"))
+H.append('<div class="mp" id="apt" style="top:540px">TARGET: OCTOBER 2027</div>'); show("#apt", wt(3, "target") - .1, S(4) - .1, "{opacity:0, scale:1.4}", 'opacity:1, scale:1, duration:.3, ease:"back.out(2)"')
+card("c_ap", "ap.jpg", "KOTA&ndash;BUNDI AIRPORT", "SHAMBHUPURA &middot; GREENFIELD", wt(3, "greenfield") - .1, S(4) - .05, top=880, tag="Proposed design (render)", h=330)
+H.append('<div class="ind" id="ind4">Runway graphic indicative &middot; foundation stone: 7 Mar 2026</div>'); show("#ind4", tap, S(4) - .1, "{opacity:0}", "opacity:1, duration:.3")
+sfx("whoosh", tap, .25); sfx("impact-bass-1", wt(3, "target"), .25)
+
+# ---------- 7 INDUSTRY ----------
+V_IN = (wp(24.95, 75.93), 4200)
+tin = zoom(S(4) - .1, V_IN, 1.0)
+GF = (24.82, 75.95); KS = TOWN["Kasar, Kota"]
+mark(wp(*GF), wt(4, "Gundi"), S(5) - .1, "mk_gf"); lab("GUNDI FATEHPUR", wp(*GF), wt(4, "Gundi"), S(5) - .1, tin, dy=-58, cls="big")
+lab("RIICO &middot; NAYA", wp(*GF), wt(4, "Gundi") + .3, S(5) - .1, tin, dy=52, cls="hot")
+mark(wp(*KS), wt(4, "Kasar"), S(5) - .1, "mk_ks"); lab("KASAR", wp(*KS), wt(4, "Kasar"), S(5) - .1, tin, dy=-58, cls="big")
+lab("125 HECTARE", wp(*KS), wt(4, "125") , S(5) - .1, tin, dy=52, cls="hot")
+shade(teh_of(GF) or "Ramganj Mandi", wt(4, "Gundi") - .1, wt(4, "Kasar")); shade(teh_of(KS) or "Ladpura", wt(4, "Kasar") - .1, S(5))
+card("c_ind", "ind.jpg", "RIICO INDUSTRIAL AREAS", "KOTA", wt(4, "industrial") - .2, S(5) - .05, top=900, h=340)
+sfx("pop", wt(4, "Gundi"), .3); sfx("pop", wt(4, "Kasar"), .3)
 
 # ---------- 5 COACHING ----------
 tco = zoom(S(5) - .1, (wp(25.17, 75.85), 2300), 1.0)
@@ -335,17 +316,36 @@ card("c_gm", "gm.jpg", "GARADIA MAHADEV", "CHAMBAL VIEWPOINT", wt(6, "Garadia") 
 shade(teh_of(MH) or "Ramganj Mandi", wt(6, "Mukundra") - .1, wt(6, "Garadia")); shade(teh_of(GM) or "Ladpura", wt(6, "Garadia") - .1, S(7))
 sfx("pop", wt(6, "Chambal"), .3); sfx("pop", wt(6, "Mukundra"), .3)
 
-# ---------- 7 INDUSTRY ----------
-V_IN = (wp(24.95, 75.93), 4200)
-tin = zoom(S(7) - .1, V_IN, 1.0)
-GF = (24.82, 75.95); KS = TOWN["Kasar, Kota"]
-mark(wp(*GF), wt(7, "Gundi"), S(8) - .1, "mk_gf"); lab("GUNDI FATEHPUR", wp(*GF), wt(7, "Gundi"), S(8) - .1, tin, dy=-58, cls="big")
-lab("RIICO &middot; NAYA", wp(*GF), wt(7, "Gundi") + .3, S(8) - .1, tin, dy=52, cls="hot")
-mark(wp(*KS), wt(7, "Kasar"), S(8) - .1, "mk_ks"); lab("KASAR", wp(*KS), wt(7, "Kasar"), S(8) - .1, tin, dy=-58, cls="big")
-lab("125 HECTARE", wp(*KS), wt(7, "125") , S(8) - .1, tin, dy=52, cls="hot")
-shade(teh_of(GF) or "Ramganj Mandi", wt(7, "Gundi") - .1, wt(7, "Kasar")); shade(teh_of(KS) or "Ladpura", wt(7, "Kasar") - .1, S(8))
-card("c_ind", "ind.jpg", "RIICO INDUSTRIAL AREAS", "KOTA", wt(7, "industrial") - .2, S(8) - .05, top=900, h=340)
-sfx("pop", wt(7, "Gundi"), .3); sfx("pop", wt(7, "Kasar"), .3)
+# ---------- 3 RATES + HOT AREAS + WHY ----------
+V_HOT = (wp(25.19, 75.87), 2700)
+th = zoom(S(7) - .1, V_HOT, 1.0)
+H.append('<div class="rate" id="rate"><small>KOTA SHEHAR &middot; AVERAGE LISTING RATE</small><b>&#8377;<em id="rv">0</em></b><span>PER GAJ (SQ YARD) &middot; LAGBHAG</span></div>')
+show("#rate", S(7) + .1, wt(7, "Log") + .1, "{opacity:0, y:-30}", 'opacity:1, y:0, duration:.35, ease:"power3.out"'); count("rv", 0, 41000, wt(7, "41,000") - .7, .9); sfx("ping", wt(7, "41,000"), .25)
+def hot(gid, ws, t0, until, col="#FF5FD2"):
+    SVG.append(f'<g id="{gid}" style="opacity:0">' + "".join(f'<path class="hw" pathLength="1" d="{pd([wp(*q) for q in pts])}" style="fill:none;stroke:{col};stroke-width:18;stroke-linecap:round;vector-effect:non-scaling-stroke;stroke-dasharray:1;stroke-dashoffset:1;filter:drop-shadow(0 0 14px {col})"/>' for pts in ws) + '</g>')
+    J.append(f'tl.set("#{gid}", {{opacity:1}}, {t0:.2f}); tl.fromTo("#{gid} .hw", {{strokeDashoffset:1}}, {{strokeDashoffset:0, duration:.7, ease:"power2.out", immediateRender:false}}, {t0:.2f}); tl.to("#{gid}", {{opacity:0, duration:.3}}, {until - .3:.2f});')
+mark(wp(*KU), wt(7, "Kunhari"), wt(7, "Investment") - .1, "mk_ku"); lab("KUNHARI", wp(*KU), wt(7, "Kunhari"), wt(7, "Investment") - .1, th, dy=-55, cls="big pink")
+mark(wp(*TW), wt(7, "Talwandi"), wt(7, "Investment") - .1, "mk_tw"); lab("TALWANDI", wp(*TW), wt(7, "Talwandi"), wt(7, "Investment") - .1, th, dy=-55, cls="big pink")
+hot("hot_br", [p for _, p in ways("NH27", lambda b: 50 < b < 130, 14, True)], wt(7, "Baran") - .1, S(8), "#3FE0FF")
+lab("BARAN ROAD", wp(25.12, 75.97), wt(7, "Baran"), wt(7, "Investment") - .1, th, dy=0, cls="big")
+H.append('<div class="hl" id="hlist"><small>LOG YAHAN JA RAHE HAIN</small>'
+         '<div class="r" id="h1"><b>KUNHARI</b><i>~&#8377;30,000/gaj</i></div>'
+         '<div class="r" id="h2"><b>TALWANDI</b><i>~&#8377;40,500/gaj</i></div>'
+         '<div class="r" id="h3"><b>BARAN ROAD</b><i>HOT ADDRESS</i></div></div>')
+show("#hlist", wt(7, "Log") - .1, wt(7, "Investment") - .1, "{opacity:0, y:-30}", 'opacity:1, y:0, duration:.3')
+for k_, w_ in (("h1", "Kunhari"), ("h2", "Talwandi"), ("h3", "Baran")):
+    show("#" + k_, wt(7, w_) - .1, None, "{opacity:0, x:-40}", 'opacity:1, x:0, duration:.3, ease:"power3.out"'); sfx("click-soft", wt(7, w_), .2)
+H.append('<div class="why inv" id="inv"><b>INVESTMENT OPPORTUNITY</b><div class="r" id="iv0">&#10003; BUNDI ROAD &middot; AIRPORT SIDE</div><div class="r" id="iv1">&#10003; KUNHARI &middot; TALWANDI &middot; RENTAL</div><div class="r" id="iv2">&#10003; EXPRESSWAY EXITS</div><div class="r" id="iv3">&#10003; INDUSTRIAL &middot; GUNDI FATEHPUR &middot; KASAR</div><div class="warn">&#9888; KAGAZ JAANCH KE HI</div></div>')
+show("#inv", wt(7, "Investment") - .1, S(8) - .1, "{opacity:0, scale:1.2}", 'opacity:1, scale:1, duration:.3, ease:"back.out(2)"'); sfx("impact-bass-1", wt(7, "Investment"), .25)
+for n_, (_, kw_) in enumerate([('BUNDI ROAD &middot; AIRPORT SIDE', 'Bundi road'), ('KUNHARI &middot; TALWANDI &middot; RENTAL', 'coaching'), ('EXPRESSWAY EXITS', 'exits'), ('INDUSTRIAL &middot; GUNDI FATEHPUR &middot; KASAR', 'industrial')]): show(f"#iv{n_}", wt(7, kw_, {}.get(kw_, 1)) - .1, None, "{opacity:0, x:-40}", 'opacity:1, x:0, duration:.3')
+tiv = zoom(wt(7, "Investment") - .1, (wp(25.07, 75.93), 6300), 1.0)
+for n_, (nm_, pp_, kw_, dy_, dx_) in enumerate([('BUNDI ROAD SIDE', (25.27, 75.82), 'Bundi road', -62, 0), ('KUNHARI / TALWANDI', (25.18, 75.84), 'coaching', 62, -150), ('EXIT &middot; NH-27', (25.167, 76.081), 'exits', -62, 80), ('EXIT &middot; NH-52', (24.900, 75.960), 'exits', -62, 170), ('KASAR', (24.993, 75.924), 'Kasar', 62, -140), ('GUNDI FATEHPUR', (24.82, 75.95), 'Gundi', 62, -60)]):
+    tt_ = max(tiv, wt(7, kw_, {}.get(kw_, 1)))
+    circ(wp(*pp_), tt_, S(8) - .1, None, "#3CE65A")
+    q_ = wp(*pp_); w_ = cam_at(tiv + .1)[1]
+    lab(nm_, (q_[0] + dx_ * w_ / 1080, q_[1]), tt_ + .15, S(8) - .1, tiv, dy=dy_, cls="gl"); sfx("pop", tt_, .2)
+show("#inv .warn", wt(7, "kagaz") - .1, None, "{opacity:0, scale:1.3}", 'opacity:1, scale:1, duration:.3')
+H.append('<div class="ind" id="ind3">Listing portals / 2bigha (2026) &middot; registry rate alag ho sakta hai</div>'); show("#ind3", S(7) + .1, S(8) - .1, "{opacity:0}", "opacity:1, duration:.3")
 
 # ---------- 9 MASTER PLAN 115 GAON ----------
 V_86 = (wp(25.18, 75.84), 2500)
@@ -382,7 +382,7 @@ H.append('<div id="credits"><b>CREDITS &amp; SOURCES</b><p>Map data &copy; OpenS
 show("#credits", E(9) + .6, None, "{opacity:0}", 'opacity:1, duration:.4')
 J.insert(0, cam_js())
 # ---------- captions ----------
-HI = ["NH-52", "NH-27", "Bundi", "Jaipur", "Jhalawar", "Baran", "Chittorgarh", "Mukundra", "4.9 km", "8-lane", "41,000", "Kunhari", "Talwandi", "Baran Road", "Kyun?", "Investment", "kagaz jaanch", "seedha connection", "airport", "1,507 crore", "440 hectare", "October 2027", "20 se 30 percent", "26 ghat", "Garadia Mahadev", "Gundi Fatehpur", "Kasar", "125 hectare", "Kota Junction", "2023", "115 gaon", "aapka gaon", "Comment", "share", "real estate"]
+HI = ["NH-52", "NH-27", "Bundi", "Jaipur", "Jhalawar", "Baran", "Chittorgarh", "Mukundra", "8-lane", "underground", "41,000", "Kunhari", "Talwandi", "Baran Road", "Kyun?", "Investment", "kagaz jaanch", "seedha connection", "airport", "1,507 crore", "440 hectare", "October 2027", "20 se 30 percent", "26 ghat", "Garadia Mahadev", "Gundi Fatehpur", "Kasar", "125 hectare", "Kota Junction", "2023", "115 gaon", "aapka gaon", "Comment", "share", "real estate"]
 def hl(t):
     for h in sorted(HI, key=len, reverse=True):
         i = t.lower().find(h.lower())
