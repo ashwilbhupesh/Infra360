@@ -304,8 +304,16 @@ lab("SIKAR SHEHAR", (CHC[0], CHC[1] - 4.8 * PXKM), wt(8, "shehar"), wt(8, "Log")
 H.append('<div class="rate" id="rate"><small>SIKAR SHEHAR &middot; AVERAGE RATE</small><b>&#8377;<em id="rv">0</em></b><span>PER GAJ (SQ YARD) &middot; LAGBHAG</span></div>')
 show("#rate", S(8) + .1, wt(8, "Log") + .1, "{opacity:0, y:-30}", 'opacity:1, y:0, duration:.35, ease:"power3.out"'); count("rv", 0, 28000, wt(8, "28,000") - .7, .9); sfx("ping", wt(8, "28,000"), .25)
 tinv = wt(8, "Investment") - .1
-mark(wp(*PP), wt(8, "Piprali"), tinv, "mk_pp2"); lab("PIPRALI ROAD", wp(*PP), wt(8, "Piprali"), tinv, th, dy=58, cls="big pink")
-mark(wp(*NR), wt(8, "Nawalgarh"), tinv, "mk_nr2"); lab("NAWALGARH ROAD", wp(*NR), wt(8, "Nawalgarh"), tinv, th, dy=-58, cls="big pink")
+tkz = zoom(wt(8, "Khatu") - .3, (wp(27.36, 75.40), 1300), 1.0)
+KHC = wp(27.366, 75.409)
+SVG.append(f'<circle id="khz" cx="{KHC[0]:.0f}" cy="{KHC[1]:.0f}" r="{2.2 * PXKM:.0f}" style="fill:#FF5FD2;fill-opacity:.2;stroke:#FF5FD2;stroke-width:6;stroke-dasharray:14 9;vector-effect:non-scaling-stroke;filter:drop-shadow(0 0 12px #FF5FD2);opacity:0"/>')
+show("#khz", wt(8, "Khatu") + .3, tinv, "{opacity:0, scale:.6}", 'opacity:1, scale:1, duration:.4, ease:"back.out(1.6)", transformOrigin:"50% 50%"')
+J.append(f'tl.fromTo("#khz", {{fillOpacity:.1}}, {{fillOpacity:.32, duration:.4, repeat:3, yoyo:true, immediateRender:false}}, {wt(8, "Khatu") + .7:.2f});')
+lab("KHATU SHYAM JI", wp(*KH), wt(8, "Khatu") + .3, tinv, tkz, dy=-150, cls="big pink")
+lab("HOTEL &middot; DHARAMSHALA DEMAND", wp(*KH), wt(8, "dharamshala") - .2, tinv, tkz, dy=150, cls="hot")
+tkx = wt(8, "Khatu") - .3
+mark(wp(*PP), wt(8, "Piprali"), tkx, "mk_pp2"); lab("PIPRALI ROAD", wp(*PP), wt(8, "Piprali"), tkx, th, dy=58, cls="big pink")
+mark(wp(*NR), wt(8, "Nawalgarh"), tkx, "mk_nr2"); lab("NAWALGARH ROAD", wp(*NR), wt(8, "Nawalgarh"), tkx, th, dy=-58, cls="big pink")
 H.append('<div class="hl" id="hlist"><small>LOG YAHAN JA RAHE HAIN</small>'
          '<div class="r" id="h1"><b>PIPRALI ROAD</b><i id="y1">&rarr; HOSTEL &middot; KIRAYA</i></div>'
          '<div class="r" id="h2"><b>NAWALGARH ROAD</b><i id="y2">&rarr; HOSTEL &middot; KIRAYA</i></div>'
