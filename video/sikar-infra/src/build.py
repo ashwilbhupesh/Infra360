@@ -350,6 +350,17 @@ for n_, (nm_, pp_, _, dy_, dx_) in enumerate(INV):
     tq = tE + .5 + n_ * .16
     circ(wp(*pp_), tq, ta - .1, HV[1] / 13, "#3CE65A")
     q_ = wp(*pp_); lab(nm_.replace(" &middot; ", " "), (q_[0] + dx_ * HV[1] / 1080, q_[1]), tq + .1, ta, tE + 1.0, dy=dy_, cls="gl"); sfx("pop", tq, .15)
+# ---------- photo thumbnails ----------
+def tnp(k, img, t1, t2, side="r", top=320, pos="center"):
+    H.append(f'<div class="tn {side}" id="tn_{k}" style="top:{top}px"><div class="im" style="background-image:url(assets/img/{img});background-position:{pos}"></div></div>')
+    show(f"#tn_{k}", t1, t2, "{opacity:0, scale:.8}", 'opacity:1, scale:1, duration:.3, ease:"back.out(1.6)"')
+tnp("rg", "ringas.jpg", wt(3, "Ringas") + .2, S(4) - .1, "l", 960)
+tnp("kt", "khatu_temple.jpg", S(4) + .3, S(5) - .1, "r", 960)
+tnp("gw", "ganeshwar.jpg", wt(5, "Ganeshwar") + .2, S(6) - .1, "l", 960)
+tnp("pp", "piprali.jpg", S(6) + .4, S(7) - .1, "r", 1080, "center 35%")
+tnp("ct", "clock_tower.jpg", S(8) + .2, wt(8, "Log") - .1, "r", 1000, "center 30%")
+tnp("hs", "hostel.jpg", wt(8, "coaching") - .2, wt(8, "Khatu") - .4, "r", 1000)
+tnp("kh", "khatu_hotel.jpg", wt(8, "dharamshala") - .3, tinv, "l", 960, "center 55%")
 # ---------- section meter ----------
 SECS = [("CONNECTIVITY", S(1) + .4, S(4)), ("DEVELOPMENTS", S(4), S(8)), ("INVESTMENT", S(8), S(9))]
 H.append('<div id="meter">' + "".join(f'<div class="sg" id="sg{i}"><i id="sf{i}"></i><s id="sh{i}"></s><u id="bt{i}">&#9889;</u><b>{i + 1}. {n}</b></div>' for i, (n, _, _) in enumerate(SECS)) + '</div>')
@@ -372,7 +383,7 @@ show("#cta", S(9), None, "{opacity:0, y:40}", 'opacity:1, y:0, duration:.4, ease
 J.append(f'tl.to("#cta .c", {{scale:1.07, duration:.3, yoyo:true, repeat:3}}, {wt(9, "Comment"):.2f}); tl.to("#cta .s", {{scale:1.1, duration:.3, yoyo:true, repeat:3}}, {wt(9, "bataiye"):.2f});')
 sfx("sparkle", wt(9, "bataiye"), .3)
 
-H.append('<div id="credits"><b>CREDITS &amp; SOURCES</b><p>Map data &copy; OpenStreetMap contributors (ODbL)<br>Satellite: Sentinel-2 cloudless 2023 by EOX (CC BY 4.0)<br>Expressways: Patrika &middot; Outlook Traveller &middot; NBM&amp;CW<br>Rail &amp; Khatu: Ministry of Railways &middot; Ministry of Tourism &middot; Patrika<br>Industry: RIICO &middot; Coaching: Careers360 &middot; ThePrint<br>Projects: ANI &middot; Rates: Housing.com (estimates)<br>Graphics: indicative locations</p><i>ASHWILLPOWER</i></div>')
+H.append('<div id="credits"><b>CREDITS &amp; SOURCES</b><p>Map data &copy; OpenStreetMap contributors (ODbL)<br>Satellite: Sentinel-2 cloudless 2023 by EOX (CC BY 4.0)<br>Expressways: Patrika &middot; Outlook Traveller &middot; NBM&amp;CW<br>Rail &amp; Khatu: Ministry of Railways &middot; Ministry of Tourism &middot; Patrika<br>Industry: RIICO &middot; Coaching: Careers360 &middot; ThePrint<br>Projects: ANI &middot; Rates: Housing.com (estimates)<br>Photos: respective owners (@Aapno.Sikar, Beautiful Sikar) &middot; graphics indicative</p><i>ASHWILLPOWER</i></div>')
 show("#credits", E(9) + .6, None, "{opacity:0}", 'opacity:1, duration:.4')
 H.append('<div id="nudge"><span id="ng1"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-9.2-8.6C1.3 8.4 3 5 6.3 5c2 0 3.3 1.2 5.7 3.5C14.4 6.2 15.7 5 17.7 5 21 5 22.7 8.4 21.2 11.4 19 15.6 12 20 12 20z" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></svg>LIKE</span><span id="ng2"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></svg>COMMENT</span><span id="ng3"><svg viewBox="0 0 24 24"><path d="M21 3L10 14M21 3l-7 18-4-7-7-4z" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></svg>SHARE</span></div>')
 for t0_, t1_ in ((S(1) + 1.6, S(1) + 4.5), (S(5) + .2, S(5) + 3.0), (S(8) + 1.6, S(8) + 4.5)):
