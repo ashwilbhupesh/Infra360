@@ -5,13 +5,13 @@ LINES = [
     "Chaliye, Kota ka real estate samajhte hain.",
     "Kota se highways Bundi hote hue Jaipur, Jhalawar, Baran, Chittorgarh, Rawatbhata, Sangod aur Itawa tak jaate hain.",
     "Delhi-Mumbai Expressway Kota zile mein Digod, Mukundra Hills aur Ramganj Mandi ke paas se guzarta hai.",
-    "Shambhupura mein naya greenfield airport ban raha hai, target October 2027.",
-    "RIICO ka Gundi Fatehpur aur Kasar mein 125 hectare ka naya industrial area aa raha hai.",
-    "Coaching hostels mein bhi bacche wapas aa rahe hain.",
+    "Shambhupura mein naya greenfield airport ban raha hai.",
+    "RIICO ka Gundi Fatehpur aur Kasar mein 125 hectare ka naya industrial area bhi aa raha hai.",
+    "Coaching hostels mein bacche wapas aa rahe hain.",
     "Chambal Riverfront, Mukundra Hills tiger reserve aur Garadia Mahadev tourism badha rahe hain.",
-    "Kota shehar mein average rate lagbhag 41,000 rupaye per gaj hai. Log Kunhari, Talwandi aur Baran Road ki taraf ja rahe hain. Investment ke liye Bundi road, coaching areas, expressway exits aur Gundi Fatehpur, Kasar jaise industrial areas ke paas dekhiye, lekin kagaz jaanch ke hi.",
-    "Master Plan 2031 mein 115 gaon shamil hain. Kahin aapka gaon toh nahi?",
-    "Comment karo aapka gaon kaunsa hai, aur share karo.",
+    "Kota shehar mein average rate lagbhag 41,000 rupaye per gaj hai. Log Kunhari, Talwandi aur Baran Road ki taraf ja rahe hain. Investment ke liye Bundi road, coaching areas, expressway exits aur Gundi Fatehpur, Kasar jaise industrial areas ke paas dekhiye, lekin kagaz zaroor check kijiyega.",
+    "Master Plan 2031 mein 115 gaon shamil hone wale hain. Kahin aapka gaon toh nahi?",
+    "Comment karke bataiye!",
 ]
 VOICE = os.path.exists("rec/phrases.json")
 if VOICE: PH = json.load(open("rec/phrases.json"))
@@ -175,24 +175,24 @@ def ways(ref, sec, rmax, near_ok=False, src=None):
     return out
 
 # ---------- 0 HOOK: Kota city -> district ----------
-ta = round(S(1) - .2, 2)
+FDX = float(open("rec/face_dur.txt").read()) if os.path.exists("rec/face_dur.txt") else 0
+ta = round(max(S(1) - .2, S(1) + .8 if FDX else 0), 2)
 J.append(f'tl.set("#dimal", {{opacity:1}}, 0); tl.set("#rajl", {{opacity:0}}, 0);')
 J.append(f'tl.set("#dimal", {{opacity:0}}, 0); tl.to("#dimal", {{opacity:1, duration:.5}}, {ta - .5:.2f}); tl.to("#rajl", {{opacity:0, duration:.4}}, {ta - .4:.2f});')
 J.append(f'tl.fromTo("#alw", {{opacity:0}}, {{opacity:1, duration:.4, immediateRender:false}}, {ta - .6:.2f});')
 H.append('<div id="title"><span>KOTA</span><b>REAL ESTATE</b></div><div id="grit"></div>')
 J.append('tl.set("#teh", {opacity:0}, 0); tl.to("#teh", {opacity:1, duration:.4}, %s);' % (ta - .2))
 J.append('tl.set("#cred", {opacity:0}, 0); tl.to("#cred", {opacity:1, duration:.3}, %s);' % ta)
-J.append('tl.set("#dk", {opacity:.86}, 0); tl.set("#grit", {opacity:1}, 0); tl.fromTo("#rdb", {strokeDashoffset:1}, {strokeDashoffset:0, duration:1.2, ease:"power2.inOut"}, .05); tl.fromTo("#rdf", {fillOpacity:0}, {fillOpacity:.14, duration:.5}, 1.0); tl.fromTo("#rdg", {opacity:0}, {opacity:1, duration:.4}, 1.0);')
-J.append(f'tl.fromTo("#title span", {{opacity:0, scale:2}}, {{opacity:1, scale:1, duration:.3, ease:"back.out(2)"}}, .1); tl.fromTo("#title b", {{opacity:0, y:30}}, {{opacity:1, y:0, duration:.3}}, .35);')
+J.append('tl.set("#dk", {opacity:.86}, 0); tl.set("#grit", {opacity:1}, 0); tl.fromTo("#rdb", {strokeDashoffset:1}, {strokeDashoffset:0, duration:1.2, ease:"power2.inOut"}, %.2f); tl.fromTo("#rdf", {fillOpacity:0}, {fillOpacity:.14, duration:.5}, %.2f); tl.fromTo("#rdg", {opacity:0}, {opacity:1, duration:.4}, %.2f);' % (FDX - .15, FDX + .8, FDX + .8))
+J.append(f'tl.fromTo("#title span", {{opacity:0, scale:2}}, {{opacity:1, scale:1, duration:.3, ease:"back.out(2)"}}, {FDX + .02:.2f}); tl.fromTo("#title b", {{opacity:0, y:30}}, {{opacity:1, y:0, duration:.3}}, {FDX + .25:.2f});')
 J.append(f'tl.to("#title", {{opacity:0, duration:.25}}, {ta - .25:.2f}); tl.to(["#dk", "#grit"], {{opacity:0, duration:.4}}, {ta - .2:.2f}); tl.to(["#rdb", "#rdg", "#rdf"], {{opacity:0, duration:.4}}, {ta:.2f});')
-sfx("impact-bass-1", .05, .45); sfx("whoosh", 0, .3)
+sfx("impact-bass-1", FDX + .02, .45); sfx("whoosh", max(0, FDX - .05), .3)
 J.append(f'tl.set("#tnames", {{opacity:1}}, {ta - .3:.2f});')
 J.append(f'document.querySelectorAll(".tnm").forEach((e,i)=>{{ tl.fromTo(e, {{opacity:0}}, {{opacity:1, duration:.25, immediateRender:false}}, {ta - .3:.2f} + i*.12); }});')
 J.append(f'tl.fromTo(".th", {{fillOpacity:0}}, {{fillOpacity:.18, duration:.2, yoyo:true, repeat:1, stagger:.12, immediateRender:false}}, {ta - .3:.2f});')
 tr_ = ta + .3
-J.append(f'tl.set("#rail", {{opacity:1}}, {tr_:.2f}); tl.fromTo("#rail .rw", {{strokeDashoffset:1}}, {{strokeDashoffset:0, duration:.9, ease:"power1.inOut", immediateRender:false}}, {tr_:.2f}); tl.to("#rail .rw", {{strokeWidth:3, opacity:.6, duration:.4}}, {wt(1, "Bundi") - .2:.2f});')
-lab("&#128646; RAIL: DELHI&ndash;MUMBAI LINE", wp(25.45, 76.05), tr_ + .3, wt(1, "Bundi"), ta, dy=0, cls="rl white")
-J.append(f'tl.to(".tnm", {{opacity:.55, duration:.3}}, {wt(1, "Bundi") - .2:.2f});')
+J.append(f'tl.set("#rail", {{opacity:1}}, {tr_:.2f}); tl.fromTo("#rail .rw", {{strokeDashoffset:1}}, {{strokeDashoffset:0, duration:.9, ease:"power1.inOut", immediateRender:false}}, {tr_:.2f}); tl.to("#rail .rw", {{strokeWidth:3, opacity:.6, duration:.4}}, {wt(1, "Jaipur") - .2:.2f});')
+J.append(f'tl.to(".tnm", {{opacity:.55, duration:.3}}, {wt(1, "Jaipur") - .2:.2f});')
 def shade(nm, t, until, op=.42):
     if nm not in TEH: return
     k = list(TEH).index(nm) + 1
@@ -268,10 +268,10 @@ SVG.append(f'<g id="ap" style="opacity:0"><circle cx="{ax:.0f}" cy="{ay:.0f}" r=
            f'<path id="rwy" pathLength="1" d="M{ax - rl / 2 * .94:.0f} {ay + rl / 2 * .34:.0f} L{ax + rl / 2 * .94:.0f} {ay - rl / 2 * .34:.0f}" style="fill:none;stroke:#fff;stroke-width:20;stroke-linecap:butt;vector-effect:non-scaling-stroke;stroke-dasharray:1;stroke-dashoffset:1;filter:drop-shadow(0 0 10px #fff)"/></g>')
 show("#ap", tap - .2, S(4) - .1, "{opacity:0}", "opacity:1, duration:.3"); draw("#rwy", tap, .9)
 lab("&#9992; SHAMBHUPURA AIRPORT", wp(*AP), tap, S(4) - .1, tap, dy=-130, cls="big")
-H.append('<div class="mp" id="apt" style="top:540px">TARGET: OCTOBER 2027</div>'); show("#apt", wt(3, "target") - .1, S(4) - .1, "{opacity:0, scale:1.4}", 'opacity:1, scale:1, duration:.3, ease:"back.out(2)"')
+H.append('<div class="mp" id="apt" style="top:540px">TARGET: OCTOBER 2027</div>'); show("#apt", wt(3, "ban") - .1, S(4) - .1, "{opacity:0, scale:1.4}", 'opacity:1, scale:1, duration:.3, ease:"back.out(2)"')
 card("c_ap", "ap.jpg", "KOTA&ndash;BUNDI AIRPORT", "SHAMBHUPURA &middot; GREENFIELD", wt(3, "greenfield") - .1, S(4) - .05, top=880, tag="Proposed design (render)", h=330)
 H.append('<div class="ind" id="ind4">Runway graphic indicative &middot; foundation stone: 7 Mar 2026</div>'); show("#ind4", tap, S(4) - .1, "{opacity:0}", "opacity:1, duration:.3")
-sfx("whoosh", tap, .25); sfx("impact-bass-1", wt(3, "target"), .25)
+sfx("whoosh", tap, .25); sfx("impact-bass-1", wt(3, "ban"), .25)
 
 # ---------- 7 INDUSTRY ----------
 V_IN = (wp(24.95, 75.93), 4200)
@@ -371,8 +371,8 @@ sfx("riser", t86 - .2, .25); sfx("sparkle", wt(8, "Kahin"), .3)
 # ---------- 10 CTA ----------
 H.append('<div id="cta"><b>AAPKA GAON KAUNSA?</b><span class="c">COMMENT KARO</span><span class="s">&#10150; SHARE KARO</span></div>')
 show("#cta", S(9), None, "{opacity:0, y:40}", 'opacity:1, y:0, duration:.4, ease:"power3.out"')
-J.append(f'tl.to("#cta .c", {{scale:1.07, duration:.3, yoyo:true, repeat:3}}, {wt(9, "Comment"):.2f}); tl.to("#cta .s", {{scale:1.1, duration:.3, yoyo:true, repeat:3}}, {wt(9, "share"):.2f});')
-sfx("sparkle", wt(9, "share"), .3)
+J.append(f'tl.to("#cta .c", {{scale:1.07, duration:.3, yoyo:true, repeat:3}}, {wt(9, "Comment"):.2f}); tl.to("#cta .s", {{scale:1.1, duration:.3, yoyo:true, repeat:3}}, {wt(9, "bataiye"):.2f});')
+sfx("sparkle", wt(9, "bataiye"), .3)
 
 H.append('<div id="credits"><b>CREDITS &amp; SOURCES</b><p>Map data &copy; OpenStreetMap contributors (ODbL)<br>Satellite: Sentinel-2 cloudless 2023 by EOX (CC BY 4.0)<br>Airport: AAI &middot; Rajasthan Govt &middot; Swarajya, Sangri Today<br>Expressway: NHAI &middot; India TV &middot; ParkPing<br>Industry &amp; KDA: RIICO &middot; Patrika &middot; PRS (KDA Act 2023)<br>Coaching: PTI &middot; ThePrint &middot; Free Press Journal<br>Rates: 99acres &middot; 2bigha (listing rates, indicative)<br>Master plan: 1acre.in &middot; Tourism: Curly Tales, Kota Tourism<br>Photos: respective owners &middot; airport image = proposed render</p><i>ASHWILLPOWER</i></div>')
 show("#credits", E(9) + .6, None, "{opacity:0}", 'opacity:1, duration:.4')
