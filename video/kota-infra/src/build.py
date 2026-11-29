@@ -2,7 +2,7 @@
 import json, math, os
 P = "proj"
 LINES = [
-    "Chaliye, Kota ka real estate samajhte hain.",
+    "Chaliye, Kota ke real estate ko samajhte hain, aur end mein ye bhi bataunga kahan invest karna sahi rahega.",
     "Kota se highways Bundi hote hue Jaipur, Jhalawar, Baran, Chittorgarh, Rawatbhata, Sangod aur Itawa tak jaate hain.",
     "Delhi-Mumbai Expressway Kota zile mein Digod, Mukundra Hills aur Ramganj Mandi ke paas se guzarta hai.",
     "Shambhupura mein naya greenfield airport ban raha hai.",
@@ -176,7 +176,7 @@ def ways(ref, sec, rmax, near_ok=False, src=None):
 
 # ---------- 0 HOOK: Kota city -> district ----------
 FDX = float(open("rec/face_dur.txt").read()) if os.path.exists("rec/face_dur.txt") else 0
-ta = round(max(S(1) - .2, S(1) + .8 if FDX else 0), 2)
+ta = round(S(1) + .2, 2)
 J.append(f'tl.set("#dimal", {{opacity:1}}, 0); tl.set("#rajl", {{opacity:0}}, 0);')
 J.append(f'tl.set("#dimal", {{opacity:0}}, 0); tl.to("#dimal", {{opacity:1, duration:.5}}, {ta - .5:.2f}); tl.to("#rajl", {{opacity:0, duration:.4}}, {ta - .4:.2f});')
 J.append(f'tl.fromTo("#alw", {{opacity:0}}, {{opacity:1, duration:.4, immediateRender:false}}, {ta - .6:.2f});')
