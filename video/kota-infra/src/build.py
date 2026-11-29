@@ -70,6 +70,10 @@ SVG.append(f'<path id="rajl" d="{RAJ}" style="fill:none;stroke:{GOLD};stroke-wid
 SVG.append(f'<path id="dimal" d="M-900000 -900000 H1100000 V1100000 H-900000 Z {AD}" fill="#02040a" fill-opacity=".62" fill-rule="evenodd" style="opacity:0"/>')
 SVG.append(f'<path id="night" d="M-900000 -900000 H1100000 V1100000 H-900000 Z" fill="#020615" style="opacity:0"/>')
 SVG.append(f'<path id="alw" d="{AD}" style="fill:{BLUE};fill-opacity:0;stroke:{CYAN};stroke-width:5;stroke-linejoin:round;vector-effect:non-scaling-stroke;filter:drop-shadow(0 0 10px {CYAN});opacity:0"/>')
+SVG.append('<rect id="dk" x="-900000" y="-900000" width="2000000" height="2000000" style="fill:#07080c;opacity:0"/>')
+SVG.append(f'<path id="rdf" d="{AD}" style="fill:#FF3246;fill-opacity:0;stroke:none"/>')
+SVG.append(f'<path id="rdg" d="{AD}" style="fill:none;stroke:#FF3246;stroke-width:14;stroke-opacity:.35;stroke-linejoin:round;vector-effect:non-scaling-stroke;opacity:0;filter:blur(4px)"/>')
+SVG.append(f'<path id="rdb" d="{AD}" pathLength="1" style="fill:none;stroke:#FF3246;stroke-width:5;stroke-linejoin:round;vector-effect:non-scaling-stroke;stroke-dasharray:1;stroke-dashoffset:1;filter:drop-shadow(0 0 10px #FF3246)"/>')
 TEH = json.load(open("tehsils.json")); TNAME = {}
 SVG.append('<g id="teh">')
 for nm, v in TEH.items():
@@ -83,7 +87,7 @@ SVG.append('<g id="tnames" style="opacity:0">' + "".join(f'<text class="tnm" x="
 # ---------- camera (van Wijk smooth zoom-pan) ----------
 V_SPACE = (wp(24.5, 76.0), 420000); V_RAJ = (wp(26.4, 74.2), 62000)
 V_DIST = (wp(25.12, 76.05), 11000); V_CITY = (wp(25.16, 75.86), 3000)
-INIT = (CW, 2300); CAMS = [(0, 0, INIT[0], INIT[1])]
+INIT = (wp(25.30, 76.05), 11500); CAMS = [(0, 0, INIT[0], INIT[1])]
 def vwS(c0, w0, c1, w1, rho=1.3):
     d1 = math.hypot(c1[0] - c0[0], c1[1] - c0[1])
     if d1 < 1e-3: return abs(math.log(w1 / w0)) / rho
@@ -171,17 +175,21 @@ def ways(ref, sec, rmax, near_ok=False, src=None):
     return out
 
 # ---------- 0 HOOK: Kota city -> district ----------
-ta = zoom(.9, V_DIST, 1.9)
+ta = round(S(1) - .2, 2)
+J.append(f'tl.set("#dimal", {{opacity:1}}, 0); tl.set("#rajl", {{opacity:0}}, 0);')
 J.append(f'tl.set("#dimal", {{opacity:0}}, 0); tl.to("#dimal", {{opacity:1, duration:.5}}, {ta - .5:.2f}); tl.to("#rajl", {{opacity:0, duration:.4}}, {ta - .4:.2f});')
 J.append(f'tl.fromTo("#alw", {{opacity:0}}, {{opacity:1, duration:.4, immediateRender:false}}, {ta - .6:.2f});')
-H.append('<div id="cover"><div class="c1">KOTA KA</div><div class="c2">REAL ESTATE</div><div class="c3">AIRPORT &middot; EXPRESSWAY &middot; COACHING &middot; 115 GAON</div></div>')
-J.append(f'tl.set("#cover", {{opacity:1}}, 0); tl.fromTo("#cover", {{scale:1}}, {{scale:1.05, duration:{S(1) - .2:.2f}, ease:"none"}}, 0); tl.to("#cover", {{opacity:0, y:-40, duration:.3}}, {S(1) - .3:.2f});')
-sfx("impact-bass-1", 0, .4); sfx("riser", .3, .25)
-lab("KOTA SHEHAR", CW, .25, .95, 0, dy=330, cls="tg hi")
+H.append('<div id="title"><span>KOTA</span><b>REAL ESTATE</b><i>STRUCTURE SAMJHO</i></div><div id="grit"></div>')
+J.append('tl.set("#teh", {opacity:0}, 0); tl.to("#teh", {opacity:1, duration:.4}, %s);' % (ta - .2))
+J.append('tl.set("#cred", {opacity:0}, 0); tl.to("#cred", {opacity:1, duration:.3}, %s);' % ta)
+J.append('tl.set("#dk", {opacity:.86}, 0); tl.set("#grit", {opacity:1}, 0); tl.fromTo("#rdb", {strokeDashoffset:1}, {strokeDashoffset:0, duration:1.2, ease:"power2.inOut"}, .05); tl.fromTo("#rdf", {fillOpacity:0}, {fillOpacity:.14, duration:.5}, 1.0); tl.fromTo("#rdg", {opacity:0}, {opacity:1, duration:.4}, 1.0);')
+J.append(f'tl.fromTo("#title span", {{opacity:0, scale:2}}, {{opacity:1, scale:1, duration:.3, ease:"back.out(2)"}}, .1); tl.fromTo("#title b", {{opacity:0, y:30}}, {{opacity:1, y:0, duration:.3}}, .35); tl.fromTo("#title i", {{opacity:0, scale:1.6}}, {{opacity:1, scale:1, duration:.25, ease:"back.out(2)"}}, {max(.6, wt(0, "samajhte") - .1):.2f});')
+J.append(f'tl.to("#title", {{opacity:0, duration:.25}}, {ta - .25:.2f}); tl.to(["#dk", "#grit"], {{opacity:0, duration:.4}}, {ta - .2:.2f}); tl.to(["#rdb", "#rdg", "#rdf"], {{opacity:0, duration:.4}}, {ta:.2f});')
+sfx("impact-bass-1", .05, .45); sfx("whoosh", 0, .3)
 J.append(f'tl.set("#tnames", {{opacity:1}}, {ta - .3:.2f});')
 J.append(f'document.querySelectorAll(".tnm").forEach((e,i)=>{{ tl.fromTo(e, {{opacity:0}}, {{opacity:1, duration:.25, immediateRender:false}}, {ta - .3:.2f} + i*.12); }});')
 J.append(f'tl.fromTo(".th", {{fillOpacity:0}}, {{fillOpacity:.18, duration:.2, yoyo:true, repeat:1, stagger:.12, immediateRender:false}}, {ta - .3:.2f});')
-tr_ = ta + .9
+tr_ = ta + .3
 J.append(f'tl.set("#rail", {{opacity:1}}, {tr_:.2f}); tl.fromTo("#rail .rw", {{strokeDashoffset:1}}, {{strokeDashoffset:0, duration:.9, ease:"power1.inOut", immediateRender:false}}, {tr_:.2f}); tl.to("#rail .rw", {{strokeWidth:3, opacity:.6, duration:.4}}, {wt(1, "NH-52") - .2:.2f});')
 lab("&#128646; RAIL: DELHI&ndash;MUMBAI LINE", wp(25.45, 76.05), tr_ + .3, wt(1, "NH-52"), ta, dy=0, cls="rl white")
 J.append(f'tl.to(".tnm", {{opacity:.55, duration:.3}}, {wt(1, "NH-52") - .2:.2f});')
@@ -453,6 +461,9 @@ CSS = """@font-face{font-family:Anton;src:url(assets/fonts/anton.woff2)}@font-fa
 #credits{position:absolute;inset:0;z-index:60;opacity:0;background:#05070b;padding:300px 70px 0;text-align:center}#credits b{display:block;font:400 72px/1 Anton;color:#FFC42E;letter-spacing:.04em}#credits p{margin-top:40px;font:700 28px/1.75 Mont;color:#e8e8e8}#credits i{display:block;margin-top:60px;font:900 30px Mont;font-style:normal;letter-spacing:.3em;color:#3FE0FF}
 .why.inv{border-color:#3CE65A}.why.inv b{font-size:76px;color:#3CE65A}.why .warn{margin-top:14px;display:inline-block;padding:6px 16px;border-radius:6px;background:#FF4D6D;color:#fff;font:900 26px Mont;letter-spacing:.08em;opacity:0}
 .ml.gl{padding:5px 14px;border-radius:4px;background:#3CE65A;color:#06101c;font:400 36px/1 Anton;letter-spacing:.03em;box-shadow:0 6px 16px rgba(0,0,0,.6)}
+#title{position:absolute;left:0;right:0;top:300px;text-align:center;z-index:34}#title span{display:block;font:400 230px/1 Anton;color:#FF3246;text-shadow:0 8px 40px rgba(0,0,0,.8);opacity:0}
+#title b{display:block;font:400 120px/1 Anton;color:#fff;letter-spacing:.04em;opacity:0}#title i{display:inline-block;margin-top:18px;padding:10px 30px;border-radius:40px;background:#FFC42E;color:#111;font:900 42px Mont;font-style:normal;letter-spacing:.06em;opacity:0}
+#grit{position:absolute;inset:0;z-index:4;opacity:0;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,rgba(0,0,0,0) 40%,rgba(0,0,0,.65) 100%),repeating-radial-gradient(circle at 30% 20%,rgba(255,255,255,.025) 0 2px,rgba(0,0,0,0) 2px 5px)}
 #cta{position:absolute;left:60px;right:60px;top:560px;opacity:0;text-align:center;z-index:22}#cta b{display:block;padding:26px;border-radius:8px;background:rgba(6,10,18,.95);border:2px solid #FFC42E;color:#fff;font:400 92px/1.05 Anton}
 #cta span{display:inline-block;margin-top:26px;padding:14px 34px;border-radius:6px;font:900 42px Mont;letter-spacing:.18em}#cta .c{background:#FFC42E;color:#111}#cta .s{margin-left:18px;background:#3FE0FF;color:#06101c}
 .cp{position:absolute;left:40px;right:40px;top:1470px;text-align:center;opacity:0;z-index:35}
