@@ -3,7 +3,7 @@ import json, math, os
 P = "proj"
 LINES = [
     "Chaliye, Kota ka real estate samajhte hain.",
-    "Kota se chaaron taraf highways nikalte hain. NH-52 ek taraf Bundi hote hue Jaipur, doosri taraf Jhalawar. NH-27 Baran aur Chittorgarh ki taraf, aur Rawatbhata, Sangod aur Itawa ki taraf state highways. Yaani Jaipur, Udaipur aur Gwalior tak seedha connection.",
+    "Kota se chaaron taraf highways nikalte hain. Ek taraf Bundi hote hue Jaipur, doosri taraf Jhalawar. Phir Baran aur Chittorgarh ki taraf, aur Rawatbhata, Sangod aur Itawa ki taraf bhi. Yaani Jaipur, Udaipur aur Gwalior tak seedha connection.",
     "Delhi-Mumbai Expressway Kota zile se guzarta hai, aur Mukundra Hills mein tiger reserve ke neeche 4.9 km ka 8-lane tunnel ban raha hai.",
     "Kota shehar mein average listing rate lagbhag 41,000 rupaye per gaj hai. Log ab Kunhari, Talwandi aur Baran Road ki taraf ja rahe hain. Kyun? Kyunki naya airport Bundi road ki taraf hai, aur coaching ke students wapas aa rahe hain. Investment ke liye airport wali Bundi road side, Kunhari aur Talwandi ke coaching areas mein rental, expressway ke exits ke paas, aur Gundi Fatehpur aur Kasar jaise industrial areas ke aas-paas ki zameen achha option hai, lekin kagaz jaanch ke hi.",
     "Shambhupura mein 1,507 crore ka naya greenfield airport ban raha hai, 440 hectare mein, aur target October 2027 hai.",
@@ -190,9 +190,9 @@ J.append(f'tl.set("#tnames", {{opacity:1}}, {ta - .3:.2f});')
 J.append(f'document.querySelectorAll(".tnm").forEach((e,i)=>{{ tl.fromTo(e, {{opacity:0}}, {{opacity:1, duration:.25, immediateRender:false}}, {ta - .3:.2f} + i*.12); }});')
 J.append(f'tl.fromTo(".th", {{fillOpacity:0}}, {{fillOpacity:.18, duration:.2, yoyo:true, repeat:1, stagger:.12, immediateRender:false}}, {ta - .3:.2f});')
 tr_ = ta + .3
-J.append(f'tl.set("#rail", {{opacity:1}}, {tr_:.2f}); tl.fromTo("#rail .rw", {{strokeDashoffset:1}}, {{strokeDashoffset:0, duration:.9, ease:"power1.inOut", immediateRender:false}}, {tr_:.2f}); tl.to("#rail .rw", {{strokeWidth:3, opacity:.6, duration:.4}}, {wt(1, "NH-52") - .2:.2f});')
-lab("&#128646; RAIL: DELHI&ndash;MUMBAI LINE", wp(25.45, 76.05), tr_ + .3, wt(1, "NH-52"), ta, dy=0, cls="rl white")
-J.append(f'tl.to(".tnm", {{opacity:.55, duration:.3}}, {wt(1, "NH-52") - .2:.2f});')
+J.append(f'tl.set("#rail", {{opacity:1}}, {tr_:.2f}); tl.fromTo("#rail .rw", {{strokeDashoffset:1}}, {{strokeDashoffset:0, duration:.9, ease:"power1.inOut", immediateRender:false}}, {tr_:.2f}); tl.to("#rail .rw", {{strokeWidth:3, opacity:.6, duration:.4}}, {wt(1, "Ek taraf") - .2:.2f});')
+lab("&#128646; RAIL: DELHI&ndash;MUMBAI LINE", wp(25.45, 76.05), tr_ + .3, wt(1, "Ek taraf"), ta, dy=0, cls="rl white")
+J.append(f'tl.to(".tnm", {{opacity:.55, duration:.3}}, {wt(1, "Ek taraf") - .2:.2f});')
 def shade(nm, t, until, op=.42):
     if nm not in TEH: return
     k = list(TEH).index(nm) + 1
@@ -235,10 +235,9 @@ for g, ref, sec, name, t0, nk in GROUPS:
     J.append(f'tl.fromTo("#ds_{g}", {{opacity:0, scale:.3, transformOrigin:"{x_:.0f}px {y_:.0f}px"}}, {{opacity:1, scale:1, duration:.35, ease:"back.out(2)", immediateRender:false}}, {t0 + .9:.2f}); tl.to("#ds_{g}", {{opacity:0, duration:.3}}, {S(2) + .1:.2f});')
     circ(wp(*dp), t0 + .1, S(2) + .2, 10 * PXKM)
     lab(f"{dn}", wp(*dp), t0 + .3, S(2) + .2, tc, dy=-88, cls="big")
-    lab(name, wp(*dp), t0 + .5, S(2) + .2, tc, dy=72, cls="rl")
     sfx("click-soft", t0, .18); sfx("pop", t0 + .9, .2)
-H.append('<div class="thumb" id="c_br"><div class="im" style="background-image:url(assets/img/br.jpg)"></div><b>CHAMBAL CABLE BRIDGE</b><span>NH-27 &middot; KOTA BYPASS</span></div>')
-show("#c_br", wt(1, "NH-27") - .1, S(2) - .1, "{opacity:0, x:-60}", 'opacity:1, x:0, duration:.35, ease:"power3.out"')
+H.append('<div class="thumb" id="c_br"><div class="im" style="background-image:url(assets/img/br.jpg)"></div><b>CHAMBAL CABLE BRIDGE</b><span>KOTA BYPASS</span></div>')
+show("#c_br", wt(1, "Phir") - .1, S(2) - .1, "{opacity:0, x:-60}", 'opacity:1, x:0, duration:.35, ease:"power3.out"')
 shade("Sangod", wt(1, "Sangod") - .1, wt(1, "Sangod") + 1.6); shade("Digod", wt(1, "Itawa") - .1, S(2) - .1)
 J.append(f'tl.to("#alw", {{opacity:.5, duration:.3}}, {S(1):.2f});')
 
@@ -259,6 +258,7 @@ show("#tun", tt_, S(3) + .1, "{opacity:0}", "opacity:1, duration:.3")
 mark(wp(*tp_), tt_, S(3) + .1, "mk_tun"); lab("MUKUNDRA TUNNEL", wp(*tp_), tt_ + .1, S(3) + .1, te, dy=-55, cls="big")
 lab("4.9 KM &middot; 8-LANE &middot; TIGER RESERVE KE NEECHE", wp(*tp_), wt(2, "4.9"), S(3) + .1, te, dy=55, cls="hot")
 shade(teh_of(tp_) or "Ramganj Mandi", tt_ - .1, S(3))
+card("c_tun", "tun.jpg", "8-LANE TUNNEL &middot; MUKUNDRA", "TIGER RESERVE KE NEECHE", wt(2, "tunnel") - .2, S(3) - .05, top=860, tag="Representative photo", h=400)
 sfx("pop", tt_, .3)
 card("c_exp", "exp.jpg", "DELHI&ndash;MUMBAI EXPRESSWAY", "KOTA ZILE SE", wt(2, "guzarta"), tt_ - .1, top=860, h=380)
 
@@ -334,6 +334,7 @@ mark(wp(*RB), wt(6, "Chambal"), S(7) - .1, "mk_rf"); lab("CHAMBAL RIVERFRONT &mi
 mark(wp(*MH), wt(6, "Mukundra"), S(7) - .1, "mk_mh"); lab("MUKUNDRA HILLS TIGER RESERVE", wp(*MH), wt(6, "Mukundra"), S(7) - .1, ttr, dy=55, cls="rl green")
 mark(wp(*GM), wt(6, "Garadia"), S(7) - .1, "mk_gm"); lab("GARADIA MAHADEV", wp(*GM), wt(6, "Garadia"), S(7) - .1, ttr, dy=-55, cls="tg")
 card("c_rf", "rf.jpg", "CHAMBAL RIVERFRONT", "26 GHAT", wt(6, "Chambal") + .1, wt(6, "Mukundra") - .05, top=860, tag="Kota", h=380)
+card("c_tg", "tig.jpg", "MUKUNDRA HILLS", "TIGER RESERVE &middot; SAFARI", wt(6, "Mukundra") - .05, wt(6, "Garadia") - .15, top=820, tag="Representative photo", h=460)
 card("c_gm", "gm.jpg", "GARADIA MAHADEV", "CHAMBAL VIEWPOINT", wt(6, "Garadia") - .1, S(7) - .05, top=860, tag="Kota", h=380)
 shade(teh_of(MH) or "Ramganj Mandi", wt(6, "Mukundra") - .1, wt(6, "Garadia")); shade(teh_of(GM) or "Ladpura", wt(6, "Garadia") - .1, S(7))
 sfx("pop", wt(6, "Chambal"), .3); sfx("pop", wt(6, "Mukundra"), .3)
