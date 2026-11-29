@@ -9,8 +9,8 @@ LINES = [
     "RIICO ka Gundi Fatehpur aur Kasar mein 125 hectare ka naya industrial area bhi aa raha hai.",
     "Coaching hostels mein bacche wapas aa rahe hain.",
     "Chambal Riverfront, Mukundra Hills tiger reserve aur Garadia Mahadev tourism badha rahe hain.",
+    "Master Plan 2031 mein 115 gaon shamil hone wale hain.",
     "Kota shehar mein average rate lagbhag 41,000 rupaye per gaj hai. Log Kunhari, Talwandi aur Baran Road ki taraf ja rahe hain. Investment ke liye Bundi road, coaching areas, expressway exits aur Gundi Fatehpur, Kasar jaise industrial areas ke paas dekhiye, lekin kagaz zaroor check kijiyega.",
-    "Master Plan 2031 mein 115 gaon shamil hone wale hain. Kahin aapka gaon toh nahi?",
     "Comment karke bataiye!",
 ]
 VOICE = os.path.exists("rec/phrases.json")
@@ -95,7 +95,7 @@ def vwS(c0, w0, c1, w1, rho=1.3):
     r0 = math.log(math.sqrt(b0 * b0 + 1) - b0); r1 = math.log(math.sqrt(b1 * b1 + 1) - b1); return abs(r1 - r0) / rho
 def zoom(t, v, d=None):
     t0p, dp, c0, w0 = CAMS[-1]; t = max(t, t0p + dp)
-    if d is None: d = min(1.3, max(.7, .5 + .2 * vwS(c0, w0, v[0], v[1])))
+    if d is None: d = min(1.7, max(1.05, .7 + .25 * vwS(c0, w0, v[0], v[1])))
     CAMS.append((t, d, v[0], v[1])); return t + d
 def cam_at(t):
     c, w = CAMS[0][2], CAMS[0][3]
@@ -120,7 +120,7 @@ def cam_js():
 # ---------- helpers ----------
 def show(sel, t, until=None, f="{opacity:0, scale:.7}", to="opacity:1, scale:1, duration:.3, ease:\"back.out(2)\""):
     J.append(f'tl.fromTo("{sel}", {f}, {{{to}, immediateRender:false}}, {t:.2f});')
-    if until is not None: J.append(f'tl.to("{sel}", {{opacity:0, duration:.2}}, {until - .2:.2f});')
+    if until is not None: J.append(f'tl.to("{sel}", {{opacity:0, duration:.35, ease:"power1.inOut"}}, {until - .35:.2f});')
 NL = [0]
 def lab(text, p, t, until, at, dy=-44, cls="tg"):
     i = f"lb{NL[0]}"; NL[0] += 1
@@ -140,7 +140,7 @@ def circ(p, t, until, r=None, col="#FFD400"):
     c, w = cam_at(t + 1.2); r = r or w / 13
     x, y = p
     SVG.append(f'<circle id="{i}" pathLength="1" cx="{x:.0f}" cy="{y:.0f}" r="{r:.0f}" transform="rotate(-90 {x:.0f} {y:.0f})" style="fill:none;stroke:{col};stroke-width:9;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;vector-effect:non-scaling-stroke;filter:drop-shadow(0 0 10px {col});opacity:0"/>')
-    J.append(f'tl.fromTo("#{i}", {{strokeDashoffset:1, opacity:1}}, {{strokeDashoffset:0, opacity:1, duration:.5, ease:"power2.out", immediateRender:false}}, {t:.2f}); tl.to("#{i}", {{opacity:0, duration:.25}}, {until - .25:.2f});')
+    J.append(f'tl.fromTo("#{i}", {{strokeDashoffset:1, opacity:1}}, {{strokeDashoffset:0, opacity:1, duration:.55, ease:"power2.out", immediateRender:false}}, {t:.2f}); tl.to("#{i}", {{opacity:0, duration:.4}}, {until - .4:.2f});')
 def mark(p, t, until, k):
     x, y = p
     circ(p, t, until)
@@ -239,11 +239,11 @@ for g, ref, sec, name, t0, nk in GROUPS:
 H.append('<div class="thumb" id="c_br"><div class="im" style="background-image:url(assets/img/br.jpg)"></div><b>CHAMBAL CABLE BRIDGE</b><span>KOTA BYPASS</span></div>')
 show("#c_br", wt(1, "Baran") - .1, S(2) - .1, "{opacity:0, x:-60}", 'opacity:1, x:0, duration:.35, ease:"power3.out"')
 B0 = TOWN["Bundi"]; JP = TOWN["Jaipur"]
-ja0 = wp(B0[0] + .20, B0[1] + .005); ja1 = wp(B0[0] + .62, B0[1] + .03)
+ja0 = wp(B0[0] + .18, B0[1] + .005); ja1 = wp(B0[0] + .44, B0[1] + .02)
 SVG.append(f'<defs><marker id="ahj" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#FFD400"/></marker></defs>')
 SVG.append(f'<path id="arj" pathLength="1" d="M{ja0[0]:.0f} {ja0[1]:.0f} L{ja1[0]:.0f} {ja1[1]:.0f}" marker-end="url(#ahj)" style="fill:none;stroke:#FFD400;stroke-width:8;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;vector-effect:non-scaling-stroke;filter:drop-shadow(0 0 8px #FFD400);opacity:0"/>')
 draw("#arj", wt(1, "Jaipur") - .1, .5, "power2.out"); hide("#arj", S(2) + .1)
-lab("JAIPUR &uarr;", wp(B0[0] + .70, B0[1] + .035), wt(1, "Jaipur") + .3, S(2) + .2, tc, dy=0, cls="big")
+lab("JAIPUR &uarr;", wp(B0[0] + .50, B0[1] + .025), wt(1, "Jaipur") + .3, S(2) + .2, tc, dy=0, cls="big")
 sfx("whoosh-short", wt(1, "Jaipur") - .1, .25)
 shade("Sangod", wt(1, "Sangod") - .1, wt(1, "Sangod") + 1.6); shade("Digod", wt(1, "Itawa") - .1, S(2) - .1)
 J.append(f'tl.to("#alw", {{opacity:.5, duration:.3}}, {S(1):.2f});')
@@ -314,46 +314,10 @@ for k_, img_, t1_, t2_, side_ in (("rf", "rf.jpg", wt(6, "Chambal"), wt(6, "Muku
 shade(teh_of(MH) or "Ramganj Mandi", wt(6, "Mukundra") - .1, wt(6, "Garadia")); shade(teh_of(GM) or "Ladpura", wt(6, "Garadia") - .1, S(7))
 sfx("pop", wt(6, "Chambal"), .3); sfx("pop", wt(6, "Mukundra"), .3)
 
-# ---------- 3 RATES + HOT AREAS + WHY ----------
-V_HOT = (wp(25.19, 75.87), 2700)
-th = zoom(S(7) - .1, V_HOT, 1.0)
-CHC = wp(25.150, 75.858)
-SVG.append(f'<ellipse id="cityhl" cx="{CHC[0]:.0f}" cy="{CHC[1]:.0f}" rx="{6.4*PXKM:.0f}" ry="{8.4*PXKM:.0f}" transform="rotate(-20 {CHC[0]:.0f} {CHC[1]:.0f})" style="fill:#FFD400;fill-opacity:.22;stroke:#FFD400;stroke-width:6;stroke-dasharray:14 9;vector-effect:non-scaling-stroke;filter:drop-shadow(0 0 12px #FFD400);opacity:0"/>')
-show("#cityhl", wt(7, "shehar") - .2, wt(7, "Log") + .2, "{opacity:0}", "opacity:1, duration:.35")
-J.append(f'tl.fromTo("#cityhl", {{fillOpacity:.1}}, {{fillOpacity:.32, duration:.4, repeat:3, yoyo:true, immediateRender:false}}, {wt(7, "shehar"):.2f});')
-lab("KOTA SHEHAR", (CHC[0], CHC[1] - 9.2 * PXKM), wt(7, "shehar"), wt(7, "Log") + .2, th, dy=0, cls="big")
-H.append('<div class="rate" id="rate"><small>KOTA SHEHAR &middot; AVERAGE LISTING RATE</small><b>&#8377;<em id="rv">0</em></b><span>PER GAJ (SQ YARD) &middot; LAGBHAG</span></div>')
-show("#rate", S(7) + .1, wt(7, "Log") + .1, "{opacity:0, y:-30}", 'opacity:1, y:0, duration:.35, ease:"power3.out"'); count("rv", 0, 41000, wt(7, "41,000") - .7, .9); sfx("ping", wt(7, "41,000"), .25)
-def hot(gid, ws, t0, until, col="#FF5FD2"):
-    SVG.append(f'<g id="{gid}" style="opacity:0">' + "".join(f'<path class="hw" pathLength="1" d="{pd([wp(*q) for q in pts])}" style="fill:none;stroke:{col};stroke-width:18;stroke-linecap:round;vector-effect:non-scaling-stroke;stroke-dasharray:1;stroke-dashoffset:1;filter:drop-shadow(0 0 14px {col})"/>' for pts in ws) + '</g>')
-    J.append(f'tl.set("#{gid}", {{opacity:1}}, {t0:.2f}); tl.fromTo("#{gid} .hw", {{strokeDashoffset:1}}, {{strokeDashoffset:0, duration:.7, ease:"power2.out", immediateRender:false}}, {t0:.2f}); tl.to("#{gid}", {{opacity:0, duration:.3}}, {until - .3:.2f});')
-mark(wp(*KU), wt(7, "Kunhari"), wt(7, "Investment") - .1, "mk_ku"); lab("KUNHARI", wp(*KU), wt(7, "Kunhari"), wt(7, "Investment") - .1, th, dy=-55, cls="big pink")
-mark(wp(*TW), wt(7, "Talwandi"), wt(7, "Investment") - .1, "mk_tw"); lab("TALWANDI", wp(*TW), wt(7, "Talwandi"), wt(7, "Investment") - .1, th, dy=-55, cls="big pink")
-hot("hot_br", [p for _, p in ways("NH27", lambda b: 50 < b < 130, 14, True)], wt(7, "Baran") - .1, S(8), "#3FE0FF")
-lab("BARAN ROAD", wp(25.12, 75.97), wt(7, "Baran"), wt(7, "Investment") - .1, th, dy=0, cls="big")
-H.append('<div class="hl" id="hlist"><small>LOG YAHAN JA RAHE HAIN</small>'
-         '<div class="r" id="h1"><b>KUNHARI</b><i>~&#8377;30,000/gaj</i></div>'
-         '<div class="r" id="h2"><b>TALWANDI</b><i>~&#8377;40,500/gaj</i></div>'
-         '<div class="r" id="h3"><b>BARAN ROAD</b><i>HOT ADDRESS</i></div></div>')
-show("#hlist", wt(7, "Log") - .1, wt(7, "Investment") - .1, "{opacity:0, y:-30}", 'opacity:1, y:0, duration:.3')
-for k_, w_ in (("h1", "Kunhari"), ("h2", "Talwandi"), ("h3", "Baran")):
-    show("#" + k_, wt(7, w_) - .1, None, "{opacity:0, x:-40}", 'opacity:1, x:0, duration:.3, ease:"power3.out"'); sfx("click-soft", wt(7, w_), .2)
-H.append('<div class="why inv" id="inv"><b>INVESTMENT OPPORTUNITY</b><div class="r" id="iv0">&#10003; BUNDI ROAD &middot; AIRPORT SIDE</div><div class="r" id="iv1">&#10003; KUNHARI &middot; TALWANDI &middot; RENTAL</div><div class="r" id="iv2">&#10003; EXPRESSWAY EXITS</div><div class="r" id="iv3">&#10003; INDUSTRIAL &middot; GUNDI FATEHPUR &middot; KASAR</div><div class="warn">&#9888; KAGAZ JAANCH KE HI</div></div>')
-show("#inv", wt(7, "Investment") - .1, S(8) - .1, "{opacity:0, scale:1.2}", 'opacity:1, scale:1, duration:.3, ease:"back.out(2)"'); sfx("impact-bass-1", wt(7, "Investment"), .25)
-for n_, (_, kw_) in enumerate([('BUNDI ROAD &middot; AIRPORT SIDE', 'Bundi road'), ('KUNHARI &middot; TALWANDI &middot; RENTAL', 'coaching'), ('EXPRESSWAY EXITS', 'exits'), ('INDUSTRIAL &middot; GUNDI FATEHPUR &middot; KASAR', 'industrial')]): show(f"#iv{n_}", wt(7, kw_, {}.get(kw_, 1)) - .1, None, "{opacity:0, x:-40}", 'opacity:1, x:0, duration:.3')
-tiv = zoom(wt(7, "Investment") - .1, (wp(25.07, 75.93), 6300), 1.0)
-for n_, (nm_, pp_, kw_, dy_, dx_) in enumerate([('BUNDI ROAD SIDE', (25.27, 75.82), 'Bundi road', -62, 0), ('KUNHARI / TALWANDI', (25.18, 75.84), 'coaching', 62, -150), ('EXIT &middot; NH-27', (25.167, 76.081), 'exits', -62, 80), ('EXIT &middot; NH-52', (24.900, 75.960), 'exits', -62, 170), ('KASAR', (24.993, 75.924), 'Kasar', 62, -140), ('GUNDI FATEHPUR', (24.82, 75.95), 'Gundi', 62, -60)]):
-    tt_ = max(tiv, wt(7, kw_, {}.get(kw_, 1)))
-    circ(wp(*pp_), tt_, S(8) - .1, None, "#3CE65A")
-    q_ = wp(*pp_); w_ = cam_at(tiv + .1)[1]
-    lab(nm_, (q_[0] + dx_ * w_ / 1080, q_[1]), tt_ + .15, S(8) - .1, tiv, dy=dy_, cls="gl"); sfx("pop", tt_, .2)
-show("#inv .warn", wt(7, "kagaz") - .1, None, "{opacity:0, scale:1.3}", 'opacity:1, scale:1, duration:.3')
-H.append('<div class="ind" id="ind3">Listing portals / 2bigha (2026) &middot; registry rate alag ho sakta hai</div>'); show("#ind3", S(7) + .1, S(8) - .1, "{opacity:0}", "opacity:1, duration:.3")
-
 # ---------- 9 MASTER PLAN 115 GAON ----------
 V_86 = (wp(25.18, 75.84), 2500)
-t9 = zoom(S(8) - .1, V_86, 1.1)
-J.append(f'tl.to("#night", {{opacity:.72, duration:.6}}, {S(8) - .1:.2f}); tl.to("#alw", {{opacity:0, duration:.3}}, {S(8):.2f}); tl.to("#rail", {{opacity:0, duration:.3}}, {S(8):.2f});')
+t9 = zoom(S(7) - .1, V_86, 1.1)
+J.append(f'tl.to("#night", {{opacity:.72, duration:.6}}, {S(7) - .1:.2f}); tl.to("#alw", {{opacity:0, duration:.3}}, {S(7):.2f}); tl.to("#rail", {{opacity:0, duration:.3}}, {S(7):.2f});')
 VIL = json.load(open("vil.json"))["elements"]
 cand = sorted([(e["lat"], e["lon"]) for e in VIL if km((e["lat"], e["lon"]), ALW) > 3.5], key=lambda q: km(q, ALW))[:115]
 NG = len(cand)
@@ -362,21 +326,73 @@ SVG.append(f'<circle id="cg" cx="{CW[0]:.0f}" cy="{CW[1]:.0f}" r="{5 * PXKM:.0f}
 SVG.append('<g id="vg">' + "".join(f'<path class="vl" pathLength="1" d="M{wp(*q)[0]:.0f} {wp(*q)[1]:.0f} L{CW[0]:.0f} {CW[1]:.0f}" style="fill:none;stroke:#FFD36B;stroke-width:2;vector-effect:non-scaling-stroke;stroke-dasharray:1;stroke-dashoffset:1;opacity:0"/><circle class="vd" cx="{wp(*q)[0]:.0f}" cy="{wp(*q)[1]:.0f}" r="8" style="fill:#FFE9A8;opacity:0;filter:drop-shadow(0 0 10px #FFC42E) drop-shadow(0 0 3px #fff)"/>' for q in cand) + '</g>')
 RMX = max(km(q, ALW) for q in cand)
 SVG.append(f'<circle id="mpb" cx="{CW[0]:.0f}" cy="{CW[1]:.0f}" r="{4 * PXKM:.0f}" style="fill:none;stroke:{CYAN};stroke-width:5;stroke-dasharray:14 10;vector-effect:non-scaling-stroke;opacity:0;filter:drop-shadow(0 0 8px {CYAN})"/>')
-t86 = wt(8, "115") - .3
+t86 = wt(7, "115") - .3
 J.append(f'tl.fromTo("#cg", {{opacity:0}}, {{opacity:1, duration:.5, immediateRender:false}}, {t9 - .3:.2f});')
 J.append(f'document.querySelectorAll("#vg .vd").forEach((e,i)=>{{ tl.fromTo(e, {{opacity:0}}, {{opacity:1, duration:.12, immediateRender:false}}, {t86:.2f} + i*.014); }});')
 J.append(f'document.querySelectorAll("#vg .vl").forEach((e,i)=>{{ if(i%10) return; tl.fromTo(e, {{strokeDashoffset:1, opacity:0}}, {{strokeDashoffset:0, opacity:.55, duration:.6, ease:"power2.inOut", immediateRender:false}}, {t86 + .5:.2f} + i*.01); }});')
 J.append(f'tl.fromTo("#vg .vd", {{opacity:1}}, {{opacity:.45, duration:.35, yoyo:true, repeat:7, stagger:{{each:.004, from:"random"}}, ease:"sine.inOut", immediateRender:false}}, {t86 + 1.9:.2f});')
 J.append(f'tl.to("#cg", {{attr:{{r:{RMX * PXKM:.0f}}}, duration:2.2, ease:"power2.out"}}, {t86 + .6:.2f});')
 J.append(f'tl.fromTo("#mpb", {{opacity:0, attr:{{r:{4 * PXKM:.0f}}}}}, {{opacity:1, attr:{{r:{(RMX + .8) * PXKM:.0f}}}, duration:2.0, ease:"power2.out", immediateRender:false}}, {t86 + .9:.2f});')
-H.append('<div class="stat one" id="g86"><div><b id="gn">0</b><span>GAON &middot; MASTER PLAN 2031</span></div></div>'); show("#g86", t86, S(9) + .3, "{opacity:0, y:30}", "opacity:1, y:0, duration:.35"); count("gn", 0, 115, t86 + .05, 1.6)
-H.append('<div id="aap">AAPKA GAON?</div>'); show("#aap", wt(8, "Kahin") - .1, S(9) + .3, "{opacity:0, scale:2}", 'opacity:1, scale:1, duration:.35, ease:"back.out(2)"')
-J.append(f'tl.to("#aap", {{scale:1.08, duration:.3, yoyo:true, repeat:5}}, {wt(8, "Kahin") + .3:.2f});')
-H.append('<div class="ind" id="ind9">Illustrative &middot; gaon ki list official nahi</div>'); show("#ind9", t86, S(9) + .3, "{opacity:0}", "opacity:1, duration:.3")
-sfx("riser", t86 - .2, .25); sfx("sparkle", wt(8, "Kahin"), .3)
+H.append('<div class="stat one" id="g86"><div><b id="gn">0</b><span>GAON &middot; MASTER PLAN 2031</span></div></div>'); show("#g86", t86, S(8) + .3, "{opacity:0, y:30}", "opacity:1, y:0, duration:.35"); count("gn", 0, 115, t86 + .05, 1.6)
+H.append('<div class="ind" id="ind9">Illustrative &middot; gaon ki list official nahi</div>'); show("#ind9", t86, S(8) + .3, "{opacity:0}", "opacity:1, duration:.3")
+sfx("riser", t86 - .2, .25); sfx("sparkle", wt(7, "gaon"), .3)
 
+# ---------- 3 RATES + HOT AREAS + WHY ----------
+V_HOT = (wp(25.19, 75.87), 2700)
+th = zoom(S(8) - .1, V_HOT, 1.0)
+CHC = wp(25.150, 75.858)
+SVG.append(f'<ellipse id="cityhl" cx="{CHC[0]:.0f}" cy="{CHC[1]:.0f}" rx="{6.4*PXKM:.0f}" ry="{8.4*PXKM:.0f}" transform="rotate(-20 {CHC[0]:.0f} {CHC[1]:.0f})" style="fill:#FFD400;fill-opacity:.22;stroke:#FFD400;stroke-width:6;stroke-dasharray:14 9;vector-effect:non-scaling-stroke;filter:drop-shadow(0 0 12px #FFD400);opacity:0"/>')
+show("#cityhl", wt(8, "shehar") - .2, wt(8, "Log") + .2, "{opacity:0}", "opacity:1, duration:.35")
+J.append(f'tl.fromTo("#cityhl", {{fillOpacity:.1}}, {{fillOpacity:.32, duration:.4, repeat:3, yoyo:true, immediateRender:false}}, {wt(8, "shehar"):.2f});')
+lab("KOTA SHEHAR", (CHC[0], CHC[1] - 9.2 * PXKM), wt(8, "shehar"), wt(8, "Log") + .2, th, dy=0, cls="big")
+H.append('<div class="rate" id="rate"><small>KOTA SHEHAR &middot; AVERAGE LISTING RATE</small><b>&#8377;<em id="rv">0</em></b><span>PER GAJ (SQ YARD) &middot; LAGBHAG</span></div>')
+show("#rate", S(8) + .1, wt(8, "Log") + .1, "{opacity:0, y:-30}", 'opacity:1, y:0, duration:.35, ease:"power3.out"'); count("rv", 0, 41000, wt(8, "41,000") - .7, .9); sfx("ping", wt(8, "41,000"), .25)
+def hot(gid, ws, t0, until, col="#FF5FD2"):
+    SVG.append(f'<g id="{gid}" style="opacity:0">' + "".join(f'<path class="hw" pathLength="1" d="{pd([wp(*q) for q in pts])}" style="fill:none;stroke:{col};stroke-width:18;stroke-linecap:round;vector-effect:non-scaling-stroke;stroke-dasharray:1;stroke-dashoffset:1;filter:drop-shadow(0 0 14px {col})"/>' for pts in ws) + '</g>')
+    J.append(f'tl.set("#{gid}", {{opacity:1}}, {t0:.2f}); tl.fromTo("#{gid} .hw", {{strokeDashoffset:1}}, {{strokeDashoffset:0, duration:.7, ease:"power2.out", immediateRender:false}}, {t0:.2f}); tl.to("#{gid}", {{opacity:0, duration:.3}}, {until - .3:.2f});')
+mark(wp(*KU), wt(8, "Kunhari"), wt(8, "Investment") - .1, "mk_ku"); lab("KUNHARI", wp(*KU), wt(8, "Kunhari"), wt(8, "Investment") - .1, th, dy=-55, cls="big pink")
+mark(wp(*TW), wt(8, "Talwandi"), wt(8, "Investment") - .1, "mk_tw"); lab("TALWANDI", wp(*TW), wt(8, "Talwandi"), wt(8, "Investment") - .1, th, dy=-55, cls="big pink")
+hot("hot_br", [p for _, p in ways("NH27", lambda b: 50 < b < 130, 14, True)], wt(8, "Baran") - .1, S(9), "#3FE0FF")
+lab("BARAN ROAD", wp(25.12, 75.97), wt(8, "Baran"), wt(8, "Investment") - .1, th, dy=0, cls="big")
+H.append('<div class="hl" id="hlist"><small>LOG YAHAN JA RAHE HAIN</small>'
+         '<div class="r" id="h1"><b>KUNHARI</b><i>~&#8377;30,000/gaj</i></div>'
+         '<div class="r" id="h2"><b>TALWANDI</b><i>~&#8377;40,500/gaj</i></div>'
+         '<div class="r" id="h3"><b>BARAN ROAD</b><i>HOT ADDRESS</i></div></div>')
+show("#hlist", wt(8, "Log") - .1, wt(8, "Investment") - .1, "{opacity:0, y:-30}", 'opacity:1, y:0, duration:.3')
+for k_, w_ in (("h1", "Kunhari"), ("h2", "Talwandi"), ("h3", "Baran")):
+    show("#" + k_, wt(8, w_) - .1, None, "{opacity:0, x:-40}", 'opacity:1, x:0, duration:.3, ease:"power3.out"'); sfx("click-soft", wt(8, w_), .2)
+H.append('<div class="why inv" id="inv"><b>INVESTMENT OPPORTUNITY</b><div class="r" id="iv0">&#10003; BUNDI ROAD &middot; AIRPORT SIDE</div><div class="r" id="iv1">&#10003; KUNHARI &middot; TALWANDI &middot; RENTAL</div><div class="r" id="iv2">&#10003; EXPRESSWAY EXITS</div><div class="r" id="iv3">&#10003; INDUSTRIAL &middot; GUNDI FATEHPUR &middot; KASAR</div><div class="warn">&#9888; KAGAZ JAANCH KE HI</div></div>')
+show("#inv", wt(8, "Investment") - .1, S(9) - .1, "{opacity:0, scale:1.2}", 'opacity:1, scale:1, duration:.3, ease:"back.out(2)"'); sfx("impact-bass-1", wt(8, "Investment"), .25)
+for n_, (_, kw_) in enumerate([('BUNDI ROAD &middot; AIRPORT SIDE', 'Bundi road'), ('KUNHARI &middot; TALWANDI &middot; RENTAL', 'coaching'), ('EXPRESSWAY EXITS', 'exits'), ('INDUSTRIAL &middot; GUNDI FATEHPUR &middot; KASAR', 'industrial')]): show(f"#iv{n_}", wt(8, kw_, {}.get(kw_, 1)) - .1, None, "{opacity:0, x:-40}", 'opacity:1, x:0, duration:.3')
+tiv = zoom(wt(8, "Investment") - .1, (wp(25.07, 75.93), 6300), 1.0)
+for n_, (nm_, pp_, kw_, dy_, dx_) in enumerate([('BUNDI ROAD SIDE', (25.27, 75.82), 'Bundi road', -62, 0), ('KUNHARI / TALWANDI', (25.18, 75.84), 'coaching', 62, -150), ('EXIT &middot; NH-27', (25.167, 76.081), 'exits', -62, 80), ('EXIT &middot; NH-52', (24.900, 75.960), 'exits', -62, 170), ('KASAR', (24.993, 75.924), 'Kasar', 62, -140), ('GUNDI FATEHPUR', (24.82, 75.95), 'Gundi', 62, -60)]):
+    tt_ = max(tiv, wt(8, kw_, {}.get(kw_, 1)))
+    circ(wp(*pp_), tt_, S(9) - .1, None, "#3CE65A")
+    q_ = wp(*pp_); w_ = cam_at(tiv + .1)[1]
+    lab(nm_, (q_[0] + dx_ * w_ / 1080, q_[1]), tt_ + .15, S(9) - .1, tiv, dy=dy_, cls="gl"); sfx("pop", tt_, .2)
+show("#inv .warn", wt(8, "kagaz") - .1, None, "{opacity:0, scale:1.3}", 'opacity:1, scale:1, duration:.3')
+H.append('<div class="ind" id="ind3">Listing portals / 2bigha (2026) &middot; registry rate alag ho sakta hai</div>'); show("#ind3", S(8) + .1, S(9) - .1, "{opacity:0}", "opacity:1, duration:.3")
+
+J.append(f'tl.to(["#cg", "#vg", "#mpb"], {{opacity:0, duration:.35}}, {S(8) - .2:.2f}); tl.set(["#cg", "#vg", "#mpb"], {{visibility:"hidden"}}, {S(8) + .2:.2f});')
+J.append(f'tl.to("#night", {{opacity:0, duration:.4}}, {S(8) - .2:.2f});')
+# ---------- section meter ----------
+SECS = [("CONNECTIVITY", S(1) + .4, S(4)), ("DEVELOPMENTS", S(4), S(8)), ("INVESTMENT", S(8), S(9))]
+H.append('<div id="meter">' + "".join(f'<div class="sg" id="sg{i}"><i id="sf{i}"></i><s id="sh{i}"></s><u id="bt{i}">&#9889;</u><b>{i + 1}. {n}</b></div>' for i, (n, _, _) in enumerate(SECS)) + '</div>')
+J.append(f'tl.fromTo("#meter", {{opacity:0, y:-20}}, {{opacity:1, y:0, duration:.35, immediateRender:false}}, {S(1) + .4:.2f}); tl.to("#meter", {{opacity:0, duration:.3}}, {S(9) + .6:.2f});')
+for i, (n, a_, b_) in enumerate(SECS):
+    J.append(f'tl.fromTo("#sf{i}", {{scaleX:0}}, {{scaleX:1, duration:{b_ - a_:.2f}, ease:"none", immediateRender:false}}, {a_:.2f});')
+    J.append(f'tl.fromTo("#sg{i}", {{borderColor:"rgba(255,255,255,.35)"}}, {{borderColor:"#FFD400", duration:.2, immediateRender:false}}, {a_:.2f}); tl.to("#sg{i}", {{borderColor:"rgba(255,255,255,.35)", duration:.2}}, {b_ - .05:.2f});')
+    J.append(f'tl.fromTo("#sg{i} b", {{color:"rgba(255,255,255,.6)"}}, {{color:"#fff", duration:.2, immediateRender:false}}, {a_:.2f});')
+    nrep = max(1, int((b_ - a_) / 1.1))
+    J.append(f'tl.fromTo("#sh{i}", {{xPercent:-120, opacity:1}}, {{xPercent:260, duration:1.1, ease:"sine.inOut", repeat:{nrep - 1}, immediateRender:false}}, {a_:.2f}); tl.set("#sh{i}", {{opacity:0}}, {b_:.2f});')
+    J.append(f'tl.fromTo("#sg{i}", {{boxShadow:"0 0 0px rgba(255,212,0,0)"}}, {{boxShadow:"0 0 22px rgba(255,212,0,.85)", duration:.55, yoyo:true, repeat:{2 * nrep - 1}, ease:"sine.inOut", immediateRender:false}}, {a_:.2f}); tl.set("#sg{i}", {{boxShadow:"0 0 0px rgba(255,212,0,0)"}}, {b_:.2f});')
+    J.append(f'tl.fromTo("#bt{i}", {{opacity:0}}, {{opacity:1, duration:.12, yoyo:true, repeat:5, immediateRender:false}}, {a_:.2f}); tl.fromTo("#bt{i}", {{opacity:1}}, {{opacity:.35, duration:.55, yoyo:true, repeat:{2 * nrep - 1}, immediateRender:false}}, {a_ + .8:.2f}); tl.to("#bt{i}", {{opacity:0, duration:.2}}, {b_:.2f});')
+    J.append(f'tl.fromTo("#sg{i} b", {{opacity:.3}}, {{opacity:1, duration:.08, yoyo:true, repeat:5, immediateRender:false}}, {a_:.2f}); tl.set("#sg{i} b", {{opacity:1}}, {a_ + .5:.2f});')
+    J.append(f'tl.fromTo("#sf{i}", {{background:"linear-gradient(90deg,rgba(255,212,0,.35),rgba(255,212,0,.7))"}}, {{background:"linear-gradient(90deg,rgba(60,230,90,.35),rgba(60,230,90,.6))", duration:.3, immediateRender:false}}, {b_ - .05:.2f});')
+    H.append(f'<div class="chap" id="ch{i}"><small>{i + 1} / 3</small><b>{n}</b></div>')
+    show(f"#ch{i}", a_ + .05, a_ + 1.6, "{opacity:0, scale:1.4}", 'opacity:1, scale:1, duration:.3, ease:"back.out(2)"'); sfx("whoosh-short", a_, .3)
 # ---------- 10 CTA ----------
-H.append('<div id="cta"><b>AAPKA GAON KAUNSA?</b><span class="c">COMMENT KARO</span><span class="s">&#10150; SHARE KARO</span></div>')
+H.append('<div id="cta"><b>COMMENT KARKE BATAIYE</b><span class="c">COMMENT KARO</span><span class="s">&#10150; SHARE KARO</span></div>')
 show("#cta", S(9), None, "{opacity:0, y:40}", 'opacity:1, y:0, duration:.4, ease:"power3.out"')
 J.append(f'tl.to("#cta .c", {{scale:1.07, duration:.3, yoyo:true, repeat:3}}, {wt(9, "Comment"):.2f}); tl.to("#cta .s", {{scale:1.1, duration:.3, yoyo:true, repeat:3}}, {wt(9, "bataiye"):.2f});')
 sfx("sparkle", wt(9, "bataiye"), .3)
@@ -384,13 +400,13 @@ sfx("sparkle", wt(9, "bataiye"), .3)
 H.append('<div id="credits"><b>CREDITS &amp; SOURCES</b><p>Map data &copy; OpenStreetMap contributors (ODbL)<br>Satellite: Sentinel-2 cloudless 2023 by EOX (CC BY 4.0)<br>Airport: AAI &middot; Rajasthan Govt &middot; Swarajya, Sangri Today<br>Expressway: NHAI &middot; India TV &middot; ParkPing<br>Industry &amp; KDA: RIICO &middot; Patrika &middot; PRS (KDA Act 2023)<br>Coaching: PTI &middot; ThePrint &middot; Free Press Journal<br>Rates: 99acres &middot; 2bigha (listing rates, indicative)<br>Master plan: 1acre.in &middot; Tourism: Curly Tales, Kota Tourism<br>Photos: respective owners &middot; airport image = proposed render</p><i>ASHWILLPOWER</i></div>')
 show("#credits", E(9) + .6, None, "{opacity:0}", 'opacity:1, duration:.4')
 H.append('<div id="nudge"><span id="ng1"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-9.2-8.6C1.3 8.4 3 5 6.3 5c2 0 3.3 1.2 5.7 3.5C14.4 6.2 15.7 5 17.7 5 21 5 22.7 8.4 21.2 11.4 19 15.6 12 20 12 20z" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></svg>LIKE</span><span id="ng2"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></svg>COMMENT</span><span id="ng3"><svg viewBox="0 0 24 24"><path d="M21 3L10 14M21 3l-7 18-4-7-7-4z" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></svg>SHARE</span></div>')
-for t0_, t1_ in ((S(1) + 1.0, S(1) + 4.5), (S(5) + .2, S(6) + 1.5), (S(8) + .5, S(9) - .2)):
+for t0_, t1_ in ((S(1) + 1.6, S(1) + 4.5), (S(5) + .2, S(5) + 2.0), (S(8) + 1.6, S(8) + 4.5)):
     show("#nudge", t0_, t1_, "{opacity:0, y:12}", 'opacity:1, y:0, duration:.35, ease:"power2.out"')
     for k_ in range(3):
         J.append(f'tl.fromTo("#ng{k_+1}", {{scale:1}}, {{scale:1.12, duration:.18, yoyo:true, repeat:1, ease:"sine.inOut", immediateRender:false}}, {t0_ + .5 + k_ * .35:.2f});')
 J.insert(0, cam_js())
 # ---------- captions ----------
-HI = ["NH-52", "NH-27", "Bundi", "Jaipur", "Jhalawar", "Baran", "Chittorgarh", "Mukundra", "Digod", "Ramganj Mandi", "41,000", "Kunhari", "Talwandi", "Baran Road", "Kyun?", "Investment", "kagaz jaanch", "seedha connection", "airport", "October 2027", "hostels", "wapas", "26 ghat", "Garadia Mahadev", "Gundi Fatehpur", "Kasar", "125 hectare", "Kota Junction", "2023", "115 gaon", "aapka gaon", "Comment", "share", "real estate"]
+HI = ["NH-52", "NH-27", "Bundi", "Jaipur", "Jhalawar", "Baran", "Chittorgarh", "Mukundra", "Digod", "Ramganj Mandi", "41,000", "Kunhari", "Talwandi", "Baran Road", "Kyun?", "Investment", "kagaz jaanch", "seedha connection", "airport", "October 2027", "hostels", "wapas", "26 ghat", "Garadia Mahadev", "Gundi Fatehpur", "Kasar", "125 hectare", "Kota Junction", "2023", "115 gaon", "Comment", "share", "real estate"]
 def hl(t):
     for h in sorted(HI, key=len, reverse=True):
         i = t.lower().find(h.lower())
@@ -438,7 +454,7 @@ CSS = """@font-face{font-family:Anton;src:url(assets/fonts/anton.woff2)}@font-fa
 .pc{position:absolute;left:70px;right:70px;opacity:0;z-index:16;padding:10px 10px 16px;border-radius:12px;background:rgba(6,10,18,.94);border:2px solid #fff;box-shadow:0 24px 60px rgba(0,0,0,.7);text-align:center}
 .pc .im{border-radius:6px;background-size:cover;background-position:center}.pc b{display:block;margin-top:12px;font:400 54px/1 Anton;color:#fff;letter-spacing:.03em}.pc b em{font-style:normal;color:#FFC42E}
 .pc span{display:block;margin-top:6px;font:900 24px Mont;color:#FFC42E;letter-spacing:.08em}.pc i{position:absolute;right:20px;top:20px;padding:3px 10px;border-radius:4px;background:rgba(0,0,0,.7);font:700 16px Mont;font-style:normal;color:#ddd}
-.stat{position:absolute;left:60px;right:60px;top:262px;opacity:0;z-index:15;display:flex;justify-content:space-around;padding:20px;border-radius:10px;background:rgba(6,10,18,.92);border:2px solid #FF4D6D}
+.stat{position:absolute;left:60px;right:60px;top:330px;opacity:0;z-index:15;display:flex;justify-content:space-around;padding:20px;border-radius:10px;background:rgba(6,10,18,.92);border:2px solid #FF4D6D}
 .stat.one{border-color:#FFC42E}.stat div{text-align:center}.stat b{display:block;font:400 130px/1 Anton;color:#fff}.stat span{display:block;margin-top:6px;font:900 26px Mont;letter-spacing:.14em;color:#FFC42E}
 .stamp{position:absolute;right:90px;top:660px;opacity:0;z-index:18;padding:12px 26px;border:6px solid #3CE65A;border-radius:10px;color:#3CE65A;font:400 64px/1 Anton;letter-spacing:.06em;background:rgba(6,10,18,.85)}
 .pj{position:absolute;left:50px;right:50px;top:200px;z-index:16;display:flex;flex-direction:column;gap:22px}
@@ -446,12 +462,12 @@ CSS = """@font-face{font-family:Anton;src:url(assets/fonts/anton.woff2)}@font-fa
 .pj .im{grid-row:1/3;height:220px;border-radius:8px;background-size:cover;background-position:center}.pj .im.bus{display:flex;align-items:center;justify-content:center;background:#141b2b}.pj .im.bus svg{width:150px;height:150px}
 .pj b{font:400 96px/1 Anton;color:#FFC42E}.pj b em{font-style:normal}.pj span{font:900 26px/1.25 Mont;color:#fff;letter-spacing:.06em}
 #ft{position:absolute;left:60px;right:60px;top:1620px;text-align:center;opacity:0;z-index:20;font:700 20px Mont;color:rgba(255,255,255,.85);text-shadow:0 2px 6px #000}
-.ind{position:absolute;right:40px;top:226px;opacity:0;z-index:20;padding:4px 12px;border-radius:4px;background:rgba(0,0,0,.7);font:700 20px Mont;color:#ddd}
-.mp{position:absolute;left:0;right:0;margin:0 auto;width:max-content;top:540px;opacity:0;z-index:15;padding:10px 24px;border-radius:6px;background:#3FE0FF;color:#06101c;font:900 32px Mont;letter-spacing:.1em}
+.ind{position:absolute;right:40px;top:292px;opacity:0;z-index:20;padding:4px 12px;border-radius:4px;background:rgba(0,0,0,.7);font:700 20px Mont;color:#ddd}
+.mp{position:absolute;left:0;right:0;margin:0 auto;width:max-content;top:600px;opacity:0;z-index:15;padding:10px 24px;border-radius:6px;background:#3FE0FF;color:#06101c;font:900 32px Mont;letter-spacing:.1em}
 #aap{position:absolute;left:0;right:0;top:1180px;text-align:center;opacity:0;z-index:18;font:400 150px/1 Anton;color:#FFC42E;-webkit-text-stroke:4px #111;paint-order:stroke fill;text-shadow:0 8px 0 #111,0 0 40px rgba(0,0,0,.8)}
-.rate{position:absolute;left:0;right:0;margin:0 auto;width:max-content;top:262px;opacity:0;z-index:16;text-align:center;padding:20px 44px;border-radius:12px;background:rgba(6,10,18,.94);border:2px solid #FFC42E}
+.rate{position:absolute;left:0;right:0;margin:0 auto;width:max-content;top:330px;opacity:0;z-index:16;text-align:center;padding:20px 44px;border-radius:12px;background:rgba(6,10,18,.94);border:2px solid #FFC42E}
 .rate small{display:block;font:900 26px Mont;letter-spacing:.14em;color:#3FE0FF}.rate b{display:block;font:400 170px/1 Anton;color:#FFC42E}.rate b em{font-style:normal}.rate span{display:block;font:900 26px Mont;letter-spacing:.14em;color:#fff}
-.hl,.why{position:absolute;left:60px;right:60px;top:262px;opacity:0;z-index:16;padding:18px 24px;border-radius:12px;background:rgba(6,10,18,.94);border:2px solid #FF5FD2}
+.hl,.why{position:absolute;left:60px;right:60px;top:330px;opacity:0;z-index:16;padding:18px 24px;border-radius:12px;background:rgba(6,10,18,.94);border:2px solid #FF5FD2}
 .hl small{display:block;font:900 26px Mont;letter-spacing:.14em;color:#FF5FD2;margin-bottom:6px}.hl .r{display:flex;justify-content:space-between;align-items:center;padding:12px 4px;border-bottom:1px solid rgba(255,255,255,.12);opacity:0}.hl .r b{font:400 44px/1 Anton;color:#fff}.hl .r i{font:900 26px Mont;font-style:normal;color:#FFC42E}
 .why{border-color:#FFC42E;text-align:center}.why b{display:block;font:400 110px/1 Anton;color:#FFC42E}.why .r{opacity:0;margin-top:12px;font:900 32px Mont;color:#fff;letter-spacing:.04em}
 .thumb{position:absolute;left:40px;top:1090px;width:300px;opacity:0;z-index:16;padding:6px 6px 10px;border-radius:10px;background:rgba(6,10,18,.94);border:2px solid #fff;box-shadow:0 14px 36px rgba(0,0,0,.6);text-align:center}
@@ -462,8 +478,14 @@ CSS = """@font-face{font-family:Anton;src:url(assets/fonts/anton.woff2)}@font-fa
 #title{position:absolute;left:0;right:0;top:300px;text-align:center;z-index:34}#title span{display:block;font:400 230px/1 Anton;color:#FF3246;text-shadow:0 8px 40px rgba(0,0,0,.8);opacity:0}
 #title b{display:block;font:400 120px/1 Anton;color:#fff;letter-spacing:.04em;opacity:0}#title i{display:inline-block;margin-top:18px;padding:10px 30px;border-radius:40px;background:#FFC42E;color:#111;font:900 42px Mont;font-style:normal;letter-spacing:.06em;opacity:0}
 #grit{position:absolute;inset:0;z-index:4;opacity:0;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,rgba(0,0,0,0) 40%,rgba(0,0,0,.65) 100%),repeating-radial-gradient(circle at 30% 20%,rgba(255,255,255,.025) 0 2px,rgba(0,0,0,0) 2px 5px)}
-.tn{position:absolute;top:250px;width:440px;opacity:0;z-index:16;padding:6px;border-radius:10px;background:rgba(6,10,18,.94);border:2px solid #fff;box-shadow:0 14px 36px rgba(0,0,0,.6)}.tn.r{right:40px}.tn.l{left:40px}.tn .im{height:270px;border-radius:6px;background-size:cover;background-position:center}
+.tn{position:absolute;top:320px;width:440px;opacity:0;z-index:16;padding:6px;border-radius:10px;background:rgba(6,10,18,.94);border:2px solid #fff;box-shadow:0 14px 36px rgba(0,0,0,.6)}.tn.r{right:40px}.tn.l{left:40px}.tn .im{height:270px;border-radius:6px;background-size:cover;background-position:center}
 #nudge{position:absolute;left:0;right:0;top:1322px;margin:0 auto;width:max-content;opacity:0;z-index:33;display:flex;gap:14px}#nudge span{display:inline-flex;align-items:center;gap:8px;padding:7px 16px;border-radius:30px;border:1.5px solid rgba(255,255,255,.75);background:rgba(0,0,0,.18);color:#fff;font:800 20px Mont;letter-spacing:.12em;text-shadow:0 1px 4px rgba(0,0,0,.6)}#nudge svg{width:22px;height:22px;filter:drop-shadow(0 1px 3px rgba(0,0,0,.6))}
+#meter{position:absolute;left:40px;right:40px;top:222px;z-index:40;display:flex;gap:10px;opacity:0}
+#meter .sg{flex:1;position:relative;height:56px;border-radius:10px;border:2px solid rgba(255,255,255,.35);background:rgba(6,10,18,.82);overflow:hidden;display:flex;align-items:center;justify-content:center}
+#meter .sg i{position:absolute;left:0;top:0;bottom:0;width:100%;background:linear-gradient(90deg,rgba(255,212,0,.25),rgba(255,212,0,.55));transform-origin:0 50%;transform:scaleX(0)}
+#meter .sg s{position:absolute;top:0;bottom:0;left:0;width:40%;opacity:0;background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.55),rgba(255,255,255,0));text-decoration:none}#meter .sg u{position:absolute;left:10px;top:50%;translate:0 -50%;font-size:24px;text-decoration:none;opacity:0;filter:drop-shadow(0 0 6px #FFD400)}#meter .sg b{position:relative;font:900 21px Mont;letter-spacing:.08em;color:rgba(255,255,255,.6)}
+.chap{position:absolute;left:0;right:0;top:760px;margin:0 auto;width:max-content;z-index:41;opacity:0;text-align:center;padding:18px 44px 22px;border-radius:14px;background:rgba(6,10,18,.9);border:3px solid #FFD400;box-shadow:0 0 40px rgba(255,212,0,.35)}
+.chap small{display:block;font:900 26px Mont;letter-spacing:.2em;color:#FFD400}.chap b{display:block;margin-top:4px;font:400 96px/1 Anton;color:#fff;letter-spacing:.03em}
 #cta{position:absolute;left:60px;right:60px;top:560px;opacity:0;text-align:center;z-index:22}#cta b{display:block;padding:26px;border-radius:8px;background:rgba(6,10,18,.95);border:2px solid #FFC42E;color:#fff;font:400 92px/1.05 Anton}
 #cta span{display:inline-block;margin-top:26px;padding:14px 34px;border-radius:6px;font:900 42px Mont;letter-spacing:.18em}#cta .c{background:#FFC42E;color:#111}#cta .s{margin-left:18px;background:#3FE0FF;color:#06101c}
 .cp{position:absolute;left:40px;right:40px;top:1470px;text-align:center;opacity:0;z-index:35}
