@@ -2,16 +2,16 @@
 import json, math, os
 P = "proj"
 LINES = [
-    "Chaliye, Sikar ka real estate samajhte hain, aur end mein bataunga kahan invest karna sahi rahega.",
+    "Chaliye, Sikar ka real estate samajhte hain, aur end mein ye bhi bataunga kahan invest karna chahiye.",
     "Sikar se 5 highway bahar jaate hain: Jaipur, Churu, Jhunjhunu, Khandela aur Didwana.",
     "Kotputli se Kishangarh tak naya greenfield expressway Sikar zile ke 43 gaon se guzrega, Khandela, Palsana aur Khatu Shyam ji ke paas se. Aur Kotputli-Bikaner expressway bhi prastavit hai.",
-    "Ringas se Khatu Shyam ji tak 17 km nayi rail line ban rahi hai, aur shehar mein Fatehpur Road se Nawalgarh Road tak naya bypass bhi aa raha hai.",
-    "Khatu Shyam ji mein har saal 50 lakh se 1 crore shraddhalu aate hain, aur naya corridor ban raha hai.",
+    "Ringas se Khatu Shyam ji tak bhi nayi rail line ban rahi hai, aur shehar mein Fatehpur Road se Nawalgarh Road tak ek bypass bhi ban raha hai.",
+    "Khatu Shyam ji mein har saal 50 lakh se 1 crore shraddhalu aate hain, aur yahan bhi naya corridor ban raha hai.",
     "RIICO ka Ganeshwar industrial area demand mein pehle number par hai.",
-    "Sikar mein lagbhag 1 lakh bacche coaching ke liye aate hain, isliye ise education city kehte hain.",
-    "UIT Sikar ke daayre mein 88 naye gaon jude hain, aur naya master plan ban raha hai, yaani shehar tezi se bahar fail raha hai.",
-    "Sikar shehar mein plot ke rate lagbhag 20,000 se 40,000 rupaye per gaj hain, area ke hisaab se. Log Piprali Road aur Nawalgarh Road ki taraf ja rahe hain, kyunki coaching ke students se hostel aur kiraye ki demand hai, aur Khatu Shyam ji ke paas hotel aur dharamshala ki demand badh rahi hai. Investment ke liye Piprali Road, Khatu Shyam ji, Ringas, expressway ke aas-paas aur Ganeshwar dekhiye, lekin kagaz jaanch ke hi.",
-    "Aapke hisaab se kaunsa road sabse tez badhega? Comment mein number likho, aur follow karo.",
+    "Sikar mein lagbhag 1 lakh bacche coaching ke liye aate hain, isliye ise education city bhi kehte hain.",
+    "Sikar UIT mein 88 naye gaon jude, yaani shehar tezi se bahar ki taraf grow kar raha hai.",
+    "Sikar shehar mein plot ke rate lagbhag 20,000 se 40,000 rupaye per gaj hain, area ke hisaab se. Log Piprali Road aur Nawalgarh Road ki taraf ja rahe hain, kyunki coaching students se hostel aur kiraye ki demand hai, aur Khatu Shyam ji ke paas hotel aur dharamshala ki demand badh rahi hai. Investment ke liye Piprali Road, Khatu Shyam ji, Ringas, expressway ke aas-paas, Ganeshwar industrial area aur Kishangarh-Kotputli ke exits ke paas zameen dekhiye, lekin kagaz jaanch lijiyega.",
+    "Comment karke bataiye agar aap Sikar se hain, is tarah ke aur videos ke liye follow karein, aur apne dost ko share karein.",
 ]
 VOICE = os.path.exists("rec/phrases.json")
 if VOICE: PH = json.load(open("rec/phrases.json"))
@@ -260,7 +260,7 @@ draw("#rkl", wt(3, "Ringas"), 1.2, "power1.inOut"); hide("#rkl", wt(3, "shehar")
 mark(wp(*RG), wt(3, "Ringas"), wt(3, "shehar") - .1, "mk_rg"); lab("&#128646; RINGAS JN", wp(*RG), wt(3, "Ringas"), wt(3, "shehar") - .1, trl, dy=-60, cls="big")
 mark(wp(*KH), wt(3, "Khatu"), wt(3, "shehar") - .1, "mk_kh"); lab("KHATU SHYAM JI", wp(*KH), wt(3, "Khatu"), wt(3, "shehar") - .1, trl, dy=-60, cls="big")
 H.append('<div class="stat one" id="rks"><div><b><em id="rkk">0</em> KM</b><span>NAYI RAIL LINE &middot; RINGAS &rarr; KHATU</span></div></div>')
-show("#rks", wt(3, "17") - .2, wt(3, "shehar") - .1, "{opacity:0, y:30}", "opacity:1, y:0, duration:.35"); count("rkk", 0, 17, wt(3, "17"), .8)
+show("#rks", wt(3, "rail") - .3, wt(3, "shehar") - .1, "{opacity:0, y:30}", "opacity:1, y:0, duration:.35"); count("rkk", 0, 17, wt(3, "rail"), .8)
 sfx("whoosh", wt(3, "Ringas"), .25)
 tbp = zoom(wt(3, "shehar") - .3, (wp(27.645, 75.15), 950), 1.0)
 BPS = [(27.643, 75.118), (27.658, 75.130), (27.663, 75.150), (27.657, 75.170), (27.645, 75.182)]
@@ -310,8 +310,8 @@ J.append(f'tl.to("#vg", {{opacity:0, duration:.35}}, {S(8) - .2:.2f}); tl.to("#n
 H.append('<div class="uda" id="uda"><small>UIT SIKAR &middot; SEEMA VISTAR</small><div><b id="un">0</b><span>NAYE GAON</span><i>50 + 38</i></div></div>')
 show("#uda", wt(7, "UIT") - .2, S(8) - .1, "{opacity:0, y:-30}", 'opacity:1, y:0, duration:.35'); count("un", 0, 88, t88, 1.2); sfx("riser", t88 - .2, .25); sfx("ping", t88 + 1.2, .25)
 SVG.append(f'<circle id="shr" cx="{CW[0]:.0f}" cy="{CW[1]:.0f}" r="{2 * PXKM:.0f}" style="fill:none;stroke:{CYAN};stroke-width:6;stroke-dasharray:16 10;vector-effect:non-scaling-stroke;opacity:0;filter:drop-shadow(0 0 10px {CYAN})"/>')
-J.append(f'tl.fromTo("#shr", {{opacity:0, attr:{{r:{2 * PXKM:.0f}}}}}, {{opacity:1, attr:{{r:{12 * PXKM:.0f}}}, duration:1.6, ease:"power2.out", immediateRender:false}}, {wt(7, "master") - .1:.2f}); tl.to("#shr", {{opacity:0, duration:.4}}, {S(8) - .3:.2f});')
-H.append('<div class="mp" id="spr">NAYA MASTER PLAN &middot; SHEHAR BAHAR FAIL RAHA</div>'); show("#spr", wt(7, "master") - .2, S(8) - .1, "{opacity:0, scale:1.3}", 'opacity:1, scale:1, duration:.3, ease:"back.out(2)"')
+J.append(f'tl.fromTo("#shr", {{opacity:0, attr:{{r:{2 * PXKM:.0f}}}}}, {{opacity:1, attr:{{r:{12 * PXKM:.0f}}}, duration:1.6, ease:"power2.out", immediateRender:false}}, {wt(7, "bahar") - .3:.2f}); tl.to("#shr", {{opacity:0, duration:.4}}, {S(8) - .3:.2f});')
+H.append('<div class="mp" id="spr">SHEHAR BAHAR KI TARAF GROW KAR RAHA</div>'); show("#spr", wt(7, "bahar") - .3, S(8) - .1, "{opacity:0, scale:1.3}", 'opacity:1, scale:1, duration:.3, ease:"back.out(2)"')
 H.append('<div class="ind" id="ind9">Patrika (Feb 2026) &middot; gaon dots indicative</div>'); show("#ind9", t88, S(8) - .1, "{opacity:0}", "opacity:1, duration:.3")
 
 # ---------- 8 RATES + WHERE + INVESTMENT ----------
@@ -403,10 +403,10 @@ for g, (dn, dp) in RLAB.items():
     J.append(f'tl.set("#rd_{g}", {{opacity:1}}, {S(9):.2f}); tl.set("#rd_{g} .rd", {{strokeDashoffset:0, strokeWidth:7, opacity:.9}}, {S(9):.2f}); tl.fromTo("#rd_{g}", {{opacity:0}}, {{opacity:1, duration:.4, immediateRender:false}}, {S(9):.2f});')
     lab(dn, wp(*dp), S(9) + .3, END + 5, tq9, dy=(80 if g == "n" else -80), cls="big")
 J.append(f'tl.to("#alw", {{opacity:1, duration:.3}}, {S(9):.2f});')
-H.append('<div id="cta"><b>KAUNSA ROAD SABSE TEZ BADHEGA?</b><span class="c">COMMENT MEIN NUMBER LIKHO</span><span class="s">FOLLOW KARO</span></div>')
-show("#cta", wt(9, "kaunsa") - .2, None, "{opacity:0, y:40}", 'opacity:1, y:0, duration:.4, ease:"power3.out"')
+H.append('<div id="cta"><b>KYA AAP SIKAR SE HAIN?</b><span class="c">COMMENT KARO</span><span class="s">FOLLOW + SHARE</span></div>')
+show("#cta", S(9), None, "{opacity:0, y:40}", 'opacity:1, y:0, duration:.4, ease:"power3.out"')
 J.append(f'tl.to("#cta .c", {{scale:1.07, duration:.3, yoyo:true, repeat:3}}, {wt(9, "Comment"):.2f}); tl.to("#cta .s", {{scale:1.1, duration:.3, yoyo:true, repeat:3}}, {wt(9, "follow"):.2f});')
-sfx("sparkle", wt(9, "number"), .3)
+sfx("sparkle", wt(9, "Comment"), .3)
 
 H.append('<div id="credits"><b>CREDITS &amp; SOURCES</b><p>Map data &copy; OpenStreetMap contributors (ODbL)<br>Satellite: Sentinel-2 cloudless 2023 by EOX (CC BY 4.0)<br>Expressways &amp; bypass: Patrika &middot; Outlook Traveller &middot; NBM&amp;CW<br>UIT villages: Patrika (2026)<br>Rail &amp; Khatu: Ministry of Railways &middot; Ministry of Tourism &middot; Patrika<br>Industry: RIICO &middot; Coaching: Careers360 &middot; ThePrint<br>Projects: ANI &middot; Rates: Housing.com (estimates)<br>Photos: respective owners (@Aapno.Sikar, Beautiful Sikar) &middot; graphics indicative</p><i>ASHWILLPOWER</i></div>')
 show("#credits", E(9) + .6, None, "{opacity:0}", 'opacity:1, duration:.4')
@@ -417,7 +417,7 @@ for t0_, t1_ in ((S(1) + 1.6, S(1) + 4.5), (S(5) + .2, S(5) + 3.0), (S(8) + 1.6,
         J.append(f'tl.fromTo("#ng{k_+1}", {{scale:1}}, {{scale:1.12, duration:.18, yoyo:true, repeat:1, ease:"sine.inOut", immediateRender:false}}, {t0_ + .5 + k_ * .35:.2f});')
 J.insert(0, cam_js())
 # ---------- captions ----------
-HI = ["5 highway", "Jaipur", "Churu", "Jhunjhunu", "Khandela", "Didwana", "43 gaon", "Palsana", "Khatu Shyam ji", "Kotputli-Bikaner", "17 km", "bypass", "50 lakh", "1 crore", "corridor", "Ganeshwar", "pehle number", "1 lakh", "education city", "88 naye gaon", "master plan", "20,000 se 40,000", "Piprali Road", "Nawalgarh Road", "hostel", "dharamshala", "Investment", "kagaz jaanch", "number likho", "follow"]
+HI = ["5 highway", "Jaipur", "Churu", "Jhunjhunu", "Khandela", "Didwana", "43 gaon", "Palsana", "Khatu Shyam ji", "Kotputli-Bikaner", "bypass", "50 lakh", "1 crore", "corridor", "Ganeshwar", "pehle number", "1 lakh", "education city", "88 naye gaon", "bahar ki taraf", "20,000 se 40,000", "Piprali Road", "Nawalgarh Road", "hostel", "dharamshala", "Investment", "kagaz jaanch", "Kishangarh-Kotputli", "follow", "share"]
 def hl(t):
     for h in sorted(HI, key=len, reverse=True):
         i = t.lower().find(h.lower())
