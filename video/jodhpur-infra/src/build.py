@@ -271,9 +271,22 @@ sfx("whoosh", tap, .25); sfx("ping", wt(3, "terminal"), .25)
 # ---------- 4 INDUSTRY ----------
 BO = (26.160, 72.950)
 tin = zoom(S(4) - .1, (wp(26.20, 72.99), 3200), 1.0)
-mark(wp(*BO), wt(4, "Boranada"), S(5) - .1, "mk_bo"); lab("BORANADA", wp(*BO), wt(4, "Boranada"), S(5) - .1, tin, dy=-60, cls="big")
-lab("MEDICAL DEVICE PARK &middot; RIICO", wp(*BO), wt(4, "Medical") + .1, S(5) - .1, tin, dy=56, cls="hot")
-H.append('<div class="mp" id="dmic">JODHPUR&ndash;PALI&ndash;MARWAR &middot; DMIC</div>'); show("#dmic", wt(4, "Marwar") - .2, S(5) - .1, "{opacity:0, scale:1.3}", 'opacity:1, scale:1, duration:.3, ease:"back.out(2)"')
+TJPM = wt(4, "Jodhpur-Pali") - .35
+mark(wp(*BO), wt(4, "Boranada"), TJPM, "mk_bo"); lab("BORANADA", wp(*BO), wt(4, "Boranada"), TJPM, tin, dy=-60, cls="big")
+lab("MEDICAL DEVICE PARK &middot; RIICO", wp(*BO), wt(4, "Medical") + .1, TJPM, tin, dy=56, cls="hot")
+# DMIC: Jodhpur-Pali-Marwar corridor (indicative band) + DMIC map card
+JPM = [(26.24, 73.02), (26.05, 73.15), (25.90, 73.25), (25.77, 73.32), (25.75, 73.47), (25.73, 73.61)]
+tjm = zoom(TJPM, (wp(25.98, 73.33), 5400), 1.0)
+SVG.append(f'<path id="jpm" pathLength="1" d="{pd([wp(*q) for q in JPM])}" style="fill:none;stroke:#FFC42E;stroke-width:64;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke;stroke-dasharray:1;stroke-dashoffset:1;opacity:.45;filter:drop-shadow(0 0 22px #FFC42E)"/>')
+SVG.append(f'<path id="jpm2" pathLength="1" d="{pd([wp(*q) for q in JPM])}" style="fill:none;stroke:#FF8A1E;stroke-width:9;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke;stroke-dasharray:1;stroke-dashoffset:1;opacity:0"/>')
+J.append(f'tl.set("#jpm", {{opacity:.45}}, {TJPM + .3:.2f}); tl.set("#jpm2", {{opacity:1}}, {TJPM + .3:.2f});')
+draw("#jpm", TJPM + .3, 1.0); draw("#jpm2", TJPM + .3, 1.0); hide("#jpm", S(5) + .1); hide("#jpm2", S(5) + .1)
+for nm_, pp_, dy_ in (("JODHPUR", (26.24, 73.02), -60), ("PALI", (25.77, 73.32), 64), ("MARWAR JN", (25.73, 73.61), -60)):
+    circ(wp(*pp_), TJPM + .5, S(5) + .1, None, "#FFC42E"); lab(nm_, wp(*pp_), TJPM + .5, S(5) + .1, tjm, dy=dy_, cls="big")
+lab("DMIC INDUSTRIAL CORRIDOR", wp(25.98, 73.17), wt(4, "DMIC") - .2, S(5) + .1, tjm, dy=0, cls="hot")
+H.append('<div class="dmc" id="dmc"><img src="assets/img/dmic_map.jpg"/><i>DMIC map &middot; Delhi&ndash;Mumbai Industrial Corridor</i></div>')
+show("#dmc", wt(4, "DMIC") - .3, S(5) + .1, "{opacity:0, x:60, scale:.9}", 'opacity:1, x:0, scale:1, duration:.35, ease:"power3.out"')
+sfx("whoosh", TJPM, .25); sfx("ping", wt(4, "DMIC"), .25)
 shade("Luni", wt(4, "Boranada") - .1, S(5), .18)
 sfx("pop", wt(4, "Boranada"), .3)
 
@@ -377,7 +390,7 @@ H.append('<div class="news" id="nws"><img src="assets/img/news_hl.jpg"/><i>Daini
 show("#nws", wt(2, "Greenfield") - .3, S(3) - .1, "{opacity:0, y:40, scale:.9}", 'opacity:1, y:0, scale:1, duration:.35, ease:"power3.out"')
 tnp("ap", "airport.jpg", wt(3, "airport") + .2, wt(3, "railway") - .1, "l", 1180)
 tnp("st", "station.jpg", wt(3, "railway"), S(4) - .1, "r", 1180)
-tnp("in", "industry.jpg", wt(4, "Boranada") + .3, S(5) - .1, "l", 1180, "center", "Representative photo")
+tnp("in", "industry.jpg", wt(4, "Boranada") + .3, TJPM, "l", 1180, "center", "Representative photo")
 tnp("ai", "aiims.jpg", wt(5, "AIIMS") - .1, S(6) - .1, "l", 1180)
 tnp("it", "iit.jpg", wt(5, "IIT"), S(6) - .1, "r", 1180)
 tnp("mg", "mehrangarh.jpg", wt(6, "Mehrangarh"), wt(6, "Umaid") - .05, "l", 1180, "70% center")
@@ -496,7 +509,8 @@ CSS = """@font-face{font-family:Anton;src:url(assets/fonts/anton.woff2)}@font-fa
 #teaser{position:absolute;left:0;right:0;top:700px;margin:0 auto;width:max-content;z-index:42;opacity:0;padding:12px 28px;border-radius:40px;background:rgba(6,10,18,.88);border:2.5px solid #3CE65A;color:#fff;font:900 34px Mont;letter-spacing:.04em}
 #neon{position:absolute;left:0;right:0;top:300px;text-align:center;z-index:42;opacity:0;font:400 230px/1 Anton;letter-spacing:.06em;color:#FFD6DA;-webkit-text-stroke:3px #FF3246;text-shadow:0 0 10px #FF3246,0 0 30px #FF3246,0 0 60px #FF3246}
 .tn{position:absolute;width:520px;opacity:0;z-index:16;padding:6px;border-radius:10px;background:rgba(6,10,18,.94);border:2px solid #fff;box-shadow:0 14px 36px rgba(0,0,0,.6)}.tn.r{right:36px}.tn.l{left:36px}.tn .im{height:250px;border-radius:6px;background-size:cover;background-position:center}.tn .tg2{position:absolute;right:12px;top:12px;padding:2px 8px;border-radius:4px;background:rgba(0,0,0,.7);font:700 14px Mont;font-style:normal;color:#ddd}
-.news{position:absolute;right:40px;width:540px;top:332px;opacity:0;z-index:17;padding:8px;border-radius:12px;background:#fff;box-shadow:0 20px 50px rgba(0,0,0,.7)}.news img{display:block;width:100%;border-radius:6px}.news i{display:block;margin-top:6px;font:700 16px Mont;font-style:normal;color:#555;text-align:right}
+.news{position:absolute;right:40px;width:540px;top:332px;opacity:0;z-index:17;padding:8px;border-radius:12px;background:#fff;box-shadow:0 20px 50px rgba(0,0,0,.7)}.dmc{position:absolute;right:40px;width:440px;top:300px;opacity:0;z-index:17;padding:7px;border-radius:12px;background:#fff;box-shadow:0 20px 50px rgba(0,0,0,.7)}.dmc img{display:block;width:100%;border-radius:6px}.dmc i{display:block;margin-top:5px;font:700 15px Mont;font-style:normal;color:#555;text-align:center}
+.news img{display:block;width:100%;border-radius:6px}.news i{display:block;margin-top:6px;font:700 16px Mont;font-style:normal;color:#555;text-align:right}
 #cta{position:absolute;left:60px;right:60px;top:560px;opacity:0;text-align:center;z-index:22}#cta b{display:block;padding:26px;border-radius:8px;background:rgba(6,10,18,.95);border:2px solid #FFC42E;color:#fff;font:400 92px/1.05 Anton}
 #cta span{display:inline-block;margin-top:26px;padding:14px 34px;border-radius:6px;font:900 42px Mont;letter-spacing:.18em}#cta .c{background:#FFC42E;color:#111}#cta .s{margin-left:18px;background:#3FE0FF;color:#06101c}
 .cp{position:absolute;left:40px;right:40px;top:1470px;text-align:center;opacity:0;z-index:35}
