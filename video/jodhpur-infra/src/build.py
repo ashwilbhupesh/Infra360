@@ -5,12 +5,12 @@ LINES = [
     "Chaliye, Jodhpur ka real estate samajhte hain, aur end mein bataunga kahan invest karna sahi rahega.",
     "Jodhpur se highways Ajmer-Jaipur, Nagaur-Bikaner, Jaisalmer, Barmer aur Pali tak jaate hain.",
     "Amritsar-Jamnagar Expressway Jodhpur zile mein Balesar aur Agolai ke paas se guzarta hai. Aur Jaipur se Pachpadra tak 350 km ka naya greenfield expressway bhi Jodhpur hote hue aa raha hai, jisse Jaipur-Jodhpur ka safar lagbhag dedh ghanta kam ho jayega.",
-    "Jodhpur airport ka naya 480 crore ka terminal shuru ho chuka hai, aur railway station ka 474 crore mein heritage makeover ho raha hai.",
+    "Jodhpur airport ka naya terminal shuru ho chuka hai, aur railway station ka heritage makeover ho raha hai.",
     "Boranada mein RIICO ka Medical Device Park aa raha hai, aur Jodhpur-Pali-Marwar industrial area DMIC ka hissa hai.",
     "AIIMS aur IIT Jodhpur shehar ko medical aur education hub bana rahe hain.",
     "Mehrangarh aur Umaid Bhawan ki wajah se tourism hamesha strong rehta hai.",
     "Master Plan 2031 mein 395 gaon shamil hain.",
-    "Jodhpur shehar mein average rate lagbhag 23,000 rupaye per gaj hai. Log Pal Road aur Chopasni Housing Board ki taraf ja rahe hain, kyunki wahan rental demand strong hai, aur Pali Road abhi affordable hai. Investment ke liye Pal Road, Pali Road, Boranada aur expressway ke exits ke paas dekhiye, lekin kagaz jaanch ke hi.",
+    "Jodhpur shehar mein plot ke rate lagbhag 30,000 se 80,000 rupaye per gaj hain, area ke hisaab se. Log Pal Road aur Chopasni Housing Board ki taraf ja rahe hain, kyunki wahan rental demand strong hai, aur Pali Road abhi affordable hai. Investment ke liye Pal Road, Pali Road, Boranada aur expressway ke exits ke paas dekhiye, lekin kagaz jaanch ke hi.",
     "Comment karke bataiye, aur share karo.",
 ]
 VOICE = os.path.exists("rec/phrases.json")
@@ -263,10 +263,10 @@ AP = (26.2628, 73.0524); JN = (26.2840, 73.0236)
 tap = zoom(S(3) - .1, (wp(26.268, 73.035), 1500), 1.1)
 mark(wp(*AP), wt(3, "airport"), S(4) - .1, "mk_ap"); lab("&#9992; JODHPUR AIRPORT", wp(*AP), wt(3, "airport"), S(4) - .1, tap, dy=70, cls="big")
 mark(wp(*JN), wt(3, "station"), S(4) - .1, "mk_jn"); lab("&#128646; JODHPUR JN", wp(*JN), wt(3, "station"), S(4) - .1, tap, dy=-70, cls="big")
-H.append('<div class="stat" id="aps"><div><b>&#8377;<em id="apc">0</em> CR</b><span>NAYA TERMINAL</span></div><div><b>&#8377;<em id="stc">0</em> CR</b><span>STATION MAKEOVER</span></div></div>')
-show("#aps", wt(3, "480") - .2, S(4) - .1, "{opacity:0, y:30}", "opacity:1, y:0, duration:.35"); count("apc", 0, 480, wt(3, "480"), .8); count("stc", 0, 474, wt(3, "474"), .8)
+H.append('<div class="stat" id="aps"><div><b>SHURU</b><span>NAYA TERMINAL</span></div><div><b>HERITAGE</b><span>STATION MAKEOVER</span></div></div>')
+show("#aps", wt(3, "terminal") - .2, S(4) - .1, "{opacity:0, y:30}", "opacity:1, y:0, duration:.35")
 H.append('<div class="ind" id="ind4">Terminal: operational July 2026 &middot; station: Amrit Bharat scheme</div>'); show("#ind4", tap, S(4) - .1, "{opacity:0}", "opacity:1, duration:.3")
-sfx("whoosh", tap, .25); sfx("ping", wt(3, "480"), .25)
+sfx("whoosh", tap, .25); sfx("ping", wt(3, "terminal"), .25)
 
 # ---------- 4 INDUSTRY ----------
 BO = (26.160, 72.950)
@@ -320,8 +320,8 @@ SVG.append(f'<ellipse id="cityhl" cx="{CHC[0]:.0f}" cy="{CHC[1]:.0f}" rx="{6.5*P
 show("#cityhl", wt(8, "shehar") - .2, wt(8, "Log") + .2, "{opacity:0}", "opacity:1, duration:.35")
 J.append(f'tl.fromTo("#cityhl", {{fillOpacity:.1}}, {{fillOpacity:.32, duration:.4, repeat:3, yoyo:true, immediateRender:false}}, {wt(8, "shehar"):.2f});')
 lab("JODHPUR SHEHAR", (CHC[0], CHC[1] - 7.2 * PXKM), wt(8, "shehar"), wt(8, "Log") + .2, th, dy=0, cls="big")
-H.append('<div class="rate" id="rate"><small>JODHPUR SHEHAR &middot; AVERAGE RATE</small><b>&#8377;<em id="rv">0</em></b><span>PER GAJ (SQ YARD) &middot; LAGBHAG</span></div>')
-show("#rate", S(8) + .1, wt(8, "Log") + .1, "{opacity:0, y:-30}", 'opacity:1, y:0, duration:.35, ease:"power3.out"'); count("rv", 0, 23000, wt(8, "23,000") - .7, .9); sfx("ping", wt(8, "23,000"), .25)
+H.append('<div class="rate" id="rate"><small>JODHPUR SHEHAR &middot; PLOT RATE</small><b>&#8377;<em id="rv">0</em>&ndash;<em id="rv2">0</em></b><span>PER GAJ (SQ YARD) &middot; AREA KE HISAAB SE</span></div>')
+show("#rate", S(8) + .1, wt(8, "Log") + .1, "{opacity:0, y:-30}", 'opacity:1, y:0, duration:.35, ease:"power3.out"'); count("rv", 0, 30000, wt(8, "30,000") - .7, .9); count("rv2", 0, 80000, wt(8, "30,000") - .5, .9); sfx("ping", wt(8, "80,000"), .25)
 def hot(gid, ws, t0, until, col="#FF5FD2"):
     SVG.append(f'<g id="{gid}" style="opacity:0">' + "".join(f'<path class="hw" pathLength="1" d="{pd([wp(*q) for q in pts])}" style="fill:none;stroke:{col};stroke-width:18;stroke-linecap:round;vector-effect:non-scaling-stroke;stroke-dasharray:1;stroke-dashoffset:1;filter:drop-shadow(0 0 14px {col})"/>' for pts in ws) + '</g>')
     J.append(f'tl.set("#{gid}", {{opacity:1}}, {t0:.2f}); tl.fromTo("#{gid} .hw", {{strokeDashoffset:1}}, {{strokeDashoffset:0, duration:.7, ease:"power2.out", immediateRender:false}}, {t0:.2f}); tl.to("#{gid}", {{opacity:0, duration:.3}}, {until - .3:.2f});')
@@ -413,7 +413,7 @@ for t0_, t1_ in ((S(1) + 1.6, S(1) + 4.5), (S(5) + .2, S(5) + 3.0), (S(8) + 1.6,
         J.append(f'tl.fromTo("#ng{k_+1}", {{scale:1}}, {{scale:1.12, duration:.18, yoyo:true, repeat:1, ease:"sine.inOut", immediateRender:false}}, {t0_ + .5 + k_ * .35:.2f});')
 J.insert(0, cam_js())
 # ---------- captions ----------
-HI = ["Ajmer-Jaipur", "Nagaur-Bikaner", "Jaisalmer", "Barmer", "Pali", "Amritsar-Jamnagar", "Pachpadra", "350 km", "dedh ghanta", "Balesar", "Agolai", "480 crore", "474 crore", "Boranada", "Medical Device Park", "DMIC", "AIIMS", "IIT Jodhpur", "Mehrangarh", "Umaid Bhawan", "395 gaon", "23,000", "Pal Road", "Chopasni Housing Board", "Pali Road", "Investment", "kagaz jaanch", "Comment", "share", "real estate", "end mein"]
+HI = ["Ajmer-Jaipur", "Nagaur-Bikaner", "Jaisalmer", "Barmer", "Pali", "Amritsar-Jamnagar", "Pachpadra", "350 km", "dedh ghanta", "Balesar", "Agolai", "heritage makeover", "Boranada", "Medical Device Park", "DMIC", "AIIMS", "IIT Jodhpur", "Mehrangarh", "Umaid Bhawan", "395 gaon", "30,000 se 80,000", "Pal Road", "Chopasni Housing Board", "Pali Road", "Investment", "kagaz jaanch", "Comment", "share", "real estate", "end mein"]
 def hl(t):
     for h in sorted(HI, key=len, reverse=True):
         i = t.lower().find(h.lower())
@@ -473,7 +473,7 @@ CSS = """@font-face{font-family:Anton;src:url(assets/fonts/anton.woff2)}@font-fa
 .mp{position:absolute;left:0;right:0;margin:0 auto;width:max-content;top:600px;opacity:0;z-index:15;padding:10px 24px;border-radius:6px;background:#3FE0FF;color:#06101c;font:900 32px Mont;letter-spacing:.1em}
 #aap{position:absolute;left:0;right:0;top:1180px;text-align:center;opacity:0;z-index:18;font:400 150px/1 Anton;color:#FFC42E;-webkit-text-stroke:4px #111;paint-order:stroke fill;text-shadow:0 8px 0 #111,0 0 40px rgba(0,0,0,.8)}
 .rate{position:absolute;left:0;right:0;margin:0 auto;width:max-content;top:330px;opacity:0;z-index:16;text-align:center;padding:20px 44px;border-radius:12px;background:rgba(6,10,18,.94);border:2px solid #FFC42E}
-.rate small{display:block;font:900 26px Mont;letter-spacing:.14em;color:#3FE0FF}.rate b{display:block;font:400 170px/1 Anton;color:#FFC42E}.rate b em{font-style:normal}.rate span{display:block;font:900 26px Mont;letter-spacing:.14em;color:#fff}
+.rate small{display:block;font:900 26px Mont;letter-spacing:.14em;color:#3FE0FF}.rate b{display:block;font:400 170px/1 Anton;color:#FFC42E}.rate b em{font-style:normal}#rate b{font-size:118px}.rate span{display:block;font:900 26px Mont;letter-spacing:.14em;color:#fff}
 .hl,.why{position:absolute;left:60px;right:60px;top:330px;opacity:0;z-index:16;padding:18px 24px;border-radius:12px;background:rgba(6,10,18,.94);border:2px solid #FF5FD2}
 .hl small{display:block;font:900 26px Mont;letter-spacing:.14em;color:#FF5FD2;margin-bottom:6px}.hl .r{display:flex;justify-content:space-between;align-items:center;padding:12px 4px;border-bottom:1px solid rgba(255,255,255,.12);opacity:0}.hl .r b{font:400 44px/1 Anton;color:#fff}.hl .r i{font:900 26px Mont;font-style:normal;color:#FFC42E}
 .why{border-color:#FFC42E;text-align:center}.why b{display:block;font:400 110px/1 Anton;color:#FFC42E}.why .r{opacity:0;margin-top:12px;font:900 32px Mont;color:#fff;letter-spacing:.04em}
