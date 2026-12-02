@@ -386,6 +386,7 @@ def tnp(k, img, t1, t2, side="r", top=1000, pos="center", tag=""):
     H.append(f'<div class="tn {side}" id="tn_{k}" style="top:{top}px"><div class="im" style="background-image:url(assets/img/{img});background-position:{pos}"></div>' + (f'<i class="tg2">{tag}</i>' if tag else '') + '</div>')
     show(f"#tn_{k}", t1, t2, "{opacity:0, scale:.8}", 'opacity:1, scale:1, duration:.3, ease:"back.out(1.6)"')
 tnp("ex", "expressway.jpg", wt(2, "Expressway") + .3, wt(2, "Pachpadra") - .4, "l", 1180, "center", "Representative photo")
+tnp("rf", "refinery.jpg", wt(2, "Pachpadra") + .1, wt(2, "Greenfield") - .3, "r", 330, "center", "Pachpadra refinery (HPCL)")
 H.append('<div class="news" id="nws"><img src="assets/img/news_hl.jpg"/><i>Dainik Bhaskar &middot; purani report (Pachpadra&ndash;Lalsot)</i></div>')
 show("#nws", wt(2, "Greenfield") - .3, S(3) - .1, "{opacity:0, y:40, scale:.9}", 'opacity:1, y:0, scale:1, duration:.35, ease:"power3.out"')
 tnp("ap", "airport.jpg", wt(3, "airport") + .2, wt(3, "railway") - .1, "l", 1180)
@@ -393,7 +394,7 @@ tnp("st", "station.jpg", wt(3, "railway"), S(4) - .1, "r", 1180)
 tnp("in", "industry.jpg", wt(4, "Boranada") + .3, TJPM, "l", 1180, "center", "Representative photo")
 tnp("ai", "aiims.jpg", wt(5, "AIIMS") - .1, S(6) - .1, "l", 1180)
 tnp("it", "iit.jpg", wt(5, "IIT"), S(6) - .1, "r", 1180)
-tnp("mg", "mehrangarh.jpg", wt(6, "Mehrangarh"), wt(6, "Umaid") - .05, "l", 1180, "70% center")
+tnp("mg", "mehrangarh.jpg", wt(6, "Mehrangarh"), S(7) - .1, "l", 1180, "75% center")
 tnp("ub", "umaid.jpg", wt(6, "Umaid"), S(7) - .1, "r", 1180)
 # ---------- section meter ----------
 SECS = [("CONNECTIVITY", S(1) + .4, S(4)), ("DEVELOPMENTS", S(4), S(8)), ("INVESTMENT", S(8), S(9))]
