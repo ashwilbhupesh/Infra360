@@ -2,16 +2,16 @@
 import json, math, os
 P = "proj"
 LINES = [
-    "Chaliye, Jodhpur ka real estate samajhte hain, aur end mein bataunga kahan invest karna sahi rahega.",
+    "Chaliye, Jodhpur ki real estate ko samajhte hain, aur end mein ye bhi bataunga kahan invest karna chahiye.",
     "Jodhpur se highways Ajmer-Jaipur, Nagaur-Bikaner, Jaisalmer, Barmer aur Pali tak jaate hain.",
-    "Amritsar-Jamnagar Expressway Jodhpur zile mein Balesar aur Agolai ke paas se guzarta hai. Aur Jaipur se Pachpadra tak 350 km ka naya greenfield expressway bhi Jodhpur hote hue aa raha hai, jisse Jaipur-Jodhpur ka safar lagbhag dedh ghanta kam ho jayega.",
-    "Jodhpur airport ka naya terminal shuru ho chuka hai, aur railway station ka heritage makeover ho raha hai.",
+    "Amritsar-Jamnagar Expressway Jodhpur zile mein Balesar aur Agolai ke paas se guzarta hai. Aur Jaipur se Pachpadra tak 350 km ka naya Greenfield Expressway bhi Jodhpur hote hue ja raha hai.",
+    "Jodhpur airport ka naya terminal shuru ho chuka hai, aur railway station ka heritage makeover bhi ho raha hai.",
     "Boranada mein RIICO ka Medical Device Park aa raha hai, aur Jodhpur-Pali-Marwar industrial area DMIC ka hissa hai.",
     "AIIMS aur IIT Jodhpur shehar ko medical aur education hub bana rahe hain.",
     "Mehrangarh aur Umaid Bhawan ki wajah se tourism hamesha strong rehta hai.",
-    "Master Plan 2031 mein 395 gaon shamil hain.",
-    "Jodhpur shehar mein plot ke rate lagbhag 30,000 se 80,000 rupaye per gaj hain, area ke hisaab se. Log Pal Road aur Chopasni Housing Board ki taraf ja rahe hain, kyunki wahan rental demand strong hai, aur Pali Road abhi affordable hai. Investment ke liye Pal Road, Pali Road, Boranada aur expressway ke exits ke paas dekhiye, lekin kagaz jaanch ke hi.",
-    "Comment karke bataiye, aur share karo.",
+    "Master Plan 2031 mein 395 gaon ko shamil karne ki pahal hai.",
+    "Jodhpur shehar mein plot ke rate lagbhag 30,000 se 80,000 rupaye per gaj hain, area ke hisaab se. Log Pal Road aur Chopasni Housing Board ki taraf ja rahe hain, kyunki wahan rental demand kaafi strong hai, aur Pali Road abhi affordable hai. Investment ke liye Pal Road, Pali Road, Boranada aur expressway ke exits ke paas dekhiye, lekin kagaz zaroor jaanch lijiyega.",
+    "Agar aap bhi Jodhpur se hain toh comment karke bataiye, aur reel ko share kijiye. Aisi aur jaankari ke liye follow bhi kijiye.",
 ]
 VOICE = os.path.exists("rec/phrases.json")
 if VOICE: PH = json.load(open("rec/phrases.json"))
@@ -279,8 +279,8 @@ sfx("pop", wt(4, "Boranada"), .3)
 
 # ---------- 5 EDUCATION + MEDICAL ----------
 AI = (26.2399, 73.0068); IIT = (26.4746, 73.1140)
-ted = zoom(S(5) - .1, (wp(26.36, 73.06), 5200), 1.0)
-mark(wp(*AI), wt(5, "AIIMS"), S(6) - .1, "mk_ai"); lab("AIIMS JODHPUR", wp(*AI), wt(5, "AIIMS"), S(6) - .1, ted, dy=60, cls="big")
+ted = zoom(S(5) - .1, (wp(26.31, 73.06), 5200), 1.0)
+mark(wp(*AI), wt(5, "AIIMS"), S(6) - .1, "mk_ai"); lab("AIIMS JODHPUR", wp(*AI), wt(5, "AIIMS"), S(6) - .1, ted, dy=-60, cls="big")
 mark(wp(*IIT), wt(5, "IIT"), S(6) - .1, "mk_iit"); lab("IIT JODHPUR", wp(*IIT), wt(5, "IIT"), S(6) - .1, ted, dy=-60, cls="big")
 H.append('<div class="mp" id="edu">MEDICAL + EDUCATION HUB</div>'); show("#edu", wt(5, "hub") - .3, S(6) - .1, "{opacity:0, scale:1.3}", 'opacity:1, scale:1, duration:.3, ease:"back.out(2)"')
 sfx("pop", wt(5, "AIIMS"), .3); sfx("pop", wt(5, "IIT"), .3)
@@ -374,7 +374,7 @@ def tnp(k, img, t1, t2, side="r", top=1000, pos="center", tag=""):
     show(f"#tn_{k}", t1, t2, "{opacity:0, scale:.8}", 'opacity:1, scale:1, duration:.3, ease:"back.out(1.6)"')
 tnp("ex", "expressway.jpg", wt(2, "Expressway") + .3, wt(2, "Pachpadra") - .4, "l", 1180, "center", "Representative photo")
 H.append('<div class="news" id="nws"><img src="assets/img/news_hl.jpg"/><i>Dainik Bhaskar &middot; purani report (Pachpadra&ndash;Lalsot)</i></div>')
-show("#nws", wt(2, "dedh") - .3, S(3) - .1, "{opacity:0, y:40, scale:.9}", 'opacity:1, y:0, scale:1, duration:.35, ease:"power3.out"')
+show("#nws", wt(2, "Greenfield") - .3, S(3) - .1, "{opacity:0, y:40, scale:.9}", 'opacity:1, y:0, scale:1, duration:.35, ease:"power3.out"')
 tnp("ap", "airport.jpg", wt(3, "airport") + .2, wt(3, "railway") - .1, "l", 1180)
 tnp("st", "station.jpg", wt(3, "railway"), S(4) - .1, "r", 1180)
 tnp("in", "industry.jpg", wt(4, "Boranada") + .3, S(5) - .1, "l", 1180, "center", "Representative photo")
@@ -413,7 +413,7 @@ for t0_, t1_ in ((S(1) + 1.6, S(1) + 4.5), (S(5) + .2, S(5) + 3.0), (S(8) + 1.6,
         J.append(f'tl.fromTo("#ng{k_+1}", {{scale:1}}, {{scale:1.12, duration:.18, yoyo:true, repeat:1, ease:"sine.inOut", immediateRender:false}}, {t0_ + .5 + k_ * .35:.2f});')
 J.insert(0, cam_js())
 # ---------- captions ----------
-HI = ["Ajmer-Jaipur", "Nagaur-Bikaner", "Jaisalmer", "Barmer", "Pali", "Amritsar-Jamnagar", "Pachpadra", "350 km", "dedh ghanta", "Balesar", "Agolai", "heritage makeover", "Boranada", "Medical Device Park", "DMIC", "AIIMS", "IIT Jodhpur", "Mehrangarh", "Umaid Bhawan", "395 gaon", "30,000 se 80,000", "Pal Road", "Chopasni Housing Board", "Pali Road", "Investment", "kagaz jaanch", "Comment", "share", "real estate", "end mein"]
+HI = ["Ajmer-Jaipur", "Nagaur-Bikaner", "Jaisalmer", "Barmer", "Pali", "Amritsar-Jamnagar", "Pachpadra", "350 km", "Balesar", "Agolai", "heritage makeover", "Boranada", "Medical Device Park", "DMIC", "AIIMS", "IIT Jodhpur", "Mehrangarh", "Umaid Bhawan", "395 gaon", "30,000 se 80,000", "Pal Road", "Chopasni Housing Board", "Pali Road", "Investment", "kagaz zaroor jaanch", "Comment", "share", "real estate", "end mein"]
 def hl(t):
     for h in sorted(HI, key=len, reverse=True):
         i = t.lower().find(h.lower())
