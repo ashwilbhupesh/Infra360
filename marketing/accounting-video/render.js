@@ -16,7 +16,7 @@ const path = require('path');
 
   if (stills) {
     const dir = process.argv[process.argv.indexOf('--stills') + 1];
-    for (const t of [2.5, 6.5, 11.5, 15, 19.5, 24, 28, 33.5, 38, 43]) {
+    for (const t of (process.env.T || '3,9,13.5,18.5,23.5,28.5,33.2,37.5,41.5,46.5,51.5,56,60.5,65,70').split(',').map(Number)) {
       await page.evaluate(t => window.render(t), t);
       await page.screenshot({ path: path.join(dir, `still-${String(t).padStart(4, '0')}.png`) });
     }

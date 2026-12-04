@@ -7,168 +7,367 @@
   html, body { width: 1080px; height: 1920px; overflow: hidden; background: #0b1220; }
   body { font-family: "Inter", sans-serif; color: #f1f5f9; }
   #stage { position: relative; width: 1080px; height: 1920px; overflow: hidden;
-    background: radial-gradient(1200px 900px at 50% 30%, #13213a 0%, #0b1220 70%); }
-  .grid { position: absolute; inset: 0; opacity: .07;
+    background: radial-gradient(1200px 900px at 50% 35%, #13213a 0%, #0b1220 70%); }
+  .grid { position: absolute; inset: -90px 0 0 0; opacity: .06;
     background-image: linear-gradient(#fff 1px, transparent 1px), linear-gradient(90deg, #fff 1px, transparent 1px);
     background-size: 90px 90px; }
-  .scene { position: absolute; inset: 0; padding: 0 90px; display: flex; flex-direction: column;
-    justify-content: center; opacity: 0; }
+  .scene { position: absolute; inset: 0; padding: 230px 90px 200px; display: flex; flex-direction: column; opacity: 0; }
+  .center { justify-content: center; padding-top: 120px; }
   .eyebrow { font-size: 34px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: #34d399; }
+  .eyebrow.red { color: #fb7185; }
   .huge { font-size: 300px; font-weight: 900; line-height: .9; letter-spacing: -.04em; }
-  .big { font-size: 118px; font-weight: 800; line-height: 1.02; letter-spacing: -.03em; }
-  .mid { font-size: 72px; font-weight: 800; line-height: 1.1; letter-spacing: -.02em; }
-  .body { font-size: 46px; font-weight: 500; line-height: 1.35; color: #cbd5e1; }
-  .small { font-size: 32px; color: #94a3b8; line-height: 1.4; }
-  .accent { color: #34d399; }
-  .warn { color: #fb7185; }
-  .item { display: flex; align-items: center; gap: 34px; font-size: 54px; font-weight: 700; margin: 26px 0;
-    padding: 34px 40px; border-radius: 28px; background: rgba(255,255,255,.05); border: 2px solid rgba(255,255,255,.08); }
-  .ico { width: 84px; height: 84px; border-radius: 22px; background: rgba(251,113,133,.15); color: #fb7185;
-    display: flex; align-items: center; justify-content: center; font-size: 46px; flex: none; }
-  .barwrap { margin-top: 60px; }
-  .barlabel { display: flex; justify-content: space-between; font-size: 40px; font-weight: 600; color: #94a3b8; margin: 28px 0 14px; }
-  .bar { height: 96px; border-radius: 20px; background: rgba(255,255,255,.06); position: relative; overflow: hidden; }
-  .fill { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 20px; }
-  .fill.before { background: #fb7185; }
-  .fill.after { background: #34d399; }
-  .pill { display: inline-block; padding: 18px 34px; border-radius: 999px; font-size: 40px; font-weight: 700;
+  .big { font-size: 104px; font-weight: 800; line-height: 1.04; letter-spacing: -.03em; }
+  .mid { font-size: 68px; font-weight: 800; line-height: 1.12; letter-spacing: -.02em; }
+  .body { font-size: 44px; font-weight: 500; line-height: 1.35; color: #cbd5e1; }
+  .small { font-size: 30px; color: #94a3b8; line-height: 1.4; }
+  .accent { color: #34d399; } .red { color: #fb7185; } .amber { color: #fbbf24; }
+  .mono { font-family: "DejaVu Sans Mono", monospace; }
+  .art { position: relative; flex: 1; margin: 40px 0; }
+  .cap { font-size: 58px; font-weight: 800; line-height: 1.15; letter-spacing: -.02em; }
+  .cap .sub { display: block; font-size: 40px; font-weight: 500; color: #94a3b8; margin-top: 14px; letter-spacing: 0; }
+  .card { padding: 50px; border-radius: 36px; background: rgba(255,255,255,.05); border: 2px solid rgba(255,255,255,.1); }
+  .pill { display: inline-block; padding: 16px 32px; border-radius: 999px; font-size: 38px; font-weight: 700;
     background: rgba(52,211,153,.14); color: #34d399; border: 2px solid rgba(52,211,153,.4); }
-  .card { padding: 56px 56px; border-radius: 36px; background: rgba(255,255,255,.05); border: 2px solid rgba(255,255,255,.1); }
-  .doc { width: 260px; height: 330px; border-radius: 20px; background: #f8fafc; position: relative; padding: 34px 30px; flex: none; }
-  .doc .l { height: 18px; border-radius: 9px; background: #cbd5e1; margin-bottom: 22px; }
-  .doc .hl { position: absolute; left: 22px; right: 22px; height: 42px; border-radius: 10px; border: 5px solid #34d399; background: rgba(52,211,153,.12); }
-  .ledger { width: 330px; border-radius: 20px; background: #13213a; border: 2px solid rgba(255,255,255,.15); padding: 22px; flex: none; }
-  .row { display: flex; justify-content: space-between; font-size: 30px; font-weight: 600; padding: 16px 10px;
-    border-bottom: 2px solid rgba(255,255,255,.08); font-family: "DejaVu Sans Mono", monospace; }
-  .flow { display: flex; align-items: center; justify-content: space-between; margin-top: 70px; }
-  .arrow { flex: 1; height: 8px; margin: 0 26px; background: rgba(255,255,255,.12); position: relative; border-radius: 4px; overflow: hidden; }
-  .arrow .dot { position: absolute; top: -10px; width: 28px; height: 28px; border-radius: 50%; background: #34d399; }
-  .chip { display: flex; justify-content: space-between; align-items: center; padding: 30px 40px; border-radius: 24px;
-    background: rgba(52,211,153,.08); border: 2px solid rgba(52,211,153,.3); font-size: 46px; font-weight: 700; margin: 20px 0; }
-  .stat { display: flex; align-items: baseline; gap: 30px; margin: 34px 0; }
+  .pill.red { background: rgba(251,113,133,.14); color: #fb7185; border-color: rgba(251,113,133,.45); }
+  .abs { position: absolute; }
+
+  /* S1 desk */
+  .clock { font-family: "DejaVu Sans Mono", monospace; font-size: 150px; font-weight: 700; color: #fb7185;
+    text-shadow: 0 0 40px rgba(251,113,133,.5); }
+  .desk { position: absolute; left: -90px; right: -90px; bottom: 0; height: 40px; background: #3b2f2a; border-top: 8px solid #5b463c; }
+  .monitor { position: absolute; left: 330px; bottom: 40px; width: 420px; height: 330px; }
+  .monitor .scr { width: 420px; height: 280px; border-radius: 18px; background: #0f1a2e; border: 10px solid #334155; padding: 22px; overflow: hidden; }
+  .monitor .stand { width: 60px; height: 50px; margin: 0 auto; background: #334155; }
+  .cell { display: inline-block; width: 78px; height: 26px; margin: 0 4px 10px 0; background: #1e3a5f; border-radius: 4px; }
+  .stack { position: absolute; bottom: 40px; width: 230px; }
+  .sheet { height: 15px; margin-top: 3px; background: #e2e8f0; border-radius: 3px; border-bottom: 2px solid #94a3b8; }
+  .lamp { position: absolute; right: 30px; bottom: 40px; width: 20px; height: 300px; background: #475569; }
+  .lamp::after { content: ""; position: absolute; top: -10px; left: -90px; width: 160px; height: 70px; background: #475569; border-radius: 80px 80px 10px 10px; }
+  .glow { position: absolute; right: -80px; bottom: 40px; width: 400px; height: 400px; background: radial-gradient(circle at 50% 10%, rgba(251,191,36,.25), transparent 65%); }
+
+  /* S2 phone */
+  .phone { position: absolute; left: 50%; top: 0; transform: translateX(-50%); width: 600px; height: 980px; border-radius: 70px;
+    background: #0f172a; border: 14px solid #1f2937; overflow: hidden; box-shadow: 0 40px 120px rgba(0,0,0,.6); }
+  .phone .top { height: 120px; background: #111c33; display: flex; align-items: center; gap: 22px; padding: 30px 40px 0; font-size: 32px; font-weight: 700; }
+  .av { width: 64px; height: 64px; border-radius: 50%; background: #64748b; display: flex; align-items: center; justify-content: center; font-weight: 800; }
+  .msgs { position: absolute; left: 0; right: 0; bottom: 30px; display: flex; flex-direction: column; gap: 18px; padding: 0 30px; }
+  .bub { max-width: 82%; padding: 22px 28px; border-radius: 30px; font-size: 32px; line-height: 1.3; font-weight: 500; }
+  .bub.them { align-self: flex-start; background: #1e293b; border-bottom-left-radius: 8px; }
+  .bub.me { align-self: flex-end; background: #059669; border-bottom-right-radius: 8px; }
+  .bub .t { display: block; font-size: 22px; opacity: .6; margin-top: 6px; }
+
+  /* S3 week */
+  .week { display: grid; grid-template-columns: repeat(7, 1fr); gap: 14px; }
+  .day { height: 200px; border-radius: 20px; background: rgba(255,255,255,.05); border: 2px solid rgba(255,255,255,.1); position: relative;
+    display: flex; flex-direction: column; align-items: center; padding-top: 18px; font-size: 30px; font-weight: 700; color: #94a3b8; }
+  .day .w { position: absolute; left: 10px; right: 10px; bottom: 14px; border-radius: 10px; background: #fb7185; }
+  .stamp { position: absolute; font-size: 50px; font-weight: 900; color: #fb7185; border: 8px solid #fb7185; border-radius: 16px; padding: 6px 22px; letter-spacing: .05em; }
+  .cups { display: flex; gap: 28px; margin-top: 190px; }
+  .cup { width: 100px; height: 110px; border-radius: 0 0 26px 26px; background: #e2e8f0; position: relative; }
+  .cup::after { content: ""; position: absolute; right: -36px; top: 22px; width: 34px; height: 48px; border: 10px solid #e2e8f0; border-left: 0; border-radius: 0 26px 26px 0; }
+  .cup::before { content: ""; position: absolute; left: 10px; right: 10px; top: 10px; height: 18px; border-radius: 6px; background: #78350f; }
+
+  /* S4 benefit */
+  #wipe { position: absolute; left: 50%; top: 45%; width: 10px; height: 10px; border-radius: 50%; background: #34d399; transform: translate(-50%,-50%); }
+
+  /* S5 emails */
+  .mail { position: absolute; left: 40px; right: 40px; height: 104px; border-radius: 24px; background: #f8fafc; color: #0f172a;
+    padding: 26px 34px; box-shadow: 0 20px 50px rgba(0,0,0,.45); }
+  .mail b { font-size: 34px; display: block; } .mail span { font-size: 28px; color: #64748b; }
+  .mail .n { position: absolute; right: 30px; top: 26px; font-size: 30px; font-weight: 800; color: #e11d48; }
+  .stopw { position: absolute; right: 0; bottom: 0; width: 280px; height: 280px; border-radius: 50%; border: 14px solid #fb7185;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; background: #0b1220; }
+    .stopw b, .stopw span { position: relative; z-index: 1; }
+  .stopw b { font-size: 90px; font-weight: 900; line-height: 1; } .stopw span { font-size: 28px; color: #94a3b8; }
+  .stopw .hand { position: absolute; left: 50%; top: 50%; width: 8px; height: 105px; opacity: .45; margin-left: -4px; background: #fb7185; transform-origin: 50% 0; border-radius: 4px; }
+
+  /* S6 rekey */
+  .inv { position: absolute; left: 0; top: 0; width: 430px; height: 560px; border-radius: 20px; background: #f8fafc; color: #0f172a; padding: 40px 36px; }
+  .inv h4 { font-size: 40px; font-weight: 900; letter-spacing: .1em; }
+  .inv .ln { height: 16px; background: #cbd5e1; border-radius: 8px; margin: 22px 0; }
+  .inv .tot { margin-top: 50px; display: flex; justify-content: space-between; font-size: 34px; font-weight: 800; padding: 14px; border-radius: 12px; border: 4px solid #fbbf24; }
+  .sheetx { position: absolute; right: 0; top: 80px; width: 450px; border-radius: 20px; overflow: hidden; border: 2px solid #334155; background: #0f1a2e; }
+  .sheetx .r { display: grid; grid-template-columns: 60px 1fr 1fr; border-bottom: 2px solid #1e293b; height: 76px; }
+  .sheetx .r > div { border-right: 2px solid #1e293b; display: flex; align-items: center; padding: 0 14px; font-size: 30px; font-family: "DejaVu Sans Mono", monospace; color: #94a3b8; }
+  #typecell { color: #f1f5f9 !important; outline: 5px solid #38bdf8; outline-offset: -5px; }
+  .caret { display: inline-block; width: 4px; height: 36px; background: #38bdf8; margin-left: 4px; }
+  .hand2 { position: absolute; width: 200px; height: 130px; border-radius: 60px 60px 30px 30px; background: #f2c9a0; }
+  .keys { position: absolute; left: 40px; right: 40px; bottom: 0; height: 190px; border-radius: 24px; background: #1f2937; padding: 22px; display: grid; grid-template-columns: repeat(10, 1fr); gap: 12px; }
+  .key { border-radius: 10px; background: #374151; }
+
+  /* S7 files */
+  .file { position: absolute; width: 640px; height: 130px; border-radius: 22px; background: #14532d; border: 3px solid #22c55e;
+    display: flex; align-items: center; gap: 28px; padding: 0 30px; font-size: 34px; font-weight: 700; font-family: "DejaVu Sans Mono", monospace; color: #dcfce7; }
+  .file .x { width: 70px; height: 84px; border-radius: 10px; background: #22c55e; color: #052e16; font-family: Inter; font-weight: 900; font-size: 30px; display: flex; align-items: center; justify-content: center; flex: none; }
+
+  /* S8 hire */
+  .people { display: grid; grid-template-columns: repeat(6, 1fr); gap: 30px 20px; }
+  .ppl { display: flex; flex-direction: column; align-items: center; }
+  .ppl .h { width: 70px; height: 70px; border-radius: 50%; background: #94a3b8; }
+  .ppl .b { width: 120px; height: 80px; border-radius: 60px 60px 16px 16px; background: #64748b; margin-top: 8px; }
+  .cost { margin-top: 70px; }
+  .cost .bar { height: 70px; border-radius: 16px; background: rgba(255,255,255,.06); position: relative; overflow: hidden; }
+  .cost .fill { position: absolute; left: 0; top: 0; bottom: 0; background: linear-gradient(90deg, #fbbf24, #fb7185); border-radius: 16px; }
+
+  /* S9 hub */
+  .hubsvg { position: absolute; inset: 0; }
+  .node { position: absolute; width: 270px; height: 270px; border-radius: 50%; background: #0f1a2e; border: 6px solid #34d399;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 36px; font-weight: 800; text-align: center; }
+  .node i { font-style: normal; font-size: 70px; color: #34d399; line-height: 1.1; }
+  .core { position: absolute; width: 330px; height: 330px; border-radius: 50%; background: #34d399; color: #052e16;
+    display: flex; align-items: center; justify-content: center; text-align: center; font-size: 50px; font-weight: 900; line-height: 1.05;
+    box-shadow: 0 0 120px rgba(52,211,153,.55); }
+
+  /* S10 portal */
+  .portal { border-radius: 32px; background: #f8fafc; color: #0f172a; padding: 44px; }
+  .portal h4 { font-size: 40px; font-weight: 800; } .portal .s { font-size: 28px; color: #64748b; margin-bottom: 20px; }
+  .ck { display: flex; align-items: center; gap: 24px; font-size: 38px; font-weight: 600; padding: 20px 0; border-bottom: 2px solid #e2e8f0; }
+  .box { width: 56px; height: 56px; border-radius: 14px; border: 4px solid #cbd5e1; display: flex; align-items: center; justify-content: center;
+    font-size: 40px; font-weight: 900; color: #fff; flex: none; }
+  .box.on { background: #10b981; border-color: #10b981; }
+  .toast { position: absolute; right: -20px; top: -50px; padding: 22px 30px; border-radius: 22px; background: #0f1a2e; border: 3px solid #34d399;
+    font-size: 30px; font-weight: 700; box-shadow: 0 20px 60px rgba(0,0,0,.5); }
+  .mini { margin-top: 44px; }
+  .mini .row { display: flex; align-items: center; gap: 24px; font-size: 34px; font-weight: 600; color: #94a3b8; margin: 14px 0; }
+  .mini .row .bar { flex: 1; height: 52px; border-radius: 12px; background: rgba(255,255,255,.06); position: relative; overflow: hidden; }
+  .mini .row .fill { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 12px; }
+  .mini .row em { font-style: normal; width: 150px; text-align: right; }
+
+  /* S11 extract */
+  .scan { position: absolute; left: 0; right: 0; height: 10px; background: #34d399; box-shadow: 0 0 40px 10px rgba(52,211,153,.6); }
+  .fly { position: absolute; padding: 14px 22px; border-radius: 14px; background: #34d399; color: #052e16; font-size: 30px; font-weight: 800; font-family: "DejaVu Sans Mono", monospace; }
+  .ledger { position: absolute; right: 0; top: 60px; width: 440px; border-radius: 22px; background: #0f1a2e; border: 2px solid #334155; padding: 18px 22px; }
+  .lrow { display: flex; justify-content: space-between; font-size: 30px; font-weight: 600; padding: 18px 6px; border-bottom: 2px solid #1e293b; font-family: "DejaVu Sans Mono", monospace; }
+  .synced { position: absolute; right: 0; top: 470px; }
+
+  /* S12 report */
+  .rep { border-radius: 32px; background: #f8fafc; color: #0f172a; padding: 44px; position: relative; height: 640px; }
+  .rep h4 { font-size: 40px; font-weight: 800; } .rep .s { font-size: 28px; color: #64748b; }
+  .cols { position: absolute; left: 44px; right: 44px; bottom: 44px; height: 360px; display: flex; align-items: flex-end; gap: 26px; border-bottom: 4px solid #cbd5e1; }
+  .col { flex: 1; background: #10b981; border-radius: 10px 10px 0 0; }
+  .ready { position: absolute; right: 30px; top: 140px; transform: rotate(-8deg); font-size: 44px; font-weight: 900; color: #059669;
+    border: 7px solid #059669; border-radius: 16px; padding: 8px 22px; background: rgba(255,255,255,.85); }
+
+  /* end scenes */
+  .chip { display: flex; justify-content: space-between; align-items: center; padding: 28px 40px; border-radius: 24px;
+    background: rgba(52,211,153,.08); border: 2px solid rgba(52,211,153,.3); font-size: 44px; font-weight: 700; margin: 18px 0; }
+  .stat { display: flex; align-items: baseline; gap: 30px; margin: 30px 0; }
   .stat b { font-size: 120px; font-weight: 900; color: #34d399; letter-spacing: -.03em; min-width: 380px; }
   .stat .lbl { font-size: 48px; font-weight: 600; color: #cbd5e1; }
-  #brand { position: absolute; left: 90px; top: 90px; font-size: 36px; font-weight: 800; letter-spacing: -.01em; }
+
+  #brand { position: absolute; left: 90px; top: 90px; font-size: 38px; font-weight: 800; z-index: 5; }
   #brand i { font-style: normal; color: #34d399; }
-  #progress { position: absolute; left: 0; bottom: 0; height: 10px; background: #34d399; }
-  #foot { position: absolute; left: 90px; right: 90px; bottom: 70px; font-size: 26px; color: #64748b; }
+  #chapter { position: absolute; right: 90px; top: 92px; font-size: 28px; font-weight: 800; letter-spacing: .2em; padding: 10px 22px;
+    border-radius: 999px; border: 2px solid currentColor; z-index: 5; }
+  #progress { position: absolute; left: 0; bottom: 0; height: 10px; background: #34d399; z-index: 5; }
+  #foot { position: absolute; left: 90px; right: 90px; bottom: 60px; font-size: 26px; color: #64748b; z-index: 5; }
 </style>
 </head>
 <body>
 <div id="stage">
   <div class="grid" id="grid"></div>
+  <div id="wipe"></div>
   <div id="brand">BrainBox<i>.</i></div>
+  <div id="chapter"></div>
 
-  <!-- 1 HOOK -->
+  <!-- ============ PAIN ============ -->
+  <!-- S1: late night at the desk -->
   <div class="scene" id="s1">
-    <div class="eyebrow">US accounting firms</div>
-    <div class="huge" style="margin-top:40px"><span id="c1">0</span></div>
-    <div class="big">hours a month.</div>
-    <div class="body" style="margin-top:50px">Back in your team's hands.</div>
+    <div class="eyebrow red">Tax season</div>
+    <div class="clock" id="clk">9:47 PM</div>
+    <div class="art">
+      <div class="glow"></div>
+      <div class="stack" id="stL" style="left:0"></div>
+      <div class="stack" id="stR" style="left:820px;width:170px"></div>
+      <div class="monitor"><div class="scr" id="scr"></div><div class="stand"></div></div>
+      <div class="lamp" style="right:250px;height:260px"></div>
+      <div class="desk"></div>
+    </div>
+    <div class="cap" id="c1cap">Your team is still at their desks.<span class="sub">The paper pile keeps growing.</span></div>
   </div>
 
-  <!-- 2 MONEY -->
+  <!-- S2: chasing on chat -->
   <div class="scene" id="s2">
-    <div class="eyebrow">That's roughly</div>
-    <div class="huge accent" style="font-size:250px;margin-top:30px">$<span id="c2">0</span>K</div>
-    <div class="big">a year.</div>
-    <div class="card" style="margin-top:70px">
-      <div class="body" style="font-family:'DejaVu Sans Mono',monospace;font-size:40px;color:#f1f5f9">400 hrs × 12 months × $50/hr</div>
-    </div>
-  </div>
-
-  <!-- 3 PROBLEM -->
-  <div class="scene" id="s3">
-    <div class="eyebrow warn" style="color:#fb7185">Where the hours go</div>
-    <div class="mid" style="margin:30px 0 40px">Work nobody went to school for:</div>
-    <div class="item" id="i1"><div class="ico">⌕</div>Chasing client documents</div>
-    <div class="item" id="i2"><div class="ico">✉</div>Sending the same reminders</div>
-    <div class="item" id="i3"><div class="ico">⌨</div>Re-keying PDFs by hand</div>
-    <div class="item" id="i4"><div class="ico">↻</div>Rebuilding monthly reports</div>
-  </div>
-
-  <!-- 4 MODEL -->
-  <div class="scene" id="s4">
-    <div class="eyebrow">We modelled it</div>
-    <div class="big" style="margin-top:30px">A typical US CPA firm.</div>
-    <div style="display:flex;gap:30px;margin-top:70px">
-      <div class="card" style="flex:1"><div class="huge accent" style="font-size:150px">~70</div><div class="body">staff</div></div>
-      <div class="card" style="flex:1"><div class="huge accent" style="font-size:150px">~220</div><div class="body">clients</div></div>
-    </div>
-    <div class="body" style="margin-top:60px">Automate just <b style="color:#f1f5f9">3 workflows.</b></div>
-  </div>
-
-  <!-- 5 DOC COLLECTION -->
-  <div class="scene" id="s5">
-    <div class="eyebrow">Workflow 1</div>
-    <div class="big" style="margin-top:24px">Document collection</div>
-    <div class="body" style="margin-top:24px">Auto-requests + reminders until the file is complete.</div>
-    <div class="barwrap">
-      <div class="barlabel"><span>Before</span><span id="v5a">108 hrs/mo</span></div>
-      <div class="bar"><div class="fill before" id="b5a"></div></div>
-      <div class="barlabel"><span>After</span><span id="v5b" class="accent">18 hrs/mo</span></div>
-      <div class="bar"><div class="fill after" id="b5b"></div></div>
-    </div>
-  </div>
-
-  <!-- 6 DATA ENTRY -->
-  <div class="scene" id="s6">
-    <div class="eyebrow">Workflow 2</div>
-    <div class="big" style="margin-top:24px">Data entry</div>
-    <div class="body" style="margin-top:24px">AI reads invoices &amp; bank statements, then syncs to your accounting software.</div>
-    <div class="flow">
-      <div class="doc"><div class="l" style="width:60%"></div><div class="l"></div><div class="l" style="width:80%"></div><div class="l"></div><div class="l" style="width:70%"></div><div class="l" style="width:50%"></div><div class="hl" id="hl"></div></div>
-      <div class="arrow"><div class="dot" id="dot"></div></div>
-      <div class="ledger">
-        <div class="row" id="r1"><span>Invoice</span><span>$4,250</span></div>
-        <div class="row" id="r2"><span>Rent</span><span>$2,100</span></div>
-        <div class="row" id="r3"><span>Payroll</span><span>$9,830</span></div>
-        <div class="row" id="r4" style="border:0"><span>Synced</span><span class="accent">✓</span></div>
+    <div class="art" style="margin-top:0">
+      <div class="phone">
+        <div class="top"><div class="av">MP</div><div>Mr. Patel<br><span style="font-size:24px;color:#94a3b8;font-weight:500">Client</span></div></div>
+        <div class="msgs" id="msgs">
+          <div class="bub me">Hi! Still need your bank statements 🙂<span class="t">Mon 9:02</span></div>
+          <div class="bub them">Will send tomorrow 🙏<span class="t">Mon 18:40</span></div>
+          <div class="bub me">Gentle reminder #2…<span class="t">Wed 10:15</span></div>
+          <div class="bub them">Which ones again?<span class="t">Thu 21:03</span></div>
+          <div class="bub me">Reminder #3 — all 12 months please<span class="t">Fri 09:30</span></div>
+          <div class="bub them">Sent! 📎 IMG_4471_blurry.jpg<span class="t">Sun 23:58</span></div>
+        </div>
       </div>
     </div>
-    <div class="pill" style="margin-top:70px;align-self:flex-start" id="p6">~230–260 hrs/mo saved</div>
+    <div class="cap">Chasing the same documents.<span class="sub">For the third week in a row.</span></div>
   </div>
 
-  <!-- 7 REPORTING -->
-  <div class="scene" id="s7">
-    <div class="eyebrow">Workflow 3</div>
-    <div class="big" style="margin-top:24px">Reporting</div>
-    <div class="body" style="margin-top:24px">Report templates that fill themselves in.</div>
-    <div class="barwrap">
-      <div class="barlabel"><span>Before</span><span>180 hrs/mo</span></div>
-      <div class="bar"><div class="fill before" id="b7a"></div></div>
-      <div class="barlabel"><span>After</span><span class="accent">92 hrs/mo</span></div>
-      <div class="bar"><div class="fill after" id="b7b"></div></div>
+  <!-- S3: weekends gone -->
+  <div class="scene" id="s3">
+    <div class="eyebrow red">Your week</div>
+    <div class="art">
+      <div class="week" id="week"></div>
+      <div class="stamp" id="stampW" style="left:420px;top:215px;background:#0b1220;transform:rotate(-10deg)">WEEKEND? GONE.</div>
+      <div class="cups" id="cups"></div>
+      <div class="mid abs" style="left:0;top:560px" id="cupn"></div>
+    </div>
+    <div class="cap">Late nights. Lost weekends.<span class="sub">Burned-out people make mistakes.</span></div>
+  </div>
+
+  <!-- ============ BENEFIT ============ -->
+  <div class="scene center" id="s4" style="color:#052e16">
+    <div class="eyebrow" style="color:#064e3b">Now imagine</div>
+    <div class="huge" style="margin-top:30px"><span id="c4">0</span></div>
+    <div class="big">hours back.<br>Every month.</div>
+    <div class="card" style="margin-top:70px;background:rgba(6,78,59,.12);border-color:rgba(6,78,59,.25)" id="b4card">
+      <div class="mid" style="color:#052e16">≈ $<span id="c4b">0</span>K a year</div>
+      <div class="mono" style="font-size:34px;margin-top:14px;color:#065f46">400 hrs × 12 months × $50/hr</div>
     </div>
   </div>
 
-  <!-- 8 TOTAL -->
+  <!-- ============ PROBLEM ============ -->
+  <!-- S5: reminders -->
+  <div class="scene" id="s5">
+    <div class="eyebrow red">Problem 1 · Document chasing</div>
+    <div class="art" id="mails">
+      <div class="stopw" id="sw"><div class="hand" id="swh"></div><b id="c5">0</b><span>hrs / month</span></div>
+    </div>
+    <div class="cap">Reminder after reminder.<span class="sub">All written and sent by hand.</span></div>
+  </div>
+
+  <!-- S6: re-keying -->
+  <div class="scene" id="s6">
+    <div class="eyebrow red">Problem 2 · Manual data entry</div>
+    <div class="art">
+      <div class="inv"><h4>INVOICE</h4><div class="ln" style="width:60%"></div><div class="ln"></div><div class="ln" style="width:80%"></div><div class="ln" style="width:70%"></div>
+        <div class="tot"><span>TOTAL</span><span>$4,250.00</span></div></div>
+      <div class="sheetx">
+        <div class="r"><div>1</div><div>Client</div><div>Amount</div></div>
+        <div class="r"><div>2</div><div>Acme Co</div><div>$1,980.00</div></div>
+        <div class="r"><div>3</div><div>Patel</div><div id="typecell"></div></div>
+        <div class="r"><div>4</div><div></div><div></div></div>
+      </div>
+      <div class="pill red abs" id="typo" style="left:0;top:600px">✗ Typo: $42.50 ≠ $4,250</div>
+      <div class="keys" id="keys"></div>
+    </div>
+    <div class="cap">Re-typing numbers that are already on the PDF.<span class="sub">Hours lost. Errors added.</span></div>
+  </div>
+
+  <!-- S7: reports -->
+  <div class="scene" id="s7">
+    <div class="eyebrow red">Problem 3 · Repetitive reports</div>
+    <div class="art" id="files"></div>
+    <div class="cap">Rebuilding the same report.<span class="sub">Every client. Every month.</span></div>
+  </div>
+
+  <!-- S8: hire to grow -->
   <div class="scene" id="s8">
+    <div class="eyebrow amber">The result</div>
+    <div class="art">
+      <div class="people" id="people"></div>
+      <div class="cost"><div style="display:flex;justify-content:space-between;font-size:36px;font-weight:700;color:#94a3b8;margin-bottom:14px"><span>Payroll</span><span class="red" id="pay">↑</span></div>
+        <div class="bar"><div class="fill" id="payf"></div></div></div>
+    </div>
+    <div class="cap">More clients means more hires.<span class="sub">Growth eats your margin.</span></div>
+  </div>
+
+  <!-- ============ SOLUTION ============ -->
+  <!-- S9: hub -->
+  <div class="scene" id="s9">
+    <div class="eyebrow">The fix</div>
+    <div class="art" id="hub">
+      <svg class="hubsvg" viewBox="0 0 900 1000"><g stroke="#34d399" stroke-width="8" fill="none" stroke-linecap="round" id="hublines">
+        <path d="M450 500 L150 170"/><path d="M450 500 L750 170"/><path d="M450 500 L450 870"/></g></svg>
+      <div class="node" id="n1" style="left:15px;top:35px"><i>⇣</i>Collect</div>
+      <div class="node" id="n2" style="left:615px;top:35px"><i>⌖</i>Extract</div>
+      <div class="node" id="n3" style="left:315px;top:735px"><i>▤</i>Report</div>
+      <div class="core" id="core" style="left:285px;top:335px">AI<br>workflows</div>
+    </div>
+    <div class="cap">Let the busywork run itself.<span class="sub">Custom-built around how your firm works.</span></div>
+  </div>
+
+  <!-- S10: portal -->
+  <div class="scene" id="s10">
+    <div class="eyebrow">Solution 1 · Automatic collection</div>
+    <div class="art">
+      <div class="portal" style="position:relative">
+        <h4>Client portal · Patel &amp; Co.</h4><div class="s">Tax year 2026 checklist</div>
+        <div class="ck"><div class="box" id="x1">✓</div>W-2 forms</div>
+        <div class="ck"><div class="box" id="x2">✓</div>Bank statements (12)</div>
+        <div class="ck"><div class="box" id="x3">✓</div>1099s</div>
+        <div class="ck" style="border:0"><div class="box" id="x4">✓</div>Receipts</div>
+        <div class="toast" id="toast">🔔 Auto-reminder sent</div>
+      </div>
+      <div class="mini">
+        <div class="row"><span style="width:150px">Before</span><div class="bar"><div class="fill" id="m10a" style="background:#fb7185"></div></div><em>108 hrs</em></div>
+        <div class="row"><span style="width:150px">After</span><div class="bar"><div class="fill" id="m10b" style="background:#34d399"></div></div><em class="accent">18 hrs</em></div>
+      </div>
+    </div>
+    <div class="cap">Requests and reminders go out by themselves.<span class="sub">Until every file is in.</span></div>
+  </div>
+
+  <!-- S11: extract -->
+  <div class="scene" id="s11">
+    <div class="eyebrow">Solution 2 · AI data extraction</div>
+    <div class="art">
+      <div class="inv" style="overflow:hidden"><h4>INVOICE</h4><div class="ln" style="width:60%"></div><div class="ln"></div><div class="ln" style="width:80%"></div><div class="ln" style="width:70%"></div>
+        <div class="tot" style="border-color:#34d399"><span>TOTAL</span><span>$4,250.00</span></div><div class="scan" id="scan"></div></div>
+      <div class="ledger">
+        <div class="lrow" id="l1"><span>Vendor</span><span>Patel</span></div>
+        <div class="lrow" id="l2"><span>Date</span><span>12/02</span></div>
+        <div class="lrow" id="l3"><span>Total</span><span>$4,250.00</span></div>
+        <div class="lrow" id="l4" style="border:0"><span>Status</span><span class="accent">Synced ✓</span></div>
+      </div>
+      <div class="fly" id="f1">$4,250.00</div>
+      <div class="pill abs" id="p11" style="left:0;top:610px">~230–260 hrs/mo saved</div>
+    </div>
+    <div class="cap">AI reads it. Your books update.<span class="sub">Synced to your accounting software.</span></div>
+  </div>
+
+  <!-- S12: report -->
+  <div class="scene" id="s12">
+    <div class="eyebrow">Solution 3 · Auto-filled reports</div>
+    <div class="art">
+      <div class="rep"><h4>Monthly report · Patel &amp; Co.</h4><div class="s">Generated automatically</div>
+        <div class="cols" id="cols"></div>
+        <div class="ready" id="ready">READY FOR REVIEW</div></div>
+      <div class="mini">
+        <div class="row"><span style="width:150px">Before</span><div class="bar"><div class="fill" id="m12a" style="background:#fb7185"></div></div><em>180 hrs</em></div>
+        <div class="row"><span style="width:150px">After</span><div class="bar"><div class="fill" id="m12b" style="background:#34d399"></div></div><em class="accent">92 hrs</em></div>
+      </div>
+    </div>
+    <div class="cap">Reports build themselves.<span class="sub">Your team just reviews them.</span></div>
+  </div>
+
+  <!-- S13: total -->
+  <div class="scene center" id="s13">
     <div class="eyebrow">Add it up</div>
     <div style="margin-top:40px">
       <div class="chip" id="k1"><span>Document collection</span><span>−90</span></div>
       <div class="chip" id="k2"><span>Data entry</span><span>−230+</span></div>
       <div class="chip" id="k3"><span>Reporting</span><span>−88</span></div>
     </div>
-    <div class="huge accent" style="font-size:210px;margin-top:50px" id="tot">≈<span id="c8">0</span>+</div>
+    <div class="huge accent" style="font-size:210px;margin-top:50px" id="tot">≈<span id="c13">0</span>+</div>
     <div class="mid">hours a month back.</div>
     <div class="body" style="margin-top:40px" id="rv">Your team still does the final review.<br>They just skip the busywork.</div>
   </div>
 
-  <!-- 9 PROOF -->
-  <div class="scene" id="s9">
+  <!-- S14: proof -->
+  <div class="scene center" id="s14">
     <div class="eyebrow">Who we are</div>
     <div class="big" style="margin-top:24px">BrainBox Apps</div>
     <div style="margin-top:50px">
       <div class="stat" id="t1"><b>2017</b><span class="lbl">building since</span></div>
-      <div class="stat" id="t2"><b><span id="c9a">0</span>+</b><span class="lbl">projects shipped</span></div>
-      <div class="stat" id="t3"><b><span id="c9b">0</span>+</b><span class="lbl">reviews on Clutch</span></div>
+      <div class="stat" id="t2"><b><span id="c14a">0</span>+</b><span class="lbl">projects shipped</span></div>
+      <div class="stat" id="t3"><b><span id="c14b">0</span>+</b><span class="lbl">reviews on Clutch</span></div>
     </div>
     <div class="body" style="margin-top:30px">Delivered in weeks, not quarters.</div>
   </div>
 
-  <!-- 10 CTA -->
-  <div class="scene" id="s10">
+  <!-- S15: CTA -->
+  <div class="scene center" id="s15">
     <div class="mid">What would <span class="accent">your</span> numbers look like?</div>
     <div class="card" style="margin-top:70px;text-align:center" id="cta">
       <div class="body" style="color:#f1f5f9">Comment</div>
@@ -186,31 +385,77 @@
 
 <script>
 const FPS = 30;
-const S = [ // [id, start, end]
-  ['s1', 0.0, 3.6], ['s2', 3.6, 7.4], ['s3', 7.4, 12.6], ['s4', 12.6, 16.2], ['s5', 16.2, 20.4],
-  ['s6', 20.4, 25.0], ['s7', 25.0, 29.0], ['s8', 29.0, 34.4], ['s9', 34.4, 38.6], ['s10', 38.6, 45.0]
+// [id, start, end, chapter]
+const S = [
+  ['s1', 0.0, 4.6, 'PAIN'], ['s2', 4.6, 10.0, 'PAIN'], ['s3', 10.0, 14.4, 'PAIN'],
+  ['s4', 14.4, 19.6, 'BENEFIT'],
+  ['s5', 19.6, 24.2, 'PROBLEM'], ['s6', 24.2, 29.6, 'PROBLEM'], ['s7', 29.6, 33.8, 'PROBLEM'], ['s8', 33.8, 38.2, 'PROBLEM'],
+  ['s9', 38.2, 42.4, 'SOLUTION'], ['s10', 42.4, 47.2, 'SOLUTION'], ['s11', 47.2, 52.0, 'SOLUTION'], ['s12', 52.0, 56.6, 'SOLUTION'],
+  ['s13', 56.6, 61.6, 'SOLUTION'], ['s14', 61.6, 65.8, ''], ['s15', 65.8, 72.0, '']
 ];
-const DURATION = 45.0;
+const DURATION = 72.0;
+const FOOT = ['s4', 's10', 's11', 's12', 's13'];
+const CHC = { PAIN: '#fb7185', BENEFIT: '#34d399', PROBLEM: '#fbbf24', SOLUTION: '#34d399' };
+
 const $ = id => document.getElementById(id);
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
-const eo = x => 1 - Math.pow(1 - clamp(x), 3);          // ease-out cubic
+const eo = x => 1 - Math.pow(1 - clamp(x), 3);
 const eio = x => { x = clamp(x); return x < .5 ? 4*x*x*x : 1 - Math.pow(-2*x + 2, 3) / 2; };
 const back = x => { x = clamp(x); const c = 1.70158, c3 = c + 1; return 1 + c3*Math.pow(x-1,3) + c*Math.pow(x-1,2); };
 const fmt = n => Math.round(n).toLocaleString('en-US');
-function pop(el, lt, at, dur = .45) { // slide-up + fade in at local time `at`
+const rnd = k => { const x = Math.sin(k * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
+function pop(el, lt, at, dur = .45, dy = 60) {
   const p = (lt - at) / dur;
   el.style.opacity = clamp(p * 1.4);
-  el.style.transform = `translateY(${(1 - back(p)) * 60}px)`;
+  el.style.transform = `translateY(${(1 - back(p)) * dy}px)`;
 }
+function stampIn(el, lt, at, rot = 0) {
+  const p = clamp((lt - at) / .3);
+  el.style.opacity = p > 0 ? 1 : 0;
+  el.style.transform = `rotate(${rot}deg) scale(${p > 0 ? 1 + (1 - eo(p)) * 1.5 : 0})`;
+}
+
+// ---- build repeated graphics once ----
+(function build() {
+  for (const [id, n] of [['stL', 40], ['stR', 30]]) {
+    const st = $(id);
+    for (let i = 0; i < n; i++) { const d = document.createElement('div'); d.className = 'sheet';
+      d.style.transform = `translateX(${(rnd(i + n) - .5) * 26}px) rotate(${(rnd(i * 3 + n) - .5) * 5}deg)`; st.appendChild(d); }
+  }
+  let scr = ''; for (let i = 0; i < 20; i++) scr += '<span class="cell"></span>'; $('scr').innerHTML = scr;
+  const days = ['Mon','Tue','Wed','Thu','Fri','Sat','Sun']; let w = '';
+  days.forEach((d, i) => w += `<div class="day">${d}<div class="w" id="w${i}"></div></div>`); $('week').innerHTML = w;
+  let c = ''; for (let i = 0; i < 6; i++) c += `<div class="cup" id="cup${i}"></div>`; $('cups').innerHTML = c;
+  const subj = ['Missing: bank statements', 'Re: still missing statements', 'Re: Re: following up', 'URGENT: documents needed',
+                'Re: which documents?', 'Final reminder!!', 'Re: Re: Re: Final reminder'];
+  let m = ''; subj.forEach((s, i) => m += `<div class="mail" id="ml${i}"><div class="n">#${i + 1}</div><b>${s}</b></div>`);
+  $('mails').insertAdjacentHTML('afterbegin', m);
+  let k = ''; for (let i = 0; i < 30; i++) k += `<div class="key" id="key${i}"></div>`; $('keys').innerHTML = k;
+  const files = ['Report_Jan.xlsx', 'Report_Feb_v2.xlsx', 'Report_Mar_FINAL.xlsx', 'Report_Mar_FINAL_v3.xlsx', 'Report_Apr_COPY(2).xlsx', 'Report_May_FINAL_final.xlsx'];
+  let f = ''; files.forEach((s, i) => f += `<div class="file" id="fl${i}"><div class="x">XLS</div>${s}</div>`); $('files').innerHTML = f;
+  let p = ''; for (let i = 0; i < 18; i++) p += `<div class="ppl" id="pp${i}"><div class="h"></div><div class="b"></div></div>`; $('people').innerHTML = p;
+  const hs = [.35, .55, .45, .7, .6, .85, .78, .95]; let cl = '';
+  hs.forEach((h, i) => cl += `<div class="col" id="col${i}" data-h="${h}"></div>`); $('cols').innerHTML = cl;
+})();
 
 function render(t) {
   $('progress').style.width = (t / DURATION * 100) + '%';
-  $('grid').style.transform = `translateY(${-(t * 12) % 90}px)`;
-  $('foot').style.opacity = (t < 7.4 || (t > 16.2 && t < 34.4)) ? 1 : 0;
+  $('grid').style.transform = `translateY(${(t * 12) % 90}px)`;
+  let cur = S.find(s => t >= s[1] && t < s[2]) || S[S.length - 1];
+  $('foot').style.opacity = FOOT.includes(cur[0]) ? 1 : 0;
+  const ch = $('chapter'); ch.textContent = cur[3]; ch.style.opacity = cur[3] ? 1 : 0;
+  ch.style.color = cur[3] === 'BENEFIT' ? '#052e16' : (CHC[cur[3]] || '#fff');
+  $('brand').style.color = cur[0] === 's4' ? '#052e16' : '#f1f5f9';
+
+  // benefit wipe (green circle grows from center at 14.4s, shrinks at 19.6s)
+  const wIn = eio((t - 14.2) / .6), wOut = eio((t - 19.4) / .5);
+  $('wipe').style.width = $('wipe').style.height = (2600 * wIn * (1 - wOut) + 1) + 'px';
+  $('wipe').style.opacity = wIn * (1 - wOut) > 0 ? 1 : 0;
+
   for (const [id, a, b] of S) {
     const el = $(id), lt = t - a, d = b - a;
     if (t < a - .001 || t >= b + .35) { el.style.opacity = 0; continue; }
-    const inP = eo(lt / .4), outP = id === 's10' ? 0 : eio((lt - d) / .35);
+    const inP = eo(lt / .4), outP = id === 's15' ? 0 : eio((lt - d) / .35);
     el.style.opacity = Math.min(inP, 1 - outP);
     el.style.transform = `translateY(${(1 - inP) * 80 - outP * 80}px) scale(${1 + (1 - inP) * .03})`;
     UPD[id] && UPD[id](lt, d);
@@ -218,39 +463,111 @@ function render(t) {
 }
 
 const UPD = {
-  s1(lt) { $('c1').textContent = fmt(400 * eo(lt / 1.6)); },
-  s2(lt) { $('c2').textContent = fmt(240 * eo((lt - .2) / 1.5)); },
-  s3(lt) { ['i1','i2','i3','i4'].forEach((id, k) => pop($(id), lt, .5 + k * .75)); },
-  s4(lt) {},
+  s1(lt) {
+    const mins = 47 + Math.floor(lt * 3.2); const h = 9 + Math.floor(mins / 60);
+    $('clk').textContent = `${h > 12 ? h - 12 : h}:${String(mins % 60).padStart(2, '0')} PM`;
+    $('clk').style.opacity = (Math.floor(lt * 2) % 2 === 0 || lt > 1.6) ? 1 : .55;
+    const show = (id, n, rate) => [...$(id).children].forEach((c, i) => c.style.opacity = i >= n - Math.floor(n * .35 + lt * rate) ? 1 : 0);
+    show('stL', 40, 6); show('stR', 30, 4.5);
+    [...$('scr').children].forEach((c, i) => c.style.background = (Math.floor(lt * 8) % 20) === i ? '#38bdf8' : '#1e3a5f');
+  },
+  s2(lt) {
+    const bubs = [...$('msgs').children];
+    bubs.forEach((b, i) => { const at = .3 + i * .72; pop(b, lt, at, .35, 40); b.style.display = lt >= at ? 'block' : 'none'; });
+  },
+  s3(lt) {
+    for (let i = 0; i < 7; i++) { const p = eo((lt - .2 - i * .18) / .4); $('w' + i).style.height = (120 * p) + 'px';
+      $('w' + i).style.background = i >= 5 ? '#e11d48' : '#fb7185'; }
+    stampIn($('stampW'), lt, 1.6, -10);
+    for (let i = 0; i < 6; i++) pop($('cup' + i), lt, 1.9 + i * .3, .3, 40);
+    const n = clamp(Math.floor((lt - 1.9) / .3) + 1, 0, 6);
+    $('cupn').textContent = n ? `Coffee #${n}` : ''; $('cupn').style.top = '560px';
+  },
+  s4(lt) {
+    $('c4').textContent = fmt(400 * eo((lt - .3) / 1.6));
+    pop($('b4card'), lt, 1.9);
+    $('c4b').textContent = fmt(240 * eo((lt - 2.0) / 1.2));
+  },
   s5(lt) {
-    $('b5a').style.width = (100 * eo((lt - .4) / .8)) + '%';
-    $('b5b').style.width = (100 * (18/108) * eo((lt - 1.3) / .8)) + '%';
+    for (let i = 0; i < 7; i++) {
+      const el = $('ml' + i), p = back((lt - .2 - i * .42) / .4);
+      el.style.top = (i * 100) + 'px';
+      el.style.opacity = clamp((lt - .2 - i * .42) * 4);
+      el.style.transform = `translateX(${(1 - p) * 700}px) rotate(${(rnd(i) - .5) * 4}deg)`;
+    }
+    $('c5').textContent = fmt(108 * eo((lt - .3) / 3.2));
+    $('swh').style.transform = `rotate(${180 + lt * 300}deg)`;
+    pop($('sw'), lt, .2);
   },
   s6(lt) {
-    const cyc = (lt - .3) / .75;
-    $('hl').style.top = (34 + 40 * (Math.floor(clamp(cyc, 0, 2.99)))) + 'px';
-    $('hl').style.opacity = lt > .3 && lt < 3.4 ? 1 : 0;
-    $('dot').style.left = (clamp(cyc % 1) * 100) + '%';
-    $('dot').style.opacity = lt > .3 && lt < 3.3 ? 1 : 0;
-    ['r1','r2','r3','r4'].forEach((id, k) => pop($(id), lt, 1.0 + k * 0.75, .35));
-    pop($('p6'), lt, 3.0);
+    const seq = ['', '$', '$4', '$42', '$42.', '$42.5', '$42.50'];
+    const n = clamp(Math.floor((lt - .5) / .32), 0, 6);
+    const caret = Math.floor(lt * 3) % 2 === 0 ? '<span class="caret"></span>' : '';
+    const err = lt > 3.0;
+    $('typecell').innerHTML = seq[n] + (err ? '' : caret);
+    $('typecell').style.background = err ? 'rgba(225,29,72,.35)' : 'transparent';
+    $('typecell').style.outlineColor = err ? '#e11d48' : '#38bdf8';
+    stampIn($('typo'), lt, 3.0, -3);
+    for (let i = 0; i < 30; i++) $('key' + i).style.background = (lt < 2.6 && Math.floor(lt * 3.1) % 30 === (i * 7) % 30) ? '#38bdf8' : '#374151';
   },
   s7(lt) {
-    $('b7a').style.width = (100 * eo((lt - .4) / .8)) + '%';
-    $('b7b').style.width = (100 * (92/180) * eo((lt - 1.3) / .8)) + '%';
+    for (let i = 0; i < 6; i++) {
+      const el = $('fl' + i), at = .2 + i * .45, p = back((lt - at) / .35);
+      el.style.left = (i * 38) + 'px'; el.style.top = (i * 120) + 'px';
+      el.style.opacity = clamp((lt - at) * 4);
+      const shake = i === 5 && lt > 3 ? Math.sin(lt * 60) * 6 : 0;
+      el.style.transform = `scale(${.6 + .4 * p}) translateX(${shake}px)`;
+    }
   },
   s8(lt) {
-    pop($('k1'), lt, .3); pop($('k2'), lt, .8); pop($('k3'), lt, 1.3);
-    pop($('tot'), lt, 1.8);
-    $('c8').textContent = fmt(400 * eo((lt - 1.8) / 1.2));
-    pop($('rv'), lt, 3.1);
+    for (let i = 0; i < 18; i++) {
+      const at = i < 6 ? .2 : .7 + (i - 6) * .16;
+      pop($('pp' + i), lt, at, .3, 30);
+      $('pp' + i).querySelector('.b').style.background = i < 6 ? '#64748b' : '#b45309';
+    }
+    $('payf').style.width = (15 + 85 * eo((lt - .7) / 2.2)) + '%';
+    $('pay').textContent = lt > .7 ? '↑ ↑ ↑' : '';
   },
   s9(lt) {
-    pop($('t1'), lt, .4); pop($('t2'), lt, 1.0); pop($('t3'), lt, 1.6);
-    $('c9a').textContent = fmt(400 * eo((lt - 1.0) / 1.2));
-    $('c9b').textContent = fmt(150 * eo((lt - 1.6) / 1.2));
+    const core = $('core'); const cp = back((lt - .2) / .5);
+    core.style.transform = `scale(${cp * (1 + .04 * Math.sin(lt * 5))})`;
+    [...$('hublines').children].forEach((p, i) => { const L = 460; p.style.strokeDasharray = L;
+      p.style.strokeDashoffset = L * (1 - eo((lt - .6 - i * .35) / .5)); });
+    ['n1', 'n2', 'n3'].forEach((n, i) => { const p = back((lt - .9 - i * .35) / .45); $(n).style.transform = `scale(${clamp(p, 0, 2)})`; });
   },
   s10(lt) {
+    for (let i = 1; i <= 4; i++) $('x' + i).className = 'box' + (lt > .5 + i * .5 ? ' on' : '');
+    pop($('toast'), lt, .6, .4, -30);
+    $('toast').style.opacity = lt > .6 && lt < 2.2 ? 1 : 0;
+    $('m10a').style.width = (100 * eo((lt - 2.4) / .6)) + '%';
+    $('m10b').style.width = (100 * 18 / 108 * eo((lt - 2.9) / .6)) + '%';
+  },
+  s11(lt) {
+    const sp = clamp((lt - .3) / 1.4); $('scan').style.top = (sp * 540) + 'px'; $('scan').style.opacity = sp > 0 && sp < 1 ? 1 : 0;
+    const fp = eio((lt - 1.5) / .8); const f = $('f1');
+    f.style.left = (210 + fp * 440) + 'px'; f.style.top = (370 - fp * 110) + 'px';
+    f.style.opacity = lt > 1.5 && lt < 2.4 ? 1 : 0;
+    ['l1', 'l2', 'l3', 'l4'].forEach((id, i) => pop($(id), lt, [1.0, 1.4, 2.3, 2.9][i], .3, 20));
+    pop($('p11'), lt, 3.3);
+  },
+  s12(lt) {
+    [...$('cols').children].forEach((c, i) => c.style.height = (360 * +c.dataset.h * eo((lt - .3 - i * .12) / .5)) + 'px');
+    stampIn($('ready'), lt, 1.8, -8);
+    $('m12a').style.width = (100 * eo((lt - 2.3) / .6)) + '%';
+    $('m12b').style.width = (100 * 92 / 180 * eo((lt - 2.8) / .6)) + '%';
+  },
+  s13(lt) {
+    pop($('k1'), lt, .3); pop($('k2'), lt, .8); pop($('k3'), lt, 1.3);
+    pop($('tot'), lt, 1.8);
+    $('c13').textContent = fmt(400 * eo((lt - 1.8) / 1.2));
+    pop($('rv'), lt, 3.1);
+  },
+  s14(lt) {
+    pop($('t1'), lt, .4); pop($('t2'), lt, 1.0); pop($('t3'), lt, 1.6);
+    $('c14a').textContent = fmt(400 * eo((lt - 1.0) / 1.2));
+    $('c14b').textContent = fmt(150 * eo((lt - 1.6) / 1.2));
+  },
+  s15(lt) {
     const c = $('cta'); pop(c, lt, .5);
     if (lt > 1.2) c.style.transform = `scale(${1 + .025 * Math.sin((lt - 1.2) * 4)})`;
   }
