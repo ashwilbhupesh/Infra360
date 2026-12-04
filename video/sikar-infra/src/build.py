@@ -4,7 +4,7 @@ P = "proj"
 LINES = [
     "Aaiye, Sikar ka real estate samajhte hain, aur end mein ye bhi bataunga kahan invest karein.",
     "Sikar se 5 highway bahar jaate hain: Jaipur, Churu, Jhunjhunu, Khandela aur Didwana.",
-    "Kotputli se Kishangarh tak naya greenfield expressway Sikar zile ke 43 gaon se guzrega, Khandela, Palsana aur Khatu Shyam ji ke paas se. Aur Kotputli-Bikaner expressway bhi prastavit hai.",
+    "Kotputli se Kishangarh tak naya greenfield expressway Sikar zile ke 43 gaon se guzrega.",
     "Ringas se Khatu Shyam ji tak bhi nayi rail line ban rahi hai, aur shehar mein Fatehpur Road se Nawalgarh Road tak ek bypass bhi ban raha hai.",
     "Khatu Shyam ji mein har saal 50 lakh se 1 crore shraddhalu aate hain, aur yahan bhi naya corridor ban raha hai.",
     "RIICO ka Ganeshwar industrial area demand mein pehle number par hai.",
@@ -244,12 +244,11 @@ draw("#kk", td, 1.5, "power1.inOut"); show("#kk2", td + 1.4, S(3) + .1, "{opacit
 lab("KOTPUTLI &rarr;", wp(27.69, 76.02), td + .2, S(3) + .1, te, dy=0, cls="big")
 lab("&darr; KISHANGARH", wp(27.02, 75.12), td + 1.2, S(3) + .1, te, dy=0, cls="big")
 for nm_, pp_, kw_, dy_ in (("KHANDELA", (27.605, 75.50), "Khandela", -90), ("PALSANA", (27.486, 75.378), "Palsana", -10), ("KHATU SHYAM JI", (27.366, 75.399), "Khatu", 90)):
-    tq = wt(2, kw_); circ(wp(*pp_), tq, S(3) + .1, 5 * PXKM)
+    tq = wt(2, "43") + .5 + {"Khandela": 0, "Palsana": .35, "Khatu": .7}[kw_]; circ(wp(*pp_), tq, S(3) + .1, 5 * PXKM)
     q_ = wp(*pp_); lab(nm_, (q_[0] - (190 if kw_ == "Palsana" else 0) * 10500 / 1080, q_[1]), tq + .15, S(3) + .1, te, dy=dy_, cls="big"); sfx("pop", tq, .25)
-H.append('<div class="stat one" id="g43"><div><b>43 GAON</b><span>SIKAR ZILE MEIN EXPRESSWAY</span></div></div>'); show("#g43", wt(2, "43") - .2, wt(2, "Bikaner") - .3, "{opacity:0, y:30}", "opacity:1, y:0, duration:.35"); sfx("ping", wt(2, "43"), .25)
-H.append('<div class="mp" id="kbx">KOTPUTLI&ndash;BIKANER EXPRESSWAY &middot; PRASTAVIT</div>'); show("#kbx", wt(2, "Bikaner") - .2, S(3) + .1, "{opacity:0, scale:1.3}", 'opacity:1, scale:1, duration:.3, ease:"back.out(2)"')
+H.append('<div class="stat one" id="g43"><div><b>43 GAON</b><span>SIKAR ZILE MEIN EXPRESSWAY</span></div></div>'); show("#g43", wt(2, "43") - .2, E(2) + .2, "{opacity:0, y:30}", "opacity:1, y:0, duration:.35"); sfx("ping", wt(2, "43"), .25)
 H.append('<div class="ind" id="indkk">Greenfield expressway &middot; alignment indicative</div>'); show("#indkk", td, S(3) + .1, "{opacity:0}", "opacity:1, duration:.3")
-shade("Khandela", wt(2, "Khandela") - .1, S(3))
+shade("Khandela", wt(2, "43") + .4, S(3))
 names(False, S(3) - .2)
 
 # ---------- 3 RINGAS-KHATU RAIL ----------
@@ -417,7 +416,7 @@ for t0_, t1_ in ((S(1) + 1.6, S(1) + 4.5), (S(5) + .2, S(5) + 3.0), (S(8) + 1.6,
         J.append(f'tl.fromTo("#ng{k_+1}", {{scale:1}}, {{scale:1.12, duration:.18, yoyo:true, repeat:1, ease:"sine.inOut", immediateRender:false}}, {t0_ + .5 + k_ * .35:.2f});')
 J.insert(0, cam_js())
 # ---------- captions ----------
-HI = ["5 highway", "Jaipur", "Churu", "Jhunjhunu", "Khandela", "Didwana", "43 gaon", "Palsana", "Khatu Shyam ji", "Kotputli-Bikaner", "bypass", "50 lakh", "1 crore", "corridor", "Ganeshwar", "pehle number", "1 lakh", "education city", "88 naye gaon", "bahar ki taraf", "20,000 se 40,000", "Piprali Road", "Nawalgarh Road", "hostel", "dharamshala", "Investment", "kagaz jaanch", "Kishangarh-Kotputli", "follow", "share"]
+HI = ["5 highway", "Jaipur", "Churu", "Jhunjhunu", "Khandela", "Didwana", "43 gaon", "Kotputli", "Kishangarh", "bypass", "50 lakh", "1 crore", "corridor", "Ganeshwar", "pehle number", "1 lakh", "education city", "88 naye gaon", "bahar ki taraf", "20,000 se 40,000", "Piprali Road", "Nawalgarh Road", "hostel", "dharamshala", "Investment", "kagaz jaanch", "Kishangarh-Kotputli", "follow", "share"]
 def hl(t):
     for h in sorted(HI, key=len, reverse=True):
         i = t.lower().find(h.lower())
