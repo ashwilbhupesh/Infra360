@@ -2,16 +2,16 @@
 import json, math, os
 P = "proj"
 LINES = [
-    "Chaliye, Ajmer aur Pushkar ka real estate samajhte hain. Abhi follow kar lijiye, aur end mein bataunga kahan invest karein.",
+    "Chaliye, Ajmer aur Pushkar ka real estate samajhte hain, aur end mein ye bhi bataunga kahan invest karein.",
     "Ajmer se highway seedhe Jaipur, Nagaur, Beawar-Udaipur aur Bhilwara tak jaate hain.",
-    "Kotputli-Kishangarh greenfield expressway Kishangarh tak aa raha hai, aur Beawar-Bharatpur expressway Ajmer zile se guzrega.",
-    "Ajmer mein naya ring road banega, taaki heavy traffic shehar ke bahar se nikle.",
-    "Kishangarh airport ka runway badhaya ja raha hai, taaki bade jahaz utar sakein.",
-    "Pushkar ke paas naya Ajmer IT Park ban raha hai, jisme kai companies aane ko taiyaar hain.",
+    "Kotputli-Kishangarh greenfield expressway Kishangarh tak aa raha hai, aur Beawar-Bharatpur expressway bhi Ajmer se guzrega.",
+    "Ajmer mein naya ring road bhi prastavit hai, taaki heavy traffic shehar ke bahar se nikal sake.",
+    "Kishangarh airport ka runway bhi badhaya ja raha hai, taaki bade jahaz utar sakein.",
+    "Pushkar ke paas naya Ajmer IT Park ban raha hai, jisme kai saari companies ne aane ki taiyari ki hai.",
     "Kishangarh ki marble mandi, Ajmer Sharif Dargah aur Pushkar se saal bhar business aur tourism rehta hai.",
-    "PM Modi ne Ajmer mein 16,680 crore ke projects shuru kiye.",
-    "Plot ke rate lagbhag Ajmer mein 25 se 50 hazaar, Kishangarh mein 20 se 40 hazaar, aur Pushkar mein 12 se 25 hazaar rupaye gaj hain. Investment ke liye ring road ke aas-paas, Kishangarh airport, IT Park, Pushkar Road aur Kekri expressway dekhiye, lekin kagaz jaanch ke hi.",
-    "Ajmer, Pushkar ya Kishangarh, aapke hisaab se kaun sabse tez badhega? Comment karo, aur follow karo.",
+    "Prime Minister ne bhi Ajmer mein hazaron crore ke projects shuru kiye.",
+    "Plot ka rate lagbhag Ajmer mein 25 se 50 hazaar rupaye gaj, Kishangarh mein 20 se 40, aur Pushkar mein 12 se 25. Investment ke liye ring road ke aas-paas, Kishangarh airport ke aas-paas, IT Park, Pushkar Road aur Kekri expressway, lekin kagaz zaroor jaanch lijiyega.",
+    "Aisi aur videos ke liye follow kijiye, aur comment karke bataiye, Ajmer, Pushkar ya Kishangarh, aapke hisaab se sabse tez kaun badhega?",
 ]
 VOICE = os.path.exists("rec/phrases.json")
 if VOICE: PH = json.load(open("rec/phrases.json"))
@@ -300,7 +300,7 @@ tpm = zoom(S(7) - .1, (wp(26.35, 74.75), 16000), 1.0)
 J.append(f'tl.fromTo("#alw", {{fillOpacity:0}}, {{fillOpacity:.3, duration:.5, yoyo:true, repeat:3, immediateRender:false}}, {S(7) + .2:.2f});')
 news("PM Modi: Ajmer mein &#8377;16,680 crore ke projects", "PIB &middot; Feb 2026", S(7) + .1, S(8) - .1)
 H.append('<div class="stat one" id="pms"><div><b>&#8377;<em id="pmn">0</em> CR</b><span>PAANI &middot; SADAK &middot; SHEHRI VIKAS</span></div></div>')
-show("#pms", wt(7, "16,680") - .3, S(8) - .1, "{opacity:0, y:30}", "opacity:1, y:0, duration:.35"); count("pmn", 0, 16680, wt(7, "16,680") - .2, 1.0); sfx("ping", wt(7, "16,680") + .8, .25)
+show("#pms", wt(7, "hazaron") - .3, S(8) - .1, "{opacity:0, y:30}", "opacity:1, y:0, duration:.35"); count("pmn", 0, 16680, wt(7, "hazaron") - .2, 1.0); sfx("ping", wt(7, "hazaron") + .8, .25)
 J.append('document.getElementById("pms").style.top = "560px";')
 
 # ---------- 8 RATES + INVESTMENT ----------
@@ -316,7 +316,7 @@ tinv = wt(8, "Investment") - .1
 H.append('<div class="why inv" id="inv"><b>INVESTMENT OPPORTUNITY</b><div class="r" id="iv0">&#10003; RING ROAD KE AAS-PAAS</div><div class="r" id="iv1">&#10003; KISHANGARH AIRPORT &middot; EXPRESSWAY</div><div class="r" id="iv2">&#10003; IT PARK &middot; PUSHKAR ROAD</div><div class="warn">&#9888; KAGAZ JAANCH KE HI</div></div>')
 show("#inv", tinv, S(9) - .1, "{opacity:0, scale:1.2}", 'opacity:1, scale:1, duration:.3, ease:"back.out(2)"'); sfx("impact-bass-1", wt(8, "Investment"), .25)
 for n_, kw_ in ((0, "ring"), (1, "airport"), (2, "IT")): show(f"#iv{n_}", wt(8, kw_) - .1, None, "{opacity:0, x:-40}", 'opacity:1, x:0, duration:.3')
-INV = [('RING ROAD', (26.38, 74.60), ("ring", 1), 55, 0), ('KISHANGARH AIRPORT', KA, ("airport", 1), -55, 0), ('IT PARK', IT, ("IT", 1), -55, 40), ('PUSHKAR ROAD', TOWN["Pushkar Road Ajmer"], ("Pushkar Road", 1), 55, -90), ('KEKRI &middot; EXPRESSWAY', (25.97, 75.15), ("Kekri", 1), -55, 0)]
+INV = [('RING ROAD', (26.38, 74.60), ("ring", 1), 60, -40), ('KISHANGARH AIRPORT', KA, ("airport", 1), -60, 150), ('IT PARK', IT, ("IT", 1), 0, 150), ('PUSHKAR ROAD', TOWN["Pushkar Road Ajmer"], ("Pushkar Road", 1), -60, -170), ('KEKRI &middot; EXPRESSWAY', (25.97, 75.15), ("Kekri", 1), -60, 0)]
 tiv = zoom(tinv, (wp(26.30, 74.85), 13000), 1.0)
 for n_, (nm_, pp_, kw_, dy_, dx_) in enumerate(INV):
     tt_ = max(tiv, wt(8, *kw_)); q_ = wp(*pp_); w_ = cam_at(tiv + .1)[1]
@@ -371,9 +371,6 @@ for i, (n, a_, b_) in enumerate(SECS):
 tq9 = zoom(S(9) - .1, (wp(26.40, 74.75), 17000), 1.1)
 names(True, S(9))
 J.append(f'tl.to("#alw", {{opacity:1, duration:.3}}, {S(9):.2f});')
-H.append('<div id="fol">&#10133; FOLLOW KARO</div>')
-show("#fol", wt(0, "follow") - .1, wt(0, "end") + .2, "{opacity:0, scale:1.4}", 'opacity:1, scale:1, duration:.3, ease:"back.out(2)"'); sfx("pop", wt(0, "follow"), .3)
-J.append(f'tl.to("#fol", {{scale:1.12, duration:.25, yoyo:true, repeat:3}}, {wt(0, "follow") + .3:.2f});')
 H.append('<div id="cta"><b>AJMER, PUSHKAR YA KISHANGARH?</b><span class="c">COMMENT KARO</span><span class="s">FOLLOW KARO</span></div>')
 show("#cta", S(9), None, "{opacity:0, y:40}", 'opacity:1, y:0, duration:.4, ease:"power3.out"')
 J.append(f'tl.to("#cta .c", {{scale:1.07, duration:.3, yoyo:true, repeat:3}}, {wt(9, "Comment"):.2f}); tl.to("#cta .s", {{scale:1.1, duration:.3, yoyo:true, repeat:3}}, {wt(9, "follow"):.2f});')
@@ -389,7 +386,7 @@ for t0_, t1_ in ((S(1) + 1.6, S(1) + 4.5), (S(5) + .2, S(5) + 3.0), (S(8) + 1.6,
         J.append(f'tl.fromTo("#ng{k_+1}", {{scale:1}}, {{scale:1.12, duration:.18, yoyo:true, repeat:1, ease:"sine.inOut", immediateRender:false}}, {t0_ + .5 + k_ * .35:.2f});')
 J.insert(0, cam_js())
 # ---------- captions ----------
-HI = ["Ajmer", "Pushkar", "Jaipur", "Nagaur", "Beawar-Udaipur", "Bhilwara", "Kotputli-Kishangarh", "Beawar-Bharatpur", "ring road", "heavy traffic", "runway", "IT Park", "companies", "marble mandi", "Dargah", "16,680 crore", "25 se 50 hazaar", "Investment", "Kishangarh airport", "Pushkar Road", "Kekri", "kagaz jaanch", "Comment", "follow"]
+HI = ["Ajmer", "Pushkar", "Jaipur", "Nagaur", "Beawar-Udaipur", "Bhilwara", "Kotputli-Kishangarh", "Beawar-Bharatpur", "ring road", "heavy traffic", "runway", "IT Park", "companies", "marble mandi", "Dargah", "hazaron crore", "25 se 50 hazaar", "Investment", "Kishangarh airport", "Pushkar Road", "Kekri", "kagaz jaanch", "Comment", "follow"]
 def hl(t):
     for h in sorted(HI, key=len, reverse=True):
         i = t.lower().find(h.lower())
