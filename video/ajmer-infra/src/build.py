@@ -342,6 +342,15 @@ for n_, (nm_, pp_, _, dy_, dx_) in enumerate(INV):
 def tnp(k, img, t1, t2, side="r", top=320, pos="center"):
     H.append(f'<div class="tn {side}" id="tn_{k}" style="top:{top}px"><div class="im" style="background-image:url(assets/img/{img});background-position:{pos}"></div></div>')
     show(f"#tn_{k}", t1, t2, "{opacity:0, scale:.8}", 'opacity:1, scale:1, duration:.3, ease:"back.out(1.6)"')
+def tnt(k, img, t1, t2, side, top, tag, pos="center"):
+    H.append(f'<div class="tn {side}" id="tn_{k}" style="top:{top}px"><div class="im" style="background-image:url(assets/img/{img});background-position:{pos}"></div><i class="tg2">{tag}</i></div>')
+    show(f"#tn_{k}", t1, t2, "{opacity:0, scale:.8}", 'opacity:1, scale:1, duration:.3, ease:"back.out(1.6)"')
+tnp("as", "ana_sagar.jpg", S(3) + .2, S(4) - .1, "l", 1120)
+tnp("ap", "kg_airport.jpg", S(4) + .3, S(5) - .1, "r", 1120)
+tnp("pg", "pushkar_ghat.jpg", S(5) + .3, S(6) - .6, "l", 1120, "center 60%")
+tnt("mq", "marble_quarry.jpg", S(6) - .5, wt(6, "Dargah") + .4, "l", 1120, "Representative photo")
+tnt("mb", "marble_showroom.jpg", S(6) + .1, wt(6, "Dargah") - .1, "r", 1120, "Representative photo")
+tnp("dg", "dargah.jpg", wt(6, "Dargah"), S(7) - .1, "r", 1120)
 # ---------- section meter ----------
 SECS = [("CONNECTIVITY", S(1) + .4, S(4)), ("DEVELOPMENTS", S(4), S(8)), ("INVESTMENT", S(8), S(9))]
 H.append('<div id="meter">' + "".join(f'<div class="sg" id="sg{i}"><i id="sf{i}"></i><s id="sh{i}"></s><u id="bt{i}">&#9889;</u><b>{i + 1}. {n}</b></div>' for i, (n, _, _) in enumerate(SECS)) + '</div>')
@@ -473,6 +482,7 @@ CSS = """@font-face{font-family:Anton;src:url(assets/fonts/anton.woff2)}@font-fa
 .r3{position:absolute;left:60px;right:60px;top:300px;opacity:0;z-index:16;padding:16px 26px;border-radius:12px;background:rgba(6,10,18,.94);border:2px solid #FFC42E}.r3 small{display:block;font:900 24px Mont;letter-spacing:.14em;color:#3FE0FF;margin-bottom:6px}.r3 .r{opacity:0;display:flex;justify-content:space-between;align-items:baseline;padding:8px 4px;border-bottom:1px solid rgba(255,255,255,.12)}.r3 b{font:400 52px/1 Anton;color:#fff}.r3 i{font:400 56px/1 Anton;font-style:normal;color:#FFC42E}
 .ml.tg.lg{font-size:30px;padding:6px 14px}.ml.tg.gold{border-color:#FFC42E}.ml.rl.blue{background:#2F8CFF;color:#fff}
 #fol{position:absolute;left:0;right:0;margin:0 auto;width:max-content;top:1330px;opacity:0;z-index:45;padding:16px 40px;border-radius:40px;background:#3FE0FF;color:#06101c;font:900 44px Mont;letter-spacing:.12em;box-shadow:0 0 30px rgba(63,224,255,.7)}
+.tn .tg2{position:absolute;right:12px;top:12px;padding:3px 10px;border-radius:4px;background:rgba(0,0,0,.7);font:700 16px Mont;color:#fff;font-style:normal}
 #cta{top:330px!important}#cta b{font-size:64px!important}#cta span{font-size:34px!important}
 
 .cp div{display:inline-block;padding:4px 20px 8px;border-radius:10px;background:#fff;font:900 60px/1.12 Mont;color:#111;box-shadow:0 8px 24px rgba(0,0,0,.45)}"""
