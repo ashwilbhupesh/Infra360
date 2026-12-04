@@ -209,7 +209,7 @@ def shade(nm, t, until, op=.42):
 def names(on, t): J.append(f'tl.to("#tnames", {{opacity:{1 if on else 0}, duration:.3}}, {t:.2f});')
 
 # ---------- 1 ROADS ----------
-tc = zoom(S(1) - .1, (wp(27.62, 75.15), 15000), 1.2)
+tc = zoom(S(1) - .1, (wp(27.52, 75.38), 15000), 1.2)
 DEST = {"se": ("1 JAIPUR", TOWN["Jaipur"]), "n": ("2 CHURU", TOWN["Churu"]), "ne": ("3 JHUNJHUNU", TOWN["Jhunjhunu"]),
         "e": ("4 KHANDELA", TOWN["Khandela"]), "sw": ("5 DIDWANA", TOWN["Didwana"])}
 RLAB = {}
@@ -409,7 +409,7 @@ for i, (n, a_, b_) in enumerate(SECS):
     H.append(f'<div class="chap" id="ch{i}"><small>{i + 1} / 3</small><b>{n}</b></div>')
     show(f"#ch{i}", a_ + .05, a_ + 1.6, "{opacity:0, scale:1.4}", 'opacity:1, scale:1, duration:.3, ease:"back.out(2)"'); sfx("whoosh-short", a_, .3)
 # ---------- 10 CTA ----------
-tq9 = zoom(S(9) - .1, (wp(27.80, 75.25), 15000), 1.1)
+tq9 = zoom(S(9) - .1, (wp(27.80, 75.38), 15000), 1.1)
 for g, (dn, dp) in RLAB.items():
     J.append(f'tl.set("#rd_{g}", {{opacity:1}}, {S(9):.2f}); tl.set("#rd_{g} .rd", {{strokeDashoffset:0, strokeWidth:7, opacity:.9}}, {S(9):.2f}); tl.fromTo("#rd_{g}", {{opacity:0}}, {{opacity:1, duration:.4, immediateRender:false}}, {S(9):.2f});')
     lab(dn, wp(*dp), S(9) + .3, END + 5, tq9, dy=(80 if g == "n" else -80), cls="big")
