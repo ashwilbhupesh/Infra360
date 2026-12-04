@@ -259,6 +259,8 @@ for nm_, pp_, kw_, dy_ in (("KHANDELA", (27.605, 75.50), "Khandela", -90), ("PAL
     tq = min(wt(2, "43") + .3 + {"Khandela": 0, "Palsana": .3, "Khatu": .6}[kw_], S(3) - 1.0 + {"Khandela": 0, "Palsana": .15, "Khatu": .3}[kw_]); circ(wp(*pp_), tq, S(3) + .1, 5 * PXKM)
     q_ = wp(*pp_); lab(nm_, (q_[0] - (190 if kw_ == "Palsana" else 0) * 10500 / 1080, q_[1]), tq + .15, S(3) + .1, te, dy=dy_, cls="big"); sfx("pop", tq, .25)
 H.append('<div class="stat one" id="g43"><div><b>43 GAON</b><span>SIKAR ZILE MEIN EXPRESSWAY</span></div></div>'); show("#g43", wt(2, "43") - .2, E(2) + .2, "{opacity:0, y:30}", "opacity:1, y:0, duration:.35"); sfx("ping", wt(2, "43"), .25)
+H.append('<div class="nwk" id="nwk"><img src="assets/img/news_kk.jpg"/><i>Rajasthan Patrika &middot; 15 Nov 2026</i></div>')
+show("#nwk", wt(2, "greenfield") - .2, S(3) - .1, "{opacity:0, y:40, scale:.9}", 'opacity:1, y:0, scale:1, duration:.35, ease:"power3.out"'); sfx("whoosh", wt(2, "greenfield") - .2, .2)
 H.append('<div class="ind" id="indkk">Greenfield expressway &middot; alignment indicative</div>'); show("#indkk", td, S(3) + .1, "{opacity:0}", "opacity:1, duration:.3")
 shade("Khandela", wt(2, "43") + .4, S(3))
 names(False, S(3) - .2)
@@ -518,6 +520,7 @@ CSS = """@font-face{font-family:Anton;src:url(assets/fonts/anton.woff2)}@font-fa
 .ml.tg.lg{font-size:30px;padding:6px 14px}.ml.rl.green{background:#3CE65A}
 .uda{position:absolute;left:60px;right:60px;top:300px;opacity:0;z-index:16;padding:16px 26px;border-radius:12px;background:rgba(6,10,18,.94);border:2px solid #2F8CFF}.uda small{display:block;font:900 24px Mont;letter-spacing:.14em;color:#7FB6FF}.uda div{display:flex;align-items:baseline;gap:16px}.uda b{font:400 120px/1 Anton;color:#fff}.uda span{font:900 34px Mont;color:#fff;letter-spacing:.1em}.uda i{margin-left:auto;padding:6px 14px;border-radius:6px;background:#FFC42E;color:#111;font:900 28px Mont;font-style:normal}
 #cta{top:330px!important}#cta span{font-size:34px!important}#cta b{font-size:64px!important}#rate b{font-size:118px}
+.nwk{position:absolute;right:40px;width:430px;top:1020px;opacity:0;z-index:17;padding:7px;border-radius:12px;background:#fff;box-shadow:0 20px 50px rgba(0,0,0,.7)}.nwk img{display:block;width:100%;border-radius:6px}.nwk i{display:block;margin-top:5px;font:700 16px Mont;font-style:normal;color:#555;text-align:right}
 .cp div{display:inline-block;padding:4px 20px 8px;border-radius:10px;background:#fff;font:900 60px/1.12 Mont;color:#111;box-shadow:0 8px 24px rgba(0,0,0,.45)}"""
 audio = (f'<audio id="voice" class="clip" src="assets/voice.wav" data-start="0" data-duration="{END}" data-track-index="1" data-volume="1"></audio><audio id="music" class="clip" src="assets/music.mp3" data-start="0" data-duration="{END}" data-track-index="10" data-volume="0.12" data-fade-out="1.5"></audio>' if VOICE
          else f'<audio id="music" class="clip" src="assets/music.mp3" data-start="0" data-duration="{END}" data-track-index="10" data-volume="0.55" data-fade-out="1.5"></audio>')
