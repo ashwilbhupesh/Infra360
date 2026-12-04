@@ -2,7 +2,7 @@
 import json, math, os
 P = "proj"
 LINES = [
-    "Chaliye, Ajmer aur Pushkar ka real estate samajhte hain, aur end mein bataunga kahan invest karein.",
+    "Chaliye, Ajmer aur Pushkar ka real estate samajhte hain. Abhi follow kar lijiye, aur end mein bataunga kahan invest karein.",
     "Ajmer se highway seedhe Jaipur, Nagaur, Beawar-Udaipur aur Bhilwara tak jaate hain.",
     "Kotputli-Kishangarh greenfield expressway Kishangarh tak aa raha hai, aur Beawar-Bharatpur expressway Ajmer zile se guzrega.",
     "Ajmer mein naya ring road banega, taaki heavy traffic shehar ke bahar se nikle.",
@@ -362,6 +362,9 @@ for i, (n, a_, b_) in enumerate(SECS):
 tq9 = zoom(S(9) - .1, (wp(26.40, 74.75), 17000), 1.1)
 names(True, S(9))
 J.append(f'tl.to("#alw", {{opacity:1, duration:.3}}, {S(9):.2f});')
+H.append('<div id="fol">&#10133; FOLLOW KARO</div>')
+show("#fol", wt(0, "follow") - .1, wt(0, "end") + .2, "{opacity:0, scale:1.4}", 'opacity:1, scale:1, duration:.3, ease:"back.out(2)"'); sfx("pop", wt(0, "follow"), .3)
+J.append(f'tl.to("#fol", {{scale:1.12, duration:.25, yoyo:true, repeat:3}}, {wt(0, "follow") + .3:.2f});')
 H.append('<div id="cta"><b>AJMER, PUSHKAR YA KISHANGARH?</b><span class="c">COMMENT KARO</span><span class="s">FOLLOW KARO</span></div>')
 show("#cta", S(9), None, "{opacity:0, y:40}", 'opacity:1, y:0, duration:.4, ease:"power3.out"')
 J.append(f'tl.to("#cta .c", {{scale:1.07, duration:.3, yoyo:true, repeat:3}}, {wt(9, "Comment"):.2f}); tl.to("#cta .s", {{scale:1.1, duration:.3, yoyo:true, repeat:3}}, {wt(9, "follow"):.2f});')
@@ -469,6 +472,7 @@ CSS = """@font-face{font-family:Anton;src:url(assets/fonts/anton.woff2)}@font-fa
 .hdl{position:absolute;left:50px;right:50px;opacity:0;z-index:18;padding:14px 22px 12px;border-radius:12px;background:#fff;box-shadow:0 18px 44px rgba(0,0,0,.65);border-left:10px solid #E8202A}.hdl u{display:inline-block;text-decoration:none;padding:3px 10px;border-radius:4px;background:#E8202A;color:#fff;font:900 20px Mont;letter-spacing:.12em}.hdl b{display:block;margin-top:8px;font:800 34px/1.18 Mont;color:#111}.hdl i{display:block;margin-top:6px;font:700 19px Mont;font-style:normal;color:#666}
 .r3{position:absolute;left:60px;right:60px;top:300px;opacity:0;z-index:16;padding:16px 26px;border-radius:12px;background:rgba(6,10,18,.94);border:2px solid #FFC42E}.r3 small{display:block;font:900 24px Mont;letter-spacing:.14em;color:#3FE0FF;margin-bottom:6px}.r3 .r{opacity:0;display:flex;justify-content:space-between;align-items:baseline;padding:8px 4px;border-bottom:1px solid rgba(255,255,255,.12)}.r3 b{font:400 52px/1 Anton;color:#fff}.r3 i{font:400 56px/1 Anton;font-style:normal;color:#FFC42E}
 .ml.tg.lg{font-size:30px;padding:6px 14px}.ml.tg.gold{border-color:#FFC42E}.ml.rl.blue{background:#2F8CFF;color:#fff}
+#fol{position:absolute;left:0;right:0;margin:0 auto;width:max-content;top:1330px;opacity:0;z-index:45;padding:16px 40px;border-radius:40px;background:#3FE0FF;color:#06101c;font:900 44px Mont;letter-spacing:.12em;box-shadow:0 0 30px rgba(63,224,255,.7)}
 #cta{top:330px!important}#cta b{font-size:64px!important}#cta span{font-size:34px!important}
 
 .cp div{display:inline-block;padding:4px 20px 8px;border-radius:10px;background:#fff;font:900 60px/1.12 Mont;color:#111;box-shadow:0 8px 24px rgba(0,0,0,.45)}"""
