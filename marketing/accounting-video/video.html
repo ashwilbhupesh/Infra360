@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; background: #0b1220; }
+  body { font-family: "Inter", sans-serif; color: #f1f5f9; }
+  #stage { position: relative; width: 1080px; height: 1920px; overflow: hidden;
+    background: radial-gradient(1200px 900px at 50% 30%, #13213a 0%, #0b1220 70%); }
+  .grid { position: absolute; inset: 0; opacity: .07;
+    background-image: linear-gradient(#fff 1px, transparent 1px), linear-gradient(90deg, #fff 1px, transparent 1px);
+    background-size: 90px 90px; }
+  .scene { position: absolute; inset: 0; padding: 0 90px; display: flex; flex-direction: column;
+    justify-content: center; opacity: 0; }
+  .eyebrow { font-size: 34px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: #34d399; }
+  .huge { font-size: 300px; font-weight: 900; line-height: .9; letter-spacing: -.04em; }
+  .big { font-size: 118px; font-weight: 800; line-height: 1.02; letter-spacing: -.03em; }
+  .mid { font-size: 72px; font-weight: 800; line-height: 1.1; letter-spacing: -.02em; }
+  .body { font-size: 46px; font-weight: 500; line-height: 1.35; color: #cbd5e1; }
+  .small { font-size: 32px; color: #94a3b8; line-height: 1.4; }
+  .accent { color: #34d399; }
+  .warn { color: #fb7185; }
+  .item { display: flex; align-items: center; gap: 34px; font-size: 54px; font-weight: 700; margin: 26px 0;
+    padding: 34px 40px; border-radius: 28px; background: rgba(255,255,255,.05); border: 2px solid rgba(255,255,255,.08); }
+  .ico { width: 84px; height: 84px; border-radius: 22px; background: rgba(251,113,133,.15); color: #fb7185;
+    display: flex; align-items: center; justify-content: center; font-size: 46px; flex: none; }
+  .barwrap { margin-top: 60px; }
+  .barlabel { display: flex; justify-content: space-between; font-size: 40px; font-weight: 600; color: #94a3b8; margin: 28px 0 14px; }
+  .bar { height: 96px; border-radius: 20px; background: rgba(255,255,255,.06); position: relative; overflow: hidden; }
+  .fill { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 20px; }
+  .fill.before { background: #fb7185; }
+  .fill.after { background: #34d399; }
+  .pill { display: inline-block; padding: 18px 34px; border-radius: 999px; font-size: 40px; font-weight: 700;
+    background: rgba(52,211,153,.14); color: #34d399; border: 2px solid rgba(52,211,153,.4); }
+  .card { padding: 56px 56px; border-radius: 36px; background: rgba(255,255,255,.05); border: 2px solid rgba(255,255,255,.1); }
+  .doc { width: 260px; height: 330px; border-radius: 20px; background: #f8fafc; position: relative; padding: 34px 30px; flex: none; }
+  .doc .l { height: 18px; border-radius: 9px; background: #cbd5e1; margin-bottom: 22px; }
+  .doc .hl { position: absolute; left: 22px; right: 22px; height: 42px; border-radius: 10px; border: 5px solid #34d399; background: rgba(52,211,153,.12); }
+  .ledger { width: 330px; border-radius: 20px; background: #13213a; border: 2px solid rgba(255,255,255,.15); padding: 22px; flex: none; }
+  .row { display: flex; justify-content: space-between; font-size: 30px; font-weight: 600; padding: 16px 10px;
+    border-bottom: 2px solid rgba(255,255,255,.08); font-family: "DejaVu Sans Mono", monospace; }
+  .flow { display: flex; align-items: center; justify-content: space-between; margin-top: 70px; }
+  .arrow { flex: 1; height: 8px; margin: 0 26px; background: rgba(255,255,255,.12); position: relative; border-radius: 4px; overflow: hidden; }
+  .arrow .dot { position: absolute; top: -10px; width: 28px; height: 28px; border-radius: 50%; background: #34d399; }
+  .chip { display: flex; justify-content: space-between; align-items: center; padding: 30px 40px; border-radius: 24px;
+    background: rgba(52,211,153,.08); border: 2px solid rgba(52,211,153,.3); font-size: 46px; font-weight: 700; margin: 20px 0; }
+  .stat { display: flex; align-items: baseline; gap: 30px; margin: 34px 0; }
+  .stat b { font-size: 120px; font-weight: 900; color: #34d399; letter-spacing: -.03em; min-width: 380px; }
+  .stat .lbl { font-size: 48px; font-weight: 600; color: #cbd5e1; }
+  #brand { position: absolute; left: 90px; top: 90px; font-size: 36px; font-weight: 800; letter-spacing: -.01em; }
+  #brand i { font-style: normal; color: #34d399; }
+  #progress { position: absolute; left: 0; bottom: 0; height: 10px; background: #34d399; }
+  #foot { position: absolute; left: 90px; right: 90px; bottom: 70px; font-size: 26px; color: #64748b; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="grid" id="grid"></div>
+  <div id="brand">BrainBox<i>.</i></div>
+
+  <!-- 1 HOOK -->
+  <div class="scene" id="s1">
+    <div class="eyebrow">US accounting firms</div>
+    <div class="huge" style="margin-top:40px"><span id="c1">0</span></div>
+    <div class="big">hours a month.</div>
+    <div class="body" style="margin-top:50px">Back in your team's hands.</div>
+  </div>
+
+  <!-- 2 MONEY -->
+  <div class="scene" id="s2">
+    <div class="eyebrow">That's roughly</div>
+    <div class="huge accent" style="font-size:250px;margin-top:30px">$<span id="c2">0</span>K</div>
+    <div class="big">a year.</div>
+    <div class="card" style="margin-top:70px">
+      <div class="body" style="font-family:'DejaVu Sans Mono',monospace;font-size:40px;color:#f1f5f9">400 hrs × 12 months × $50/hr</div>
+    </div>
+  </div>
+
+  <!-- 3 PROBLEM -->
+  <div class="scene" id="s3">
+    <div class="eyebrow warn" style="color:#fb7185">Where the hours go</div>
+    <div class="mid" style="margin:30px 0 40px">Work nobody went to school for:</div>
+    <div class="item" id="i1"><div class="ico">⌕</div>Chasing client documents</div>
+    <div class="item" id="i2"><div class="ico">✉</div>Sending the same reminders</div>
+    <div class="item" id="i3"><div class="ico">⌨</div>Re-keying PDFs by hand</div>
+    <div class="item" id="i4"><div class="ico">↻</div>Rebuilding monthly reports</div>
+  </div>
+
+  <!-- 4 MODEL -->
+  <div class="scene" id="s4">
+    <div class="eyebrow">We modelled it</div>
+    <div class="big" style="margin-top:30px">A typical US CPA firm.</div>
+    <div style="display:flex;gap:30px;margin-top:70px">
+      <div class="card" style="flex:1"><div class="huge accent" style="font-size:150px">~70</div><div class="body">staff</div></div>
+      <div class="card" style="flex:1"><div class="huge accent" style="font-size:150px">~220</div><div class="body">clients</div></div>
+    </div>
+    <div class="body" style="margin-top:60px">Automate just <b style="color:#f1f5f9">3 workflows.</b></div>
+  </div>
+
+  <!-- 5 DOC COLLECTION -->
+  <div class="scene" id="s5">
+    <div class="eyebrow">Workflow 1</div>
+    <div class="big" style="margin-top:24px">Document collection</div>
+    <div class="body" style="margin-top:24px">Auto-requests + reminders until the file is complete.</div>
+    <div class="barwrap">
+      <div class="barlabel"><span>Before</span><span id="v5a">108 hrs/mo</span></div>
+      <div class="bar"><div class="fill before" id="b5a"></div></div>
+      <div class="barlabel"><span>After</span><span id="v5b" class="accent">18 hrs/mo</span></div>
+      <div class="bar"><div class="fill after" id="b5b"></div></div>
+    </div>
+  </div>
+
+  <!-- 6 DATA ENTRY -->
+  <div class="scene" id="s6">
+    <div class="eyebrow">Workflow 2</div>
+    <div class="big" style="margin-top:24px">Data entry</div>
+    <div class="body" style="margin-top:24px">AI reads invoices &amp; bank statements, then syncs to your accounting software.</div>
+    <div class="flow">
+      <div class="doc"><div class="l" style="width:60%"></div><div class="l"></div><div class="l" style="width:80%"></div><div class="l"></div><div class="l" style="width:70%"></div><div class="l" style="width:50%"></div><div class="hl" id="hl"></div></div>
+      <div class="arrow"><div class="dot" id="dot"></div></div>
+      <div class="ledger">
+        <div class="row" id="r1"><span>Invoice</span><span>$4,250</span></div>
+        <div class="row" id="r2"><span>Rent</span><span>$2,100</span></div>
+        <div class="row" id="r3"><span>Payroll</span><span>$9,830</span></div>
+        <div class="row" id="r4" style="border:0"><span>Synced</span><span class="accent">✓</span></div>
+      </div>
+    </div>
+    <div class="pill" style="margin-top:70px;align-self:flex-start" id="p6">~230–260 hrs/mo saved</div>
+  </div>
+
+  <!-- 7 REPORTING -->
+  <div class="scene" id="s7">
+    <div class="eyebrow">Workflow 3</div>
+    <div class="big" style="margin-top:24px">Reporting</div>
+    <div class="body" style="margin-top:24px">Report templates that fill themselves in.</div>
+    <div class="barwrap">
+      <div class="barlabel"><span>Before</span><span>180 hrs/mo</span></div>
+      <div class="bar"><div class="fill before" id="b7a"></div></div>
+      <div class="barlabel"><span>After</span><span class="accent">92 hrs/mo</span></div>
+      <div class="bar"><div class="fill after" id="b7b"></div></div>
+    </div>
+  </div>
+
+  <!-- 8 TOTAL -->
+  <div class="scene" id="s8">
+    <div class="eyebrow">Add it up</div>
+    <div style="margin-top:40px">
+      <div class="chip" id="k1"><span>Document collection</span><span>−90</span></div>
+      <div class="chip" id="k2"><span>Data entry</span><span>−230+</span></div>
+      <div class="chip" id="k3"><span>Reporting</span><span>−88</span></div>
+    </div>
+    <div class="huge accent" style="font-size:210px;margin-top:50px" id="tot">≈<span id="c8">0</span>+</div>
+    <div class="mid">hours a month back.</div>
+    <div class="body" style="margin-top:40px" id="rv">Your team still does the final review.<br>They just skip the busywork.</div>
+  </div>
+
+  <!-- 9 PROOF -->
+  <div class="scene" id="s9">
+    <div class="eyebrow">Who we are</div>
+    <div class="big" style="margin-top:24px">BrainBox Apps</div>
+    <div style="margin-top:50px">
+      <div class="stat" id="t1"><b>2017</b><span class="lbl">building since</span></div>
+      <div class="stat" id="t2"><b><span id="c9a">0</span>+</b><span class="lbl">projects shipped</span></div>
+      <div class="stat" id="t3"><b><span id="c9b">0</span>+</b><span class="lbl">reviews on Clutch</span></div>
+    </div>
+    <div class="body" style="margin-top:30px">Delivered in weeks, not quarters.</div>
+  </div>
+
+  <!-- 10 CTA -->
+  <div class="scene" id="s10">
+    <div class="mid">What would <span class="accent">your</span> numbers look like?</div>
+    <div class="card" style="margin-top:70px;text-align:center" id="cta">
+      <div class="body" style="color:#f1f5f9">Comment</div>
+      <div class="huge accent" style="font-size:190px;margin:10px 0">AUDIT</div>
+      <div class="body" style="color:#f1f5f9">or DM us</div>
+    </div>
+    <div class="body" style="margin-top:60px;text-align:center">Free 20-min call. We'll map your<br>top 3 time-drains.</div>
+    <div class="big" style="margin-top:80px;text-align:center;font-size:84px">BrainBox<span class="accent">.</span></div>
+    <div class="small" style="text-align:center">brainboxapps.com</div>
+  </div>
+
+  <div id="foot">*Modelled estimate for a composite US CPA firm. Results vary by firm.</div>
+  <div id="progress"></div>
+</div>
+
+<script>
+const FPS = 30;
+const S = [ // [id, start, end]
+  ['s1', 0.0, 3.6], ['s2', 3.6, 7.4], ['s3', 7.4, 12.6], ['s4', 12.6, 16.2], ['s5', 16.2, 20.4],
+  ['s6', 20.4, 25.0], ['s7', 25.0, 29.0], ['s8', 29.0, 34.4], ['s9', 34.4, 38.6], ['s10', 38.6, 45.0]
+];
+const DURATION = 45.0;
+const $ = id => document.getElementById(id);
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const eo = x => 1 - Math.pow(1 - clamp(x), 3);          // ease-out cubic
+const eio = x => { x = clamp(x); return x < .5 ? 4*x*x*x : 1 - Math.pow(-2*x + 2, 3) / 2; };
+const back = x => { x = clamp(x); const c = 1.70158, c3 = c + 1; return 1 + c3*Math.pow(x-1,3) + c*Math.pow(x-1,2); };
+const fmt = n => Math.round(n).toLocaleString('en-US');
+function pop(el, lt, at, dur = .45) { // slide-up + fade in at local time `at`
+  const p = (lt - at) / dur;
+  el.style.opacity = clamp(p * 1.4);
+  el.style.transform = `translateY(${(1 - back(p)) * 60}px)`;
+}
+
+function render(t) {
+  $('progress').style.width = (t / DURATION * 100) + '%';
+  $('grid').style.transform = `translateY(${-(t * 12) % 90}px)`;
+  $('foot').style.opacity = (t < 7.4 || (t > 16.2 && t < 34.4)) ? 1 : 0;
+  for (const [id, a, b] of S) {
+    const el = $(id), lt = t - a, d = b - a;
+    if (t < a - .001 || t >= b + .35) { el.style.opacity = 0; continue; }
+    const inP = eo(lt / .4), outP = id === 's10' ? 0 : eio((lt - d) / .35);
+    el.style.opacity = Math.min(inP, 1 - outP);
+    el.style.transform = `translateY(${(1 - inP) * 80 - outP * 80}px) scale(${1 + (1 - inP) * .03})`;
+    UPD[id] && UPD[id](lt, d);
+  }
+}
+
+const UPD = {
+  s1(lt) { $('c1').textContent = fmt(400 * eo(lt / 1.6)); },
+  s2(lt) { $('c2').textContent = fmt(240 * eo((lt - .2) / 1.5)); },
+  s3(lt) { ['i1','i2','i3','i4'].forEach((id, k) => pop($(id), lt, .5 + k * .75)); },
+  s4(lt) {},
+  s5(lt) {
+    $('b5a').style.width = (100 * eo((lt - .4) / .8)) + '%';
+    $('b5b').style.width = (100 * (18/108) * eo((lt - 1.3) / .8)) + '%';
+  },
+  s6(lt) {
+    const cyc = (lt - .3) / .75;
+    $('hl').style.top = (34 + 40 * (Math.floor(clamp(cyc, 0, 2.99)))) + 'px';
+    $('hl').style.opacity = lt > .3 && lt < 3.4 ? 1 : 0;
+    $('dot').style.left = (clamp(cyc % 1) * 100) + '%';
+    $('dot').style.opacity = lt > .3 && lt < 3.3 ? 1 : 0;
+    ['r1','r2','r3','r4'].forEach((id, k) => pop($(id), lt, 1.0 + k * 0.75, .35));
+    pop($('p6'), lt, 3.0);
+  },
+  s7(lt) {
+    $('b7a').style.width = (100 * eo((lt - .4) / .8)) + '%';
+    $('b7b').style.width = (100 * (92/180) * eo((lt - 1.3) / .8)) + '%';
+  },
+  s8(lt) {
+    pop($('k1'), lt, .3); pop($('k2'), lt, .8); pop($('k3'), lt, 1.3);
+    pop($('tot'), lt, 1.8);
+    $('c8').textContent = fmt(400 * eo((lt - 1.8) / 1.2));
+    pop($('rv'), lt, 3.1);
+  },
+  s9(lt) {
+    pop($('t1'), lt, .4); pop($('t2'), lt, 1.0); pop($('t3'), lt, 1.6);
+    $('c9a').textContent = fmt(400 * eo((lt - 1.0) / 1.2));
+    $('c9b').textContent = fmt(150 * eo((lt - 1.6) / 1.2));
+  },
+  s10(lt) {
+    const c = $('cta'); pop(c, lt, .5);
+    if (lt > 1.2) c.style.transform = `scale(${1 + .025 * Math.sin((lt - 1.2) * 4)})`;
+  }
+};
+window.render = render; window.DURATION = DURATION; window.FPS = FPS;
+render(0);
+</script>
+</body>
+</html>
