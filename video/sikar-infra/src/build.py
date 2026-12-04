@@ -2,7 +2,7 @@
 import json, math, os
 P = "proj"
 LINES = [
-    "Chaliye, Sikar ka real estate samajhte hain, aur end mein ye bhi bataunga kahan invest karna chahiye.",
+    "Aaiye, Sikar ka real estate samajhte hain, aur end mein ye bhi bataunga kahan invest karein.",
     "Sikar se 5 highway bahar jaate hain: Jaipur, Churu, Jhunjhunu, Khandela aur Didwana.",
     "Kotputli se Kishangarh tak naya greenfield expressway Sikar zile ke 43 gaon se guzrega, Khandela, Palsana aur Khatu Shyam ji ke paas se. Aur Kotputli-Bikaner expressway bhi prastavit hai.",
     "Ringas se Khatu Shyam ji tak bhi nayi rail line ban rahi hai, aur shehar mein Fatehpur Road se Nawalgarh Road tak ek bypass bhi ban raha hai.",
