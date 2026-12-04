@@ -239,12 +239,15 @@ J.append(f'tl.to("#alw", {{opacity:1, duration:.3}}, {te - .3:.2f});')
 KK = [(27.70, 76.20), (27.66, 75.80), (27.605, 75.50), (27.486, 75.378), (27.366, 75.399), (27.10, 75.20), (26.85, 75.00), (26.59, 74.86)]
 SVG.append(f'<path id="kk" pathLength="1" d="{pd([wp(*q) for q in KK])}" style="fill:none;stroke:{BLUE};stroke-width:10;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke;stroke-dasharray:1;stroke-dashoffset:1;filter:drop-shadow(0 0 12px {BLUE});opacity:0"/>')
 SVG.append(f'<path id="kk2" d="{pd([wp(*q) for q in KK])}" style="fill:none;stroke:#fff;stroke-width:3;stroke-dasharray:10 12;vector-effect:non-scaling-stroke;opacity:0"/>')
-td = max(te - .2, wt(2, "Kotputli") - .2)
-draw("#kk", td, 1.5, "power1.inOut"); show("#kk2", td + 1.4, S(3) + .1, "{opacity:0}", "opacity:.9, duration:.3"); hide("#kk", S(3) + .1)
+td = max(te - .4, wt(2, "Kotputli") - .1)
+KKD = max(1.5, wt(2, "guzrega") - td)
+KKP = [wp(*q) for q in KK]
+J.append(f'(function(){{ const P={[[round(x),round(y)] for x,y in KKP]}, e=document.getElementById("kk"); let L=[0]; for(let i=1;i<P.length;i++) L.push(L[i-1]+Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1])); const T=L[L.length-1], o={{p:0}}; e.setAttribute("style", e.getAttribute("style").replace("stroke-dasharray:1;stroke-dashoffset:1;","")); tl.set(e, {{opacity:1}}, {td:.2f}); tl.fromTo(o, {{p:0}}, {{p:1, duration:{KKD:.2f}, ease:"none", immediateRender:false, onUpdate:()=>{{ const d=o.p*T; let s="M"+P[0][0]+" "+P[0][1]; for(let i=1;i<P.length;i++){{ if(L[i]<=d) s+=" L"+P[i][0]+" "+P[i][1]; else {{ const f=(d-L[i-1])/(L[i]-L[i-1]); s+=" L"+(P[i-1][0]+(P[i][0]-P[i-1][0])*f)+" "+(P[i-1][1]+(P[i][1]-P[i-1][1])*f); break; }} }} e.setAttribute("d", s); }}}}, {td:.2f}); }})();')
+show("#kk2", td + KKD - .1, S(3) + .1, "{opacity:0}", "opacity:.9, duration:.3"); hide("#kk", S(3) + .1)
 lab("KOTPUTLI &rarr;", wp(27.69, 76.02), td + .2, S(3) + .1, te, dy=0, cls="big")
-lab("&darr; KISHANGARH", wp(27.02, 75.12), td + 1.2, S(3) + .1, te, dy=0, cls="big")
+lab("&darr; KISHANGARH", wp(27.02, 75.12), td + KKD * .75, S(3) + .1, te, dy=0, cls="big")
 for nm_, pp_, kw_, dy_ in (("KHANDELA", (27.605, 75.50), "Khandela", -90), ("PALSANA", (27.486, 75.378), "Palsana", -10), ("KHATU SHYAM JI", (27.366, 75.399), "Khatu", 90)):
-    tq = wt(2, "43") + .5 + {"Khandela": 0, "Palsana": .35, "Khatu": .7}[kw_]; circ(wp(*pp_), tq, S(3) + .1, 5 * PXKM)
+    tq = min(wt(2, "43") + .3 + {"Khandela": 0, "Palsana": .3, "Khatu": .6}[kw_], S(3) - 1.0 + {"Khandela": 0, "Palsana": .15, "Khatu": .3}[kw_]); circ(wp(*pp_), tq, S(3) + .1, 5 * PXKM)
     q_ = wp(*pp_); lab(nm_, (q_[0] - (190 if kw_ == "Palsana" else 0) * 10500 / 1080, q_[1]), tq + .15, S(3) + .1, te, dy=dy_, cls="big"); sfx("pop", tq, .25)
 H.append('<div class="stat one" id="g43"><div><b>43 GAON</b><span>SIKAR ZILE MEIN EXPRESSWAY</span></div></div>'); show("#g43", wt(2, "43") - .2, E(2) + .2, "{opacity:0, y:30}", "opacity:1, y:0, duration:.35"); sfx("ping", wt(2, "43"), .25)
 H.append('<div class="ind" id="indkk">Greenfield expressway &middot; alignment indicative</div>'); show("#indkk", td, S(3) + .1, "{opacity:0}", "opacity:1, duration:.3")
@@ -373,7 +376,7 @@ for n_, (nm_, pp_, _, dy_, dx_) in enumerate(INV):
 def tnp(k, img, t1, t2, side="r", top=320, pos="center"):
     H.append(f'<div class="tn {side}" id="tn_{k}" style="top:{top}px"><div class="im" style="background-image:url(assets/img/{img});background-position:{pos}"></div></div>')
     show(f"#tn_{k}", t1, t2, "{opacity:0, scale:.8}", 'opacity:1, scale:1, duration:.3, ease:"back.out(1.6)"')
-tnp("rg", "ringas.jpg", wt(3, "Ringas") + .2, wt(3, "shehar") - .1, "l", 960)
+tnp("rg", "ringas.jpg", wt(3, "Ringas") + .2, wt(3, "shehar") - .1, "r", 1130)
 tnp("kt", "khatu_temple.jpg", S(4) + .3, S(5) - .1, "r", 960)
 tnp("gw", "ganeshwar.jpg", wt(5, "Ganeshwar") + .2, S(6) - .1, "l", 960)
 tnp("pp", "piprali.jpg", S(6) + .4, S(7) - .1, "r", 1080, "center 35%")
