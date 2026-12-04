@@ -10,7 +10,7 @@ LINES = [
     "660 se zyada havelis ko sawarne ke liye 200 crore, yaani heritage homestay ki demand.",
     "Khatu Shyam ji aur Salasar Balaji se hotel aur dharamshala ki demand, Sikar mein 1 lakh coaching students, aur Pilani mein BITS, yaani rent ki pakki demand.",
     "Khetri mein Hindustan Copper apna utpadan double kar raha hai.",
-    "Sikar mein plot lagbhag 20 se 40 hazaar rupaye gaj, Jhunjhunu aur Churu mein isse kam. Investment ke liye expressway exits jaise Palsana aur Ringas, Khatu aur Salasar ke paas, Chirawa 4-lane aur Mandawa-Nawalgarh heritage belt dekhiye, lekin kagaz jaanch ke hi.",
+    "Sikar mein plot lagbhag 20 se 40 hazaar rupaye gaj, Jhunjhunu aur Churu mein isse kam. Investment ke liye expressway exits jaise Palsana aur Ringas, Khatu ke paas, Churu mein Salasar aur Ratangarh, Chirawa 4-lane aur Mandawa-Nawalgarh heritage belt dekhiye, lekin kagaz jaanch ke hi.",
     "Sikar, Jhunjhunu ya Churu, aapke hisaab se kaun sabse tez badhega? Comment karo, aur follow karo.",
 ]
 VOICE = os.path.exists("rec/phrases.json")
@@ -316,12 +316,12 @@ for k_, nm_ in (("ra", "Sikar"), ("rb", "Jhunjhunu"), ("rc", "Churu")):
     show("#" + k_, wt(8, nm_) - .1, None, "{opacity:0, x:-40}", 'opacity:1, x:0, duration:.3, ease:"power3.out"'); shade(nm_, wt(8, nm_) - .1, wt(8, "Investment"), .3); sfx("click-soft", wt(8, nm_), .2)
 names(True, S(8) + .1); names(False, wt(8, "Investment") - .2)
 tinv = wt(8, "Investment") - .1
-H.append('<div class="why inv" id="inv"><b>INVESTMENT OPPORTUNITY</b><div class="r" id="iv0">&#10003; EXPRESSWAY EXITS &middot; PALSANA, RINGAS</div><div class="r" id="iv1">&#10003; KHATU &middot; SALASAR</div><div class="r" id="iv2">&#10003; CHIRAWA 4-LANE &middot; HERITAGE BELT</div><div class="warn">&#9888; KAGAZ JAANCH KE HI</div></div>')
+H.append('<div class="why inv" id="inv"><b>INVESTMENT OPPORTUNITY</b><div class="r" id="iv0">&#10003; EXPRESSWAY EXITS &middot; PALSANA, RINGAS</div><div class="r" id="iv1">&#10003; KHATU &middot; CHURU: SALASAR, RATANGARH</div><div class="r" id="iv2">&#10003; CHIRAWA 4-LANE &middot; HERITAGE BELT</div><div class="warn">&#9888; KAGAZ JAANCH KE HI</div></div>')
 show("#inv", tinv, S(9) - .1, "{opacity:0, scale:1.2}", 'opacity:1, scale:1, duration:.3, ease:"back.out(2)"'); sfx("impact-bass-1", wt(8, "Investment"), .25)
 for n_, kw_ in ((0, "Palsana"), (1, "Salasar"), (2, "Chirawa")): show(f"#iv{n_}", wt(8, kw_) - .1, None, "{opacity:0, x:-40}", 'opacity:1, x:0, duration:.3')
-INV = [('PALSANA', TOWN["Palsana"], ("Palsana", 1), -55, -60), ('RINGAS', TOWN["Ringas"], ("Ringas", 1), 55, 60), ('KHATU', KH, ("Khatu", 1), 55, -60), ('SALASAR', SL, ("Salasar", 1), -55, 0),
+INV = [('PALSANA', TOWN["Palsana"], ("Palsana", 1), -55, -60), ('RINGAS', TOWN["Ringas"], ("Ringas", 1), 55, 60), ('KHATU', KH, ("Khatu", 1), 55, -60), ('SALASAR', SL, ("Salasar", 1), -55, 0), ('RATANGARH', TOWN["Ratangarh"], ("Ratangarh", 1), -55, 0),
        ('CHIRAWA', TOWN["Chirawa"], ("Chirawa", 1), -55, 0), ('MANDAWA', TOWN["Mandawa"], ("Mandawa", 1), -55, 0), ('NAWALGARH', TOWN["Nawalgarh"], ("Nawalgarh", 1), 55, 0)]
-tiv = zoom(tinv, (wp(27.80, 75.20), 15000), 1.0)
+tiv = zoom(tinv, (wp(27.80, 75.05), 17500), 1.0)
 for n_, (nm_, pp_, kw_, dy_, dx_) in enumerate(INV):
     tt_ = max(tiv, wt(8, *kw_)); q_ = wp(*pp_); w_ = cam_at(tiv + .1)[1]
     circ(q_, tt_, S(9) - .1, w_ / 30, "#3CE65A"); lab(nm_, (q_[0] + dx_ * w_ / 1080, q_[1]), tt_ + .1, S(9) - .1, tiv, dy=dy_, cls="gl"); sfx("pop", tt_, .15)
@@ -383,7 +383,7 @@ for t0_, t1_ in ((S(1) + 1.6, S(1) + 4.5), (S(5) + .2, S(5) + 3.0), (S(8) + 1.6,
         J.append(f'tl.fromTo("#ng{k_+1}", {{scale:1}}, {{scale:1.12, duration:.18, yoyo:true, repeat:1, ease:"sine.inOut", immediateRender:false}}, {t0_ + .5 + k_ * .35:.2f});')
 J.insert(0, cam_js())
 # ---------- captions ----------
-HI = ["Shekhawati", "Jaipur", "Delhi-Haryana", "Hisar", "Bikaner", "Kotputli-Kishangarh", "4-lane", "Ringas", "Khatu Shyam ji", "double", "Yamuna", "32,000 crore", "660", "200 crore", "homestay", "Salasar Balaji", "1 lakh", "BITS", "Khetri", "Hindustan Copper", "20 se 40 hazaar", "Investment", "Palsana", "Chirawa", "Mandawa-Nawalgarh", "kagaz jaanch", "Comment", "follow"]
+HI = ["Shekhawati", "Jaipur", "Delhi-Haryana", "Hisar", "Bikaner", "Kotputli-Kishangarh", "4-lane", "Ringas", "Khatu Shyam ji", "double", "Yamuna", "32,000 crore", "660", "200 crore", "homestay", "Salasar Balaji", "1 lakh", "BITS", "Khetri", "Hindustan Copper", "20 se 40 hazaar", "Investment", "Palsana", "Ratangarh", "Chirawa", "Mandawa-Nawalgarh", "kagaz jaanch", "Comment", "follow"]
 def hl(t):
     for h in sorted(HI, key=len, reverse=True):
         i = t.lower().find(h.lower())
