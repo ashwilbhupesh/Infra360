@@ -82,6 +82,14 @@ for nm, v in TEH.items():
     SVG.append(f'<path class="th" id="th_{nm.replace(' ', '_')}" d="{d_}" style="fill:#FFD400;fill-opacity:0;stroke:#fff;stroke-width:2;stroke-dasharray:6 5;stroke-opacity:.55;vector-effect:non-scaling-stroke"/>')
 SVG.append('</g>')
 RAIL = json.load(open("rail.json"))["elements"]
+_DR = json.load(open("dist_rings.json"))
+def _inside(la, lo):
+    c = False
+    for r in _DR:
+        for (x1, y1), (x2, y2) in zip(r, r[1:]):
+            if (y1 > la) != (y2 > la) and lo < (x2 - x1) * (la - y1) / (y2 - y1) + x1: c = not c
+    return c
+RAIL = [w for w in RAIL if sum(_inside(p_["lat"], p_["lon"]) for p_ in w["geometry"]) >= len(w["geometry"]) * .5]
 SVG.append('<g id="rail" style="opacity:0">' + "".join(f'<path class="rw" pathLength="1" d="{pd([wp(p_["lat"], p_["lon"]) for p_ in w["geometry"]])}" style="fill:none;stroke:#fff;stroke-width:5;vector-effect:non-scaling-stroke;stroke-dasharray:1;stroke-dashoffset:1;filter:drop-shadow(0 0 5px #fff)"/>' for w in RAIL) + '</g>')
 SVG.append('<g id="tnames" style="opacity:0">' + "".join(f'<text class="tnm" x="{wp(*v["c"])[0]:.0f}" y="{wp(*v["c"])[1]:.0f}" text-anchor="middle" style="font:900 230px Mont;fill:#fff;stroke:#06101c;stroke-width:46px;paint-order:stroke fill;letter-spacing:10px;opacity:0">{TNAME.get(nm, nm.upper())}</text>' for nm, v in TEH.items()) + '</g>')
 
@@ -237,13 +245,14 @@ J.append(f'tl.to("#alw", {{opacity:.5, duration:.3}}, {S(1):.2f});')
 te = zoom(S(2) - .1, (wp(27.45, 75.50), 10500), 1.0)
 J.append(f'tl.to("#alw", {{opacity:1, duration:.3}}, {te - .3:.2f});')
 KK = [(27.70, 76.20), (27.66, 75.80), (27.605, 75.50), (27.486, 75.378), (27.366, 75.399), (27.10, 75.20), (26.85, 75.00), (26.59, 74.86)]
-SVG.append(f'<path id="kk" pathLength="1" d="{pd([wp(*q) for q in KK])}" style="fill:none;stroke:{BLUE};stroke-width:10;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke;stroke-dasharray:1;stroke-dashoffset:1;filter:drop-shadow(0 0 12px {BLUE});opacity:0"/>')
+SVG.append(f'<path id="kkg" d="{pd([wp(*q) for q in KK])}" style="fill:none;stroke:#1EC8FF;stroke-width:34;stroke-opacity:.35;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke;filter:blur(6px);opacity:0"/>')
+SVG.append(f'<path id="kk" pathLength="1" d="{pd([wp(*q) for q in KK])}" style="fill:none;stroke:#3FF2FF;stroke-width:15;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke;stroke-dasharray:1;stroke-dashoffset:1;filter:drop-shadow(0 0 10px #3FF2FF) drop-shadow(0 0 22px #1E90FF);opacity:0"/>')
 SVG.append(f'<path id="kk2" d="{pd([wp(*q) for q in KK])}" style="fill:none;stroke:#fff;stroke-width:3;stroke-dasharray:10 12;vector-effect:non-scaling-stroke;opacity:0"/>')
 td = max(te - .4, wt(2, "Kotputli") - .1)
 KKD = max(1.5, wt(2, "guzrega") - td)
 KKP = [wp(*q) for q in KK]
-J.append(f'(function(){{ const P={[[round(x),round(y)] for x,y in KKP]}, e=document.getElementById("kk"); let L=[0]; for(let i=1;i<P.length;i++) L.push(L[i-1]+Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1])); const T=L[L.length-1], o={{p:0}}; e.setAttribute("style", e.getAttribute("style").replace("stroke-dasharray:1;stroke-dashoffset:1;","")); tl.set(e, {{opacity:1}}, {td:.2f}); tl.fromTo(o, {{p:0}}, {{p:1, duration:{KKD:.2f}, ease:"none", immediateRender:false, onUpdate:()=>{{ const d=o.p*T; let s="M"+P[0][0]+" "+P[0][1]; for(let i=1;i<P.length;i++){{ if(L[i]<=d) s+=" L"+P[i][0]+" "+P[i][1]; else {{ const f=(d-L[i-1])/(L[i]-L[i-1]); s+=" L"+(P[i-1][0]+(P[i][0]-P[i-1][0])*f)+" "+(P[i-1][1]+(P[i][1]-P[i-1][1])*f); break; }} }} e.setAttribute("d", s); }}}}, {td:.2f}); }})();')
-show("#kk2", td + KKD - .1, S(3) + .1, "{opacity:0}", "opacity:.9, duration:.3"); hide("#kk", S(3) + .1)
+J.append(f'(function(){{ const P={[[round(x),round(y)] for x,y in KKP]}, e=document.getElementById("kk"), g=document.getElementById("kkg"); let L=[0]; for(let i=1;i<P.length;i++) L.push(L[i-1]+Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1])); const T=L[L.length-1], o={{p:0}}; e.setAttribute("style", e.getAttribute("style").replace("stroke-dasharray:1;stroke-dashoffset:1;","")); tl.set([e, g], {{opacity:1}}, {td:.2f}); tl.fromTo(o, {{p:0}}, {{p:1, duration:{KKD:.2f}, ease:"none", immediateRender:false, onUpdate:()=>{{ const d=o.p*T; let s="M"+P[0][0]+" "+P[0][1]; for(let i=1;i<P.length;i++){{ if(L[i]<=d) s+=" L"+P[i][0]+" "+P[i][1]; else {{ const f=(d-L[i-1])/(L[i]-L[i-1]); s+=" L"+(P[i-1][0]+(P[i][0]-P[i-1][0])*f)+" "+(P[i-1][1]+(P[i][1]-P[i-1][1])*f); break; }} }} e.setAttribute("d", s); g.setAttribute("d", s); }}}}, {td:.2f}); }})();')
+show("#kk2", td + KKD - .1, S(3) + .1, "{opacity:0}", "opacity:.9, duration:.3"); hide("#kk", S(3) + .1); hide("#kkg", S(3) + .1)
 lab("KOTPUTLI &rarr;", wp(27.69, 76.02), td + .2, S(3) + .1, te, dy=0, cls="big")
 lab("&darr; KISHANGARH", wp(27.02, 75.12), td + KKD * .75, S(3) + .1, te, dy=0, cls="big")
 for nm_, pp_, kw_, dy_ in (("KHANDELA", (27.605, 75.50), "Khandela", -90), ("PALSANA", (27.486, 75.378), "Palsana", -10), ("KHATU SHYAM JI", (27.366, 75.399), "Khatu", 90)):
