@@ -1,0 +1,1336 @@
+{
+  "version": 0.6,
+  "generator": "Overpass API 0.7.62.4 2390de5a",
+  "osm3s": {
+    "timestamp_osm_base": "2026-11-27T19:49:58Z",
+    "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+  },
+  "elements": [
+
+{
+  "type": "node",
+  "id": 8180666421,
+  "lat": 25.3343585,
+  "lon": 75.7447564,
+  "tags": {
+    "name": "Nainda",
+    "name:hi": "नैनदा",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 8180666437,
+  "lat": 25.2800916,
+  "lon": 75.7235777,
+  "tags": {
+    "name": "Motuka",
+    "name:hi": "मोटूका",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 8180666438,
+  "lat": 25.2826722,
+  "lon": 75.7265818,
+  "tags": {
+    "name": "Mandri",
+    "name:hi": "मान्दड़ी",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 8180666460,
+  "lat": 25.2950599,
+  "lon": 75.7210457,
+  "tags": {
+    "name": "Khurar",
+    "name:hi": "खुराड",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 8180666495,
+  "lat": 25.2955449,
+  "lon": 75.7245862,
+  "tags": {
+    "name": "Sandri",
+    "name:hi": "सान्दडी",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 8180666514,
+  "lat": 25.3015491,
+  "lon": 75.7312596,
+  "tags": {
+    "name": "Raghunathpura",
+    "name:hi": "रघुनाथपुरा",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 8180666537,
+  "lat": 25.2948174,
+  "lon": 75.7526100,
+  "tags": {
+    "name": "Kherla",
+    "name:hi": "खेडला",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 8180666555,
+  "lat": 25.2891815,
+  "lon": 75.7496166,
+  "tags": {
+    "name": "Lamba Peepal",
+    "name:hi": "लाम्बापीपल",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 8180666605,
+  "lat": 25.2808386,
+  "lon": 75.7564402,
+  "tags": {
+    "name": "Kheroli",
+    "name:hi": "खेरोली",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 8180666606,
+  "lat": 25.3107828,
+  "lon": 75.7591867,
+  "tags": {
+    "name": "Jameetpura",
+    "name:hi": "जमीतपुरा",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 8180666607,
+  "lat": 25.2868436,
+  "lon": 75.7850432,
+  "tags": {
+    "name": "Bakshpura",
+    "name:hi": "बक्शपुरा",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 8180666652,
+  "lat": 25.3045172,
+  "lon": 75.7898927,
+  "tags": {
+    "name": "Teetarwasa",
+    "name:hi": "तीतरवासा",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 8180666653,
+  "lat": 25.3172809,
+  "lon": 75.7981109,
+  "tags": {
+    "name": "Chhapawada",
+    "name:hi": "छपावदा",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 8180666654,
+  "lat": 25.3115248,
+  "lon": 75.8025366,
+  "tags": {
+    "name": "Daglawada",
+    "name:hi": "डगलावदा",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 8180666679,
+  "lat": 25.3185223,
+  "lon": 75.8065223,
+  "tags": {
+    "name": "Bajar",
+    "name:hi": "बाजड",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 8180666680,
+  "lat": 25.3022087,
+  "lon": 75.8416700,
+  "tags": {
+    "name": "Chandanheli",
+    "name:hi": "चान्दनहेली",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 8180666681,
+  "lat": 25.2992212,
+  "lon": 75.8523130,
+  "tags": {
+    "name": "Sedari",
+    "name:hi": "सेन्दड़ी",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 8180666682,
+  "lat": 25.3020923,
+  "lon": 75.8797788,
+  "tags": {
+    "name": "Vijaynagar",
+    "name:hi": "विजयनगर",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 8180666683,
+  "lat": 25.2936728,
+  "lon": 75.8979749,
+  "tags": {
+    "addr:postcode": "323602",
+    "name": "Gurli",
+    "name:hi": "गुडली",
+    "place": "village",
+    "postal_code": "323602"
+  }
+},
+{
+  "type": "node",
+  "id": 8180666685,
+  "lat": 25.3152442,
+  "lon": 75.9006357,
+  "tags": {
+    "name": "Rangpuriya",
+    "name:hi": "रंगपुरिया",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 8180666686,
+  "lat": 25.3256406,
+  "lon": 75.8786630,
+  "tags": {
+    "name": "Chitawa",
+    "name:hi": "चितावा",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 8180666773,
+  "lat": 25.3378591,
+  "lon": 75.9666395,
+  "tags": {
+    "name": "Hathanapur",
+    "name:hi": "हथनापुर",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 8180666774,
+  "lat": 25.3326616,
+  "lon": 75.9851789,
+  "tags": {
+    "name": "Bheeya",
+    "name:hi": "भीया",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 8180695779,
+  "lat": 25.3387706,
+  "lon": 75.6687212,
+  "tags": {
+    "name": "Sanwalpura",
+    "name:hi": "सांवलपुरा",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 8180695799,
+  "lat": 25.3151957,
+  "lon": 75.6742251,
+  "tags": {
+    "addr:postcode": "323021",
+    "name": "Baroondhan",
+    "name:hi": "बरून्धन",
+    "place": "village",
+    "postal_code": "323021"
+  }
+},
+{
+  "type": "node",
+  "id": 8180695800,
+  "lat": 25.3249230,
+  "lon": 75.6899214,
+  "tags": {
+    "name": "Alkodiya",
+    "name:hi": "अल्कोदिया",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 8180704720,
+  "lat": 25.3352022,
+  "lon": 75.6850719,
+  "tags": {
+    "name": "Gumampura",
+    "name:hi": "गुमानपुरा",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 8180704721,
+  "lat": 25.3338349,
+  "lon": 75.6973565,
+  "tags": {
+    "name": "Moheepura",
+    "name:hi": "मोहीपुरा",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 8181051219,
+  "lat": 25.3328167,
+  "lon": 75.8503389,
+  "tags": {
+    "name": "Suwasan",
+    "name:hi": "सुंवासा",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 8196141477,
+  "lat": 25.2668583,
+  "lon": 75.7619923,
+  "tags": {
+    "addr:postcode": "323021",
+    "name": "Balop",
+    "name:hi": "बल्लोप",
+    "place": "village",
+    "postal_code": "323021"
+  }
+},
+{
+  "type": "node",
+  "id": 8196141478,
+  "lat": 25.2397274,
+  "lon": 75.7689714,
+  "tags": {
+    "addr:postcode": "323021",
+    "name": "Jakhmund",
+    "name:hi": "जाखमुण्ड",
+    "place": "village",
+    "postal_code": "323021"
+  }
+},
+{
+  "type": "node",
+  "id": 8196141479,
+  "lat": 25.2398826,
+  "lon": 75.7865667,
+  "tags": {
+    "addr:postcode": "323801",
+    "name": "Bargaon",
+    "name:hi": "बाडी",
+    "place": "village",
+    "postal_code": "323801"
+  }
+},
+{
+  "type": "node",
+  "id": 8196141480,
+  "lat": 25.2429492,
+  "lon": 75.8071661,
+  "tags": {
+    "name": "Sanwar",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 8196141481,
+  "lat": 25.2681002,
+  "lon": 75.7995915,
+  "tags": {
+    "name": "Detoonda",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 8196141482,
+  "lat": 25.2779379,
+  "lon": 75.8330226,
+  "tags": {
+    "addr:postcode": "323021",
+    "name": "Dehit",
+    "name:hi": "देहित",
+    "place": "village",
+    "postal_code": "323021"
+  }
+},
+{
+  "type": "node",
+  "id": 8196141483,
+  "lat": 25.2517992,
+  "lon": 75.8233022,
+  "tags": {
+    "name": "Vinayaka",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 8196141484,
+  "lat": 25.2271884,
+  "lon": 75.8486008,
+  "tags": {
+    "name": "Balita",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 8196141485,
+  "lat": 25.2368159,
+  "lon": 75.8447385,
+  "tags": {
+    "name": "Seenta",
+    "name:hi": "सीन्ता",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 8196141486,
+  "lat": 25.2465592,
+  "lon": 75.8496952,
+  "tags": {
+    "name": "Meharana",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 8196141487,
+  "lat": 25.2525755,
+  "lon": 75.8665609,
+  "tags": {
+    "name": "Tiroth",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 8196141488,
+  "lat": 25.2501011,
+  "lon": 75.8756268,
+  "tags": {
+    "name": "Teerath",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 8196141489,
+  "lat": 25.2786558,
+  "lon": 75.9009146,
+  "tags": {
+    "addr:postcode": "323602",
+    "name": "Gudla",
+    "place": "hamlet",
+    "postal_code": "323602"
+  }
+},
+{
+  "type": "node",
+  "id": 8196141490,
+  "lat": 25.2613084,
+  "lon": 75.8943271,
+  "tags": {
+    "name": "Kanan",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 8196141491,
+  "lat": 25.2724468,
+  "lon": 75.8979749,
+  "tags": {
+    "addr:postcode": "323602",
+    "name": "Gamach",
+    "place": "village",
+    "postal_code": "323602"
+  }
+},
+{
+  "type": "node",
+  "id": 8196141492,
+  "lat": 25.2596783,
+  "lon": 75.9062147,
+  "tags": {
+    "name": "Gangaycha",
+    "name:hi": "गंगायचा",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 8196141493,
+  "lat": 25.2674210,
+  "lon": 75.9105921,
+  "tags": {
+    "name": "Gaonri",
+    "name:hi": "गांवडी",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 8196141494,
+  "lat": 25.2750950,
+  "lon": 75.9257750,
+  "tags": {
+    "name": "Kejra ki Chauki",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 8196141495,
+  "lat": 25.2814498,
+  "lon": 75.9387660,
+  "tags": {
+    "name": "Rangpuriya",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 8196141496,
+  "lat": 25.2440749,
+  "lon": 75.9364271,
+  "tags": {
+    "addr:postcode": "324002",
+    "name": "Kishanpura",
+    "name:hi": "किशनपुरा",
+    "place": "village",
+    "postal_code": "324002"
+  }
+},
+{
+  "type": "node",
+  "id": 8196141497,
+  "lat": 25.2296342,
+  "lon": 75.9953069,
+  "tags": {
+    "addr:postcode": "325201",
+    "name": "Manasgaon",
+    "name:hi": "मानसगॉंव",
+    "place": "village",
+    "postal_code": "325201"
+  }
+},
+{
+  "type": "node",
+  "id": 8196141498,
+  "lat": 25.2150073,
+  "lon": 75.9716821,
+  "tags": {
+    "name": "Pipalda Shekhran",
+    "name:hi": "पीपल्दा शेखान",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 8196141499,
+  "lat": 25.2193848,
+  "lon": 75.9810805,
+  "tags": {
+    "addr:postcode": "325201",
+    "name": "Ramrajpura",
+    "name:hi": "रामराजपुरा",
+    "place": "village",
+    "postal_code": "325201"
+  }
+},
+{
+  "type": "node",
+  "id": 8196141500,
+  "lat": 25.2292071,
+  "lon": 75.9814238,
+  "tags": {
+    "name": "Notana",
+    "name:hi": "नोटाना",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 8196141501,
+  "lat": 25.2485194,
+  "lon": 75.9708667,
+  "tags": {
+    "name": "Deolimachhiyan",
+    "name:hi": "देवली माच्छियान",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 8196141502,
+  "lat": 25.2455888,
+  "lon": 75.9826898,
+  "tags": {
+    "name": "Soonagar",
+    "name:hi": "सूनगर",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 8196141503,
+  "lat": 25.2693615,
+  "lon": 75.9626055,
+  "tags": {
+    "name": "Lakheri Khurd",
+    "name:hi": "लाखेरी खुर्द",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 8196141504,
+  "lat": 25.3083387,
+  "lon": 75.9638071,
+  "tags": {
+    "name": "Indrapuriya",
+    "name:hi": "इन्द्रपुरिया",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 8196141505,
+  "lat": 25.3005791,
+  "lon": 75.9867239,
+  "tags": {
+    "name": "Madhorajpura",
+    "name:hi": "माधोराज",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 8202675629,
+  "lat": 25.1901657,
+  "lon": 75.9851575,
+  "tags": {
+    "name": "Tather",
+    "name:hi": "ताथेड़",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 8202675630,
+  "lat": 25.1347757,
+  "lon": 75.9282517,
+  "tags": {
+    "addr:postcode": "325001",
+    "name": "Ganeshpura",
+    "name:hi": "गनेशपुरा",
+    "place": "hamlet",
+    "postal_code": "325001"
+  }
+},
+{
+  "type": "node",
+  "id": 8202675631,
+  "lat": 25.1371650,
+  "lon": 75.9295606,
+  "tags": {
+    "addr:postcode": "325001",
+    "name": "Dhakerkheri",
+    "place": "village",
+    "postal_code": "325001"
+  }
+},
+{
+  "type": "node",
+  "id": 8202675632,
+  "lat": 25.1204191,
+  "lon": 75.9172439,
+  "tags": {
+    "name": "Ummedganj",
+    "name:hi": "उम्‍मेदपुरा",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 8202675633,
+  "lat": 25.1538116,
+  "lon": 75.9322214,
+  "tags": {
+    "name": "Cherinda",
+    "name:hi": "चडीन्दा",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 8202675634,
+  "lat": 25.1444105,
+  "lon": 75.9555673,
+  "tags": {
+    "name": "Kherali",
+    "name:hi": "खेराली",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 8202675635,
+  "lat": 25.0939357,
+  "lon": 75.9617257,
+  "tags": {
+    "name": "Ramnagar",
+    "name:hi": "रामनगर",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 8202675636,
+  "lat": 25.0857252,
+  "lon": 75.9639251,
+  "tags": {
+    "name": "Jampura",
+    "name:hi": "जामपुरा",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 8202675637,
+  "lat": 25.0645990,
+  "lon": 75.9676480,
+  "tags": {
+    "addr:postcode": "325001",
+    "name": "Dhani",
+    "name:hi": "ढांणी",
+    "place": "village",
+    "postal_code": "325001"
+  }
+},
+{
+  "type": "node",
+  "id": 8202675638,
+  "lat": 25.0741714,
+  "lon": 75.9682703,
+  "tags": {
+    "addr:postcode": "325001",
+    "name": "Mawasa",
+    "name:hi": "मवासा",
+    "place": "village",
+    "postal_code": "325001"
+  }
+},
+{
+  "type": "node",
+  "id": 8202675639,
+  "lat": 25.0906224,
+  "lon": 75.9488511,
+  "tags": {
+    "name": "Prahlapura",
+    "name:hi": "प्रहलादपुरा",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 8202675640,
+  "lat": 25.0688848,
+  "lon": 75.8679771,
+  "tags": {
+    "name": "Baori Khera",
+    "name:hi": "बावडीखेडा",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 8202675644,
+  "lat": 25.0233176,
+  "lon": 75.9888053,
+  "tags": {
+    "name": "Sakarpura",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 8202675645,
+  "lat": 25.0378605,
+  "lon": 75.9949636,
+  "tags": {
+    "name": "Chhipanheri",
+    "name:hi": "छिपनहेडी",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 8202675646,
+  "lat": 25.0514297,
+  "lon": 75.9821748,
+  "tags": {
+    "name": "Barodiya",
+    "name:hi": "बडोदिया",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 8204977933,
+  "lat": 25.0226176,
+  "lon": 75.6971311,
+  "tags": {
+    "name": "Borabas",
+    "name:hi": "बोराबास",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 8204977934,
+  "lat": 25.0543650,
+  "lon": 75.7283520,
+  "tags": {
+    "name": "Rath Kankra",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 8204977935,
+  "lat": 25.0785249,
+  "lon": 75.8442878,
+  "tags": {
+    "name": "Lakhava",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 8204977936,
+  "lat": 25.0381715,
+  "lon": 75.8303189,
+  "tags": {
+    "name": "Ranpur",
+    "name:hi": "रानपुर",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 8204977937,
+  "lat": 25.0478140,
+  "lon": 75.7781982,
+  "tags": {
+    "name": "Banda",
+    "name:hi": "बाण्डा",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 8204977938,
+  "lat": 25.0369662,
+  "lon": 75.7868671,
+  "tags": {
+    "name": "Dhampura",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 8204977939,
+  "lat": 25.1573465,
+  "lon": 75.6812525,
+  "tags": {
+    "name": "Devda",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 8204977940,
+  "lat": 25.1637751,
+  "lon": 75.6615972,
+  "tags": {
+    "name": "Shivpura",
+    "name:hi": "शिवपुरा",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 8204977941,
+  "lat": 25.1246156,
+  "lon": 75.6701374,
+  "tags": {
+    "name": "Khadipur",
+    "name:hi": "खडीपुर",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 8323724630,
+  "lat": 25.1829618,
+  "lon": 75.6877756,
+  "tags": {
+    "name": "Jaloti",
+    "name:hi": "जलौदी",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 8323724631,
+  "lat": 25.2346614,
+  "lon": 75.6640219,
+  "tags": {
+    "name": "Marari",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 8323724632,
+  "lat": 25.2409307,
+  "lon": 75.6601810,
+  "tags": {
+    "name": "Pfemnagar",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 8323724633,
+  "lat": 25.2476654,
+  "lon": 75.6693649,
+  "tags": {
+    "name": "Bhawanipura",
+    "name:hi": "भवानीपुरा",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 8323724634,
+  "lat": 25.2534294,
+  "lon": 75.6603097,
+  "tags": {
+    "name": "Laxmi Pura",
+    "name:hi": "लक्ष्मीपुरा",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 8323724650,
+  "lat": 25.2495868,
+  "lon": 75.7237708,
+  "tags": {
+    "addr:postcode": "323616",
+    "name": "Banjaron Ka Jhanpura",
+    "place": "hamlet",
+    "postal_code": "323616"
+  }
+},
+{
+  "type": "node",
+  "id": 8323724651,
+  "lat": 25.2495092,
+  "lon": 75.7348537,
+  "tags": {
+    "addr:postcode": "323616",
+    "name": "Kethooda",
+    "name:hi": "केथूदा",
+    "place": "village",
+    "postal_code": "323616"
+  }
+},
+{
+  "type": "node",
+  "id": 8323724652,
+  "lat": 25.2627056,
+  "lon": 75.7119369,
+  "tags": {
+    "name": "Gagos",
+    "name:hi": "गागोस",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 8323724653,
+  "lat": 25.2626280,
+  "lon": 75.7173013,
+  "tags": {
+    "name": "Jal Ki Jhonpariyan",
+    "name:hi": "(जाल की झो",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 8323724654,
+  "lat": 25.2804797,
+  "lon": 75.7114005,
+  "tags": {
+    "addr:postcode": "323021",
+    "name": "Alfanagar",
+    "name:hi": "अल्फानगर",
+    "place": "hamlet",
+    "postal_code": "323021"
+  }
+},
+{
+  "type": "node",
+  "id": 8323724655,
+  "lat": 25.3175719,
+  "lon": 75.7264423,
+  "tags": {
+    "addr:postcode": "323021",
+    "name": "Aktasa",
+    "name:hi": "अकतासा",
+    "place": "village",
+    "postal_code": "323021"
+  }
+},
+{
+  "type": "node",
+  "id": 10134777287,
+  "lat": 25.3362106,
+  "lon": 75.8295250,
+  "tags": {
+    "name": "Shambhupura",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 10135228137,
+  "lat": 25.2987362,
+  "lon": 75.7896781,
+  "tags": {
+    "name": "Bakshpura",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 10135228138,
+  "lat": 25.2657522,
+  "lon": 75.7787990,
+  "tags": {
+    "name": "Bhopatpur",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 10135228139,
+  "lat": 25.2570002,
+  "lon": 75.7732630,
+  "tags": {
+    "name": "Govindpur Bawari",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 10135228140,
+  "lat": 25.2201419,
+  "lon": 75.7220542,
+  "tags": {
+    "name": "Manpuriya",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 10135228141,
+  "lat": 25.2099501,
+  "lon": 75.7008648,
+  "tags": {
+    "name": "Pili ki Khan",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 10135228142,
+  "lat": 25.2118138,
+  "lon": 75.6791496,
+  "tags": {
+    "name": "Devariya",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 10135228143,
+  "lat": 25.2001651,
+  "lon": 75.7319999,
+  "tags": {
+    "name": "Rampuriya Tulsi",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 10135228144,
+  "lat": 25.2335745,
+  "lon": 75.7507324,
+  "tags": {
+    "name": "Tulsi",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 10135228145,
+  "lat": 25.2686435,
+  "lon": 75.7406688,
+  "tags": {
+    "name": "Naya Bardha",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 10135228148,
+  "lat": 25.2780155,
+  "lon": 75.6762314,
+  "tags": {
+    "name": "Bharta Baori",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 10135228149,
+  "lat": 25.2974946,
+  "lon": 75.6984830,
+  "tags": {
+    "name": "Seeta Pura",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 10135228150,
+  "lat": 25.2831524,
+  "lon": 75.9620637,
+  "tags": {
+    "name": "Keshonagar",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 10135228151,
+  "lat": 25.2844960,
+  "lon": 75.9182846,
+  "tags": {
+    "name": "Patolia",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 10135228152,
+  "lat": 25.2807319,
+  "lon": 75.8682346,
+  "tags": {
+    "name": "Bhawanipura",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 10135228153,
+  "lat": 25.3184447,
+  "lon": 75.9208274,
+  "tags": {
+    "name": "Ishwarnagar",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 10136115319,
+  "lat": 25.0805169,
+  "lon": 75.9971952,
+  "tags": {
+    "name": "Ranipura",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 10136115320,
+  "lat": 25.0919633,
+  "lon": 75.9870726,
+  "tags": {
+    "name": "Abhaipur",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 10136115321,
+  "lat": 25.1039672,
+  "lon": 75.9803885,
+  "tags": {
+    "name": "Ladpura",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 10136115325,
+  "lat": 25.1598228,
+  "lon": 75.9884298,
+  "tags": {
+    "addr:postcode": "325204",
+    "name": "Arnia",
+    "place": "village",
+    "postal_code": "325204"
+  }
+},
+{
+  "type": "node",
+  "id": 10136115329,
+  "lat": 25.1593858,
+  "lon": 75.6615436,
+  "tags": {
+    "name": "Negari ka Jhonpra",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 10136115330,
+  "lat": 25.1660862,
+  "lon": 75.6711030,
+  "tags": {
+    "name": "Sheopuriya",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 10137320259,
+  "lat": 25.1036515,
+  "lon": 75.9606421,
+  "tags": {
+    "name": "Nagpura",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 10137320260,
+  "lat": 25.1149597,
+  "lon": 75.9585392,
+  "tags": {
+    "addr:postcode": "325001",
+    "name": "Bhimpura",
+    "place": "village",
+    "postal_code": "325001"
+  }
+},
+{
+  "type": "node",
+  "id": 10137320261,
+  "lat": 25.0556285,
+  "lon": 75.8683848,
+  "tags": {
+    "name": "Khera Jagpura",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 10137320262,
+  "lat": 25.0221898,
+  "lon": 75.8668291,
+  "tags": {
+    "name": "Kalam ka Kuan",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 10137320264,
+  "lat": 25.0455006,
+  "lon": 75.7196081,
+  "tags": {
+    "name": "Balinda",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 10137320265,
+  "lat": 25.0382299,
+  "lon": 75.6728518,
+  "tags": {
+    "name": "Jawaharsagar Colony",
+    "place": "village"
+  }
+}
+
+  ]
+}

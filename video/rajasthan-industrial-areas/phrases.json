@@ -1,0 +1,327 @@
+[
+ {
+  "s": 0.0,
+  "e": 4.37,
+  "t": "Rajasthan mein RIICO ke 30 se bhi zyada naye industrial areas aa rahe hain. Dekhte hain kaun-kaun se.",
+  "parts": [
+   {
+    "s": 0.0,
+    "e": 2.71,
+    "t": "Rajasthan mein RIICO ke 30 se bhi zyada naye industrial areas aa rahe hain."
+   },
+   {
+    "s": 2.71,
+    "e": 4.37,
+    "t": "Dekhte hain kaun-kaun se."
+   }
+  ]
+ },
+ {
+  "s": 4.47,
+  "e": 8.86,
+  "t": "Sabse upar, Bhiwadi mein Salarpur, Honda, Hero aur Maruti ke paas.",
+  "parts": [
+   {
+    "s": 4.47,
+    "e": 6.9,
+    "t": "Sabse upar, Bhiwadi mein Salarpur,",
+    "src": 5.06
+   },
+   {
+    "s": 7.0,
+    "e": 8.86,
+    "t": "Honda, Hero aur Maruti ke paas.",
+    "src": 7.49
+   }
+  ]
+ },
+ {
+  "s": 8.96,
+  "e": 11.6,
+  "t": "Bikaner mein Gajner, ceramic industry ke liye.",
+  "parts": [
+   {
+    "s": 8.96,
+    "e": 10.13,
+    "t": "Bikaner mein Gajner,",
+    "src": 9.69
+   },
+   {
+    "s": 10.23,
+    "e": 11.6,
+    "t": "ceramic industry ke liye.",
+    "src": 11.14
+   }
+  ]
+ },
+ {
+  "s": 11.7,
+  "e": 14.48,
+  "t": "Sikar mein Ganeshwar. Yeh sabse zyada demand mein hai.",
+  "parts": [
+   {
+    "s": 11.7,
+    "e": 12.83,
+    "t": "Sikar mein Ganeshwar.",
+    "src": 12.9
+   },
+   {
+    "s": 12.93,
+    "e": 14.48,
+    "t": "Yeh sabse zyada demand mein hai.",
+    "src": 14.39
+   }
+  ]
+ },
+ {
+  "s": 14.58,
+  "e": 18.08,
+  "t": "Alwar mein Rundh Sonkhari, demand mein doosre number par.",
+  "parts": [
+   {
+    "s": 14.58,
+    "e": 16.65,
+    "t": "Alwar mein Rundh Sonkhari,",
+    "src": 16.2
+   },
+   {
+    "s": 16.75,
+    "e": 18.08,
+    "t": "demand mein doosre number par.",
+    "src": 18.77
+   }
+  ]
+ },
+ {
+  "s": 18.18,
+  "e": 33.58,
+  "t": "Jaipur mein Bichoon, Phulera freight corridor ke paas. Kunjbiharipura, Bagru ke paas, auto aur heavy engineering ke liye. Phagi mein Devnagar, jo abhi ban raha hai. Tonk Road par naya Fintech Park, airport ke bilkul paas. Aur Hukkan, Jaipur-Kota highway par, demand mein teesre number par.",
+  "parts": [
+   {
+    "s": 18.18,
+    "e": 19.33,
+    "t": "Jaipur mein Bichoon,",
+    "src": 20.11
+   },
+   {
+    "s": 19.43,
+    "e": 21.16,
+    "t": "Phulera freight corridor ke paas.",
+    "src": 21.68
+   },
+   {
+    "s": 21.26,
+    "e": 23.03,
+    "t": "Kunjbiharipura, Bagru ke paas, auto",
+    "src": 23.97
+   },
+   {
+    "s": 23.13,
+    "e": 24.8,
+    "t": "aur heavy engineering ke liye.",
+    "src": 25.92
+   },
+   {
+    "s": 24.9,
+    "e": 26.09,
+    "t": "Phagi mein Devnagar,",
+    "src": 28.16
+   },
+   {
+    "s": 26.19,
+    "e": 27.14,
+    "t": "jo abhi ban raha hai.",
+    "src": 29.66
+   },
+   {
+    "s": 27.24,
+    "e": 28.93,
+    "t": "Tonk Road par naya Fintech Park,",
+    "src": 30.69
+   },
+   {
+    "s": 29.03,
+    "e": 30.38,
+    "t": "airport ke bilkul paas.",
+    "src": 32.59
+   },
+   {
+    "s": 30.48,
+    "e": 31.13,
+    "t": "Aur Hukkan,",
+    "src": 34.27
+   },
+   {
+    "s": 31.23,
+    "e": 33.58,
+    "t": "Jaipur-Kota highway par, demand mein teesre number par.",
+    "src": 35.25
+   }
+  ]
+ },
+ {
+  "s": 33.68,
+  "e": 37.45,
+  "t": "Tonk mein Chosla, Diggi ke paas, jahan plot allotment chal raha hai.",
+  "parts": [
+   {
+    "s": 33.68,
+    "e": 34.84,
+    "t": "Tonk mein Chosla,",
+    "src": 37.61
+   },
+   {
+    "s": 34.94,
+    "e": 37.45,
+    "t": "Diggi ke paas, jahan plot allotment chal raha hai.",
+    "src": 38.8
+   }
+  ]
+ },
+ {
+  "s": 37.55,
+  "e": 40.3,
+  "t": "Jodhpur mein Boranada Extension aur Medical Device Park.",
+  "parts": [
+   {
+    "s": 37.55,
+    "e": 40.3,
+    "t": "Jodhpur mein Boranada Extension aur Medical Device Park.",
+    "src": 41.4
+   }
+  ]
+ },
+ {
+  "s": 40.4,
+  "e": 43.8,
+  "t": "Bhilwara mein Rupaheli Textile Park, jahan allotment shuru ho chuka hai.",
+  "parts": [
+   {
+    "s": 40.4,
+    "e": 42.19,
+    "t": "Bhilwara mein Rupaheli Textile Park,",
+    "src": 44.24
+   },
+   {
+    "s": 42.29,
+    "e": 43.8,
+    "t": "jahan allotment shuru ho chuka hai.",
+    "src": 46.32
+   }
+  ]
+ },
+ {
+  "s": 43.9,
+  "e": 47.5,
+  "t": "Balotra mein refinery ke paas Petro Zone, aur Borawas-Kalawa.",
+  "parts": [
+   {
+    "s": 43.9,
+    "e": 46.23,
+    "t": "Balotra mein refinery ke paas Petro Zone,",
+    "src": 48.04
+   },
+   {
+    "s": 46.33,
+    "e": 47.5,
+    "t": "aur Borawas-Kalawa.",
+    "src": 52.37
+   }
+  ]
+ },
+ {
+  "s": 47.6,
+  "e": 50.61,
+  "t": "Chittorgarh mein Soniyana, glass aur ceramic ke liye.",
+  "parts": [
+   {
+    "s": 47.6,
+    "e": 49.25,
+    "t": "Chittorgarh mein Soniyana,",
+    "src": 53.68
+   },
+   {
+    "s": 49.35,
+    "e": 50.61,
+    "t": "glass aur ceramic ke liye.",
+    "src": 55.54
+   }
+  ]
+ },
+ {
+  "s": 50.71,
+  "e": 52.96,
+  "t": "Aur sabse neeche, Kota mein Gundi Fatehpur.",
+  "parts": [
+   {
+    "s": 50.71,
+    "e": 52.96,
+    "t": "Aur sabse neeche, Kota mein Gundi Fatehpur.",
+    "src": 56.83
+   }
+  ]
+ },
+ {
+  "s": 53.06,
+  "e": 58.3,
+  "t": "Real estate ka funda simple hai: jahan industry, wahan naukri, aur jahan naukri, wahan ghar aur plot ki demand.",
+  "parts": [
+   {
+    "s": 53.06,
+    "e": 54.55,
+    "t": "Real estate ka funda simple hai:",
+    "src": 59.32
+   },
+   {
+    "s": 54.65,
+    "e": 56.05,
+    "t": "jahan industry, wahan naukri,",
+    "src": 60.9
+   },
+   {
+    "s": 56.15,
+    "e": 58.3,
+    "t": "aur jahan naukri, wahan ghar aur plot ki demand.",
+    "src": 62.6
+   }
+  ]
+ },
+ {
+  "s": 58.4,
+  "e": 63.95,
+  "t": "Agar aap bhi industry ya warehouse banwana chahte hain, to contact karein Empire Tech Global. Best quality, best price.",
+  "parts": [
+   {
+    "s": 58.4,
+    "e": 62.55,
+    "t": "Agar aap bhi industry ya warehouse banwana chahte hain, to contact karein Empire Tech Global.",
+    "src": 65.27
+   },
+   {
+    "s": 62.65,
+    "e": 63.95,
+    "t": "Best quality, best price.",
+    "src": 69.73
+   }
+  ]
+ },
+ {
+  "s": 64.05,
+  "e": 66.76,
+  "t": "Aapke zile mein kaunsa industrial area aa raha hai? Comment kariye.",
+  "parts": [
+   {
+    "s": 64.05,
+    "e": 65.93,
+    "t": "Aapke zile mein kaunsa industrial area aa raha hai?",
+    "src": 71.03
+   },
+   {
+    "s": 66.03,
+    "e": 66.76,
+    "t": "Comment kariye.",
+    "src": 73.1
+   }
+  ]
+ }
+]

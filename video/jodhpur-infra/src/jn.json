@@ -1,0 +1,169 @@
+{
+  "version": 0.6,
+  "generator": "Overpass API 0.7.62.4 2390de5a",
+  "osm3s": {
+    "timestamp_osm_base": "2026-11-29T15:43:36Z",
+    "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+  },
+  "elements": [
+
+{
+  "type": "node",
+  "id": 11095492531,
+  "lat": 26.1713093,
+  "lon": 72.4868072,
+  "tags": {
+    "highway": "motorway_junction"
+  }
+},
+{
+  "type": "node",
+  "id": 11095492562,
+  "lat": 26.1612192,
+  "lon": 72.4776296,
+  "tags": {
+    "highway": "motorway_junction"
+  }
+},
+{
+  "type": "node",
+  "id": 11096258459,
+  "lat": 26.2846190,
+  "lon": 72.5807622,
+  "tags": {
+    "highway": "motorway_junction"
+  }
+},
+{
+  "type": "node",
+  "id": 11096258469,
+  "lat": 26.2911480,
+  "lon": 72.5835847,
+  "tags": {
+    "highway": "motorway_junction"
+  }
+},
+{
+  "type": "node",
+  "id": 11096404696,
+  "lat": 26.3006715,
+  "lon": 72.5868802,
+  "tags": {
+    "highway": "motorway_junction"
+  }
+},
+{
+  "type": "node",
+  "id": 11098879757,
+  "lat": 26.5343064,
+  "lon": 72.7061305,
+  "tags": {
+    "highway": "motorway_junction"
+  }
+},
+{
+  "type": "node",
+  "id": 11098879797,
+  "lat": 26.5415827,
+  "lon": 72.7104513,
+  "tags": {
+    "highway": "motorway_junction"
+  }
+},
+{
+  "type": "node",
+  "id": 11098879798,
+  "lat": 26.5416166,
+  "lon": 72.7102898,
+  "tags": {
+    "highway": "motorway_junction"
+  }
+},
+{
+  "type": "node",
+  "id": 11101071125,
+  "lat": 27.1681887,
+  "lon": 73.0133188,
+  "tags": {
+    "highway": "motorway_junction",
+    "name": "Sri Lachhamannagar"
+  }
+},
+{
+  "type": "node",
+  "id": 11101071131,
+  "lat": 27.1573728,
+  "lon": 73.0074031,
+  "tags": {
+    "highway": "motorway_junction",
+    "name": "Sri Lachhamannagar"
+  }
+},
+{
+  "type": "node",
+  "id": 11101178633,
+  "lat": 26.7884046,
+  "lon": 72.8226572,
+  "tags": {
+    "highway": "motorway_junction"
+  }
+},
+{
+  "type": "node",
+  "id": 11101178642,
+  "lat": 26.7946825,
+  "lon": 72.8258165,
+  "tags": {
+    "highway": "motorway_junction"
+  }
+},
+{
+  "type": "node",
+  "id": 11130706205,
+  "lat": 25.9792452,
+  "lon": 72.4088890,
+  "tags": {
+    "highway": "motorway_junction",
+    "name": "Patau"
+  }
+},
+{
+  "type": "node",
+  "id": 11130706216,
+  "lat": 25.9771034,
+  "lon": 72.4089860,
+  "tags": {
+    "highway": "motorway_junction",
+    "name": "Patau"
+  }
+},
+{
+  "type": "node",
+  "id": 13108540055,
+  "lat": 26.5462712,
+  "lon": 72.7121269,
+  "tags": {
+    "highway": "motorway_junction"
+  }
+},
+{
+  "type": "node",
+  "id": 13108540097,
+  "lat": 26.3022409,
+  "lon": 72.5878713,
+  "tags": {
+    "highway": "motorway_junction"
+  }
+},
+{
+  "type": "node",
+  "id": 13108627138,
+  "lat": 26.9473450,
+  "lon": 72.9041190,
+  "tags": {
+    "highway": "motorway_junction"
+  }
+}
+
+  ]
+}
