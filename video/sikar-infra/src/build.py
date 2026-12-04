@@ -388,6 +388,7 @@ def tnp(k, img, t1, t2, side="r", top=320, pos="center"):
 tnp("rg", "ringas.jpg", wt(3, "Ringas") + .2, wt(3, "shehar") - .1, "r", 1130)
 tnp("kt", "khatu_temple.jpg", S(4) + .3, S(5) - .1, "r", 960)
 tnp("gw", "ganeshwar.jpg", wt(5, "Ganeshwar") + .2, S(6) - .1, "l", 960)
+tnp("co", "coaching.jpg", S(6) + .1, S(7) - .1, "l", 1080, "center 40%")
 tnp("pp", "piprali.jpg", S(6) + .4, S(7) - .1, "r", 1080, "center 35%")
 tnp("ct", "clock_tower.jpg", S(8) + .2, wt(8, "Log") - .1, "r", 1000, "center 30%")
 tnp("hs", "hostel.jpg", wt(8, "coaching") - .2, wt(8, "Khatu") - .4, "r", 1000)
