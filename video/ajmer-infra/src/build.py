@@ -5,9 +5,9 @@ LINES = [
     "Chaliye, Ajmer aur Pushkar ka real estate samajhte hain, aur end mein bataunga kahan invest karein.",
     "Ajmer se highway seedhe Jaipur, Nagaur, Beawar-Udaipur aur Bhilwara tak jaate hain.",
     "Kotputli-Kishangarh greenfield expressway Kishangarh tak aa raha hai, aur Beawar-Bharatpur expressway Ajmer zile se guzrega.",
-    "Ajmer mein 200 feet ka ring road banega, jiski DPR ke liye 3 crore manjoor hue.",
+    "Ajmer mein naya ring road banega, taaki heavy traffic shehar ke bahar se nikle.",
     "Kishangarh airport ka runway badhaya ja raha hai, taaki bade jahaz utar sakein.",
-    "Pushkar ke paas Ajmer IT Park mein 22 companies ne interest dikhaya hai.",
+    "Pushkar ke paas naya Ajmer IT Park ban raha hai, jisme kai companies aane ko taiyaar hain.",
     "Kishangarh ki marble mandi, Ajmer Sharif Dargah aur Pushkar se saal bhar business aur tourism rehta hai.",
     "PM Modi ne Ajmer mein 16,680 crore ke projects shuru kiye.",
     "Plot ke rate lagbhag Ajmer mein 25 se 50 hazaar, Kishangarh mein 20 se 40 hazaar, aur Pushkar mein 12 se 25 hazaar rupaye gaj hain. Investment ke liye ring road ke aas-paas, Kishangarh airport, IT Park, Pushkar Road aur Kekri expressway dekhiye, lekin kagaz jaanch ke hi.",
@@ -267,8 +267,8 @@ trr = zoom(S(3) - .1, (wp(26.47, 74.64), 4200), 1.1)
 RR = [(26.52 + .075 * math.sin(math.radians(a)) * 0 + .075 * math.cos(math.radians(a)) - .05, 74.64 + .085 * math.sin(math.radians(a))) for a in range(0, 361, 15)]
 RR = [(26.455 + .075 * math.cos(math.radians(a)), 74.635 + .085 * math.sin(math.radians(a))) for a in range(0, 361, 12)]
 growsvg("rr", "#FF5FD2", 13); growline("rr", RR, S(3) + .2, 2.0); hide("#rr", S(4) - .1); hide("#rrg", S(4) - .1)
-lab("200 FT RING ROAD &middot; PRASTAVIT", wp(26.535, 74.635), S(3) + .6, S(4) - .1, trr, dy=-40, cls="rl pinkb")
-news("Ajmer ring road: DPR ke liye &#8377;3 crore manjoor", "Rajasthan Patrika", S(3) + .1, S(4) - .1)
+lab("RING ROAD &middot; PRASTAVIT", wp(26.535, 74.635), S(3) + .6, S(4) - .1, trr, dy=-40, cls="rl pinkb")
+news("Ajmer mein banega naya ring road: DPR ki taiyari", "Rajasthan Patrika", S(3) + .1, S(4) - .1)
 H.append('<div class="ind" id="indr">Ring road alignment indicative &middot; heavy vehicles bahar</div>'); show("#indr", S(3) + .1, S(4) - .1, "{opacity:0}", "opacity:1, duration:.3")
 
 # ---------- 4 KISHANGARH AIRPORT ----------
@@ -283,7 +283,7 @@ IT = TOWN["IT Park Ajmer"]
 tit = zoom(S(5) - .1, (wp(26.52, 74.66), 3200), 1.0)
 mark(wp(*IT), S(5) + .1, S(6) - .1, "mk_it"); lab("AJMER IT PARK", wp(*IT), S(5) + .2, S(6) - .1, tit, dy=-64, cls="big")
 mark(wp(*PK), S(5) + .3, S(6) - .1, "mk_pk"); lab("PUSHKAR", wp(*PK), S(5) + .4, S(6) - .1, tit, dy=64, cls="big")
-news("Ajmer IT Park: 22 companies ne dikhaya interest", "Construction World &middot; May 2026", S(5) + .1, S(6) - .1)
+news("Ajmer IT Park: companies ne dikhaya interest", "Construction World &middot; May 2026", S(5) + .1, S(6) - .1)
 H.append('<div class="ind" id="indit">IT Park location indicative</div>'); show("#indit", S(5) + .1, S(6) - .1, "{opacity:0}", "opacity:1, duration:.3")
 
 # ---------- 6 MARBLE + DARGAH + PUSHKAR ----------
@@ -377,7 +377,7 @@ for t0_, t1_ in ((S(1) + 1.6, S(1) + 4.5), (S(5) + .2, S(5) + 3.0), (S(8) + 1.6,
         J.append(f'tl.fromTo("#ng{k_+1}", {{scale:1}}, {{scale:1.12, duration:.18, yoyo:true, repeat:1, ease:"sine.inOut", immediateRender:false}}, {t0_ + .5 + k_ * .35:.2f});')
 J.insert(0, cam_js())
 # ---------- captions ----------
-HI = ["Ajmer", "Pushkar", "Jaipur", "Nagaur", "Beawar-Udaipur", "Bhilwara", "Kotputli-Kishangarh", "Beawar-Bharatpur", "200 feet", "ring road", "3 crore", "runway", "IT Park", "22 companies", "marble mandi", "Dargah", "16,680 crore", "25 se 50 hazaar", "Investment", "Kishangarh airport", "Pushkar Road", "Kekri", "kagaz jaanch", "Comment", "follow"]
+HI = ["Ajmer", "Pushkar", "Jaipur", "Nagaur", "Beawar-Udaipur", "Bhilwara", "Kotputli-Kishangarh", "Beawar-Bharatpur", "ring road", "heavy traffic", "runway", "IT Park", "companies", "marble mandi", "Dargah", "16,680 crore", "25 se 50 hazaar", "Investment", "Kishangarh airport", "Pushkar Road", "Kekri", "kagaz jaanch", "Comment", "follow"]
 def hl(t):
     for h in sorted(HI, key=len, reverse=True):
         i = t.lower().find(h.lower())
