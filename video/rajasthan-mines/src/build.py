@@ -241,6 +241,11 @@ def zila(dist, t, until, icon, mineral, img, use, dy=0):
     i = f"zc{DN[0]}"; DN[0] += 1
     im = f'<div class="ph" style="background-image:url(assets/img/{img})"></div>' if img.endswith(".jpg") else f'<div class="ph ic">{img}</div>'
     tg = '<i class="aitag">AI</i>' if img == "m_ree.jpg" else ''
+    USE = {"m_ree.jpg": "u_ev.jpg", "m_copper.jpg": "u_wires.jpg", "m_chhittar.jpg": "u_umaid.jpg"}
+    if img in USE:
+        im = im[:-6] + f'<div class="ph2" id="{i}u" style="background-image:url(assets/img/{USE[img]})"></div></div>'
+        J.append(f'tl.fromTo("#{i}u", {{opacity:0}}, {{opacity:1, duration:.35, immediateRender:false}}, {min(t + 1.0, until - .6):.2f});')
+        J.append(f'tl.to("#{i} .aitag", {{opacity:0, duration:.2}}, {min(t + 1.0, until - .6):.2f});')
     H.append(f'<div class="zcard" id="{i}">{im}{tg}<div class="tx"><small>{dist.upper()} ZILA</small><b>{icon} {mineral}</b><span>{use}</span></div></div>')
     show("#" + i, t, until, "{opacity:0, y:-30}", 'opacity:1, y:0, duration:.35, ease:"power3.out"')
     for m_, (mn, mp) in enumerate(MINES.get(dist, [])):
@@ -434,7 +439,8 @@ CSS = """@font-face{font-family:Anton;src:url(assets/fonts/anton.woff2)}@font-fa
 .ml.mlab{padding:6px 14px;border-radius:6px;background:#FF3246;color:#fff;font:900 28px Mont;letter-spacing:.03em;box-shadow:0 6px 18px rgba(0,0,0,.6)}
 .ml.dname{font:400 96px/1 Anton;color:#fff;letter-spacing:.03em;-webkit-text-stroke:3px rgba(6,10,18,.7);paint-order:stroke fill;text-shadow:0 0 30px rgba(255,212,0,.7),0 6px 20px rgba(0,0,0,.8)}
 .zcard{position:absolute;left:40px;right:40px;top:250px;opacity:0;z-index:20;display:flex;gap:18px;align-items:center;padding:14px;border-radius:12px;border:2px solid #C9A24A;background:linear-gradient(135deg,rgba(14,12,9,.94),rgba(30,24,14,.94));box-shadow:0 16px 40px rgba(0,0,0,.6)}
-.zcard .ph{flex:0 0 470px;height:300px;border-radius:8px;background-size:cover;background-position:center}.zcard .ph.ic{display:flex;align-items:center;justify-content:center;font-size:110px;background:#141b2b}
+.zcard .ph{position:relative;flex:0 0 470px;height:300px;border-radius:8px;background-size:cover;background-position:center}.zcard .ph.ic{display:flex;align-items:center;justify-content:center;font-size:110px;background:#141b2b}
+.zcard .ph2{position:absolute;inset:0;border-radius:8px;background-size:cover;background-position:center;opacity:0}
 .zcard .aitag{position:absolute;left:22px;top:22px;padding:2px 8px;border-radius:4px;background:rgba(0,0,0,.75);font:700 15px Mont;color:#fff;font-style:normal}
 .zcard .tx{flex:1;text-align:left}.zcard small{display:block;font:900 22px Mont;letter-spacing:.2em;color:#F3E6C8}.zcard b{display:block;margin-top:6px;font:400 54px/1.02 Anton;background:linear-gradient(180deg,#F7E3A8,#C9A24A);-webkit-background-clip:text;color:transparent}.zcard span{display:block;margin-top:8px;font:900 26px/1.2 Mont;color:#fff}
 .znm{position:absolute;opacity:0;translate:-50% -50%;z-index:12;text-align:center;white-space:nowrap}.znm b{display:block;padding:6px 16px;border-radius:6px;background:#fff;color:#06101c;font:400 46px/1 Anton;box-shadow:0 8px 20px rgba(0,0,0,.6)}.znm i{display:inline-block;margin-top:6px;padding:4px 12px;border-radius:20px;background:#FFC42E;color:#111;font:900 24px Mont;font-style:normal}
