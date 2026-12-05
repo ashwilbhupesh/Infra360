@@ -253,7 +253,7 @@ def zila(dist, t, until, icon, mineral, img, use, dy=0):
     USE = {"m_ree.jpg": "u_ev.jpg", "m_copper.jpg": "u_wires.jpg", "m_chhittar.jpg": "u_umaid.jpg"}
     if img in USE:
         im = im[:-6] + f'<div class="ph2" id="{i}u" style="background-image:url(assets/img/{USE[img]})"></div></div>'
-        J.append(f'tl.fromTo("#{i}u", {{opacity:0}}, {{opacity:1, duration:.35, immediateRender:false}}, {min(t + 1.0, until - .6):.2f});')
+        J.append(f'tl.fromTo("#{i}u", {{opacity:0}}, {{opacity:1, duration:.35, immediateRender:false}}, {t + max(.6, min(1.0, (until - t) * .4)):.2f});')
         J.append(f'tl.to("#{i} .aitag", {{opacity:0, duration:.2}}, {min(t + 1.0, until - .6):.2f});')
     H.append(f'<div class="zcard" id="{i}">{im}{tg}<div class="tx"><small>{" + ".join(d.upper() for d in dl)} ZILA</small><b>{icon} {mineral}</b><span>{use}</span></div></div>')
     show("#" + i, t, until, "{opacity:0, y:-30}", 'opacity:1, y:0, duration:.35, ease:"power3.out"')
@@ -278,7 +278,7 @@ L_ = [("Nagaur", 1, "Nagaur", "&#128142;", "MAKRANA MARBLE", "m_taj.jpg", "TAJ M
       ("Bharatpur", 8, "Bansi", "&#128725;", "GULABI PATHAR", "m_bansi.jpg", "AYODHYA RAM MANDIR", (0, -30)),
       ("Dholpur", 8, "Dholpur", "&#127963;", "LAAL PATHAR", "m_dholpur.jpg", "RASHTRAPATI BHAVAN", (-60, 45)),
       ("Jodhpur", 8, "chhittar", "&#127984;", "CHHITTAR PATHAR", "m_chhittar.jpg", "UMAID BHAWAN", (-30, 0)),
-      ("Kota", 8, "Kota", "&#129704;", "KOTA STONE", "&#129704;", "GHAR KA FARSH", (70, 30)),
+      ("Kota", 8, "Kota", "&#129704;", "KOTA STONE", "m_kotastone.jpg", "GHAR KA FARSH", (70, 30)),
       ("Ajmer", 8, "Kishangarh", "&#128142;", "KISHANGARH MARBLE", "m_kgmarble.jpg", "ASIA KI BADI MARBLE MANDI", (40, 0)),
       ("Jalore", 8, "Jalore", "&#129704;", "GRANITE", "m_granite2.jpg", "KITCHEN &middot; FLOORING", (-70, 0)),
       ("Jaisalmer", 8, "Jaisalmer", "&#127984;", "PEELA PATHAR", "m_sonar.jpg", "SONAR QILA", -55),
