@@ -2,7 +2,7 @@
 import json, math, os
 P = "proj"
 LINES = [
-    "Rajasthan ke har zile ke neeche chhupa hai ek khazana. Aapka zila kaunsa hai, dekhte hain.",
+    "Aaiye, Rajasthan ki khadaanein dekhte hain, kis zile ke neeche kaunsa khazana chhupa hai.",
     "Nagaur ke Makrana ka marble, jisse Taj Mahal bana.",
     "Barmer ka tel, jo aapki gaadi tak jaata hai.",
     "Udaipur aur Bhilwara ka zinc, duniya ki sabse badi zinc khadaanon mein se.",
@@ -180,7 +180,7 @@ FDX = float(open("rec/face_dur.txt").read()) if os.path.exists("rec/face_dur.txt
 ta = round(max(S(1) - .2, FDX + 1.0), 2)
 J.append(f'tl.set("#dimal", {{opacity:0}}, 0); tl.to("#dimal", {{opacity:1, duration:.5}}, {ta - .5:.2f}); tl.set("#rajl", {{opacity:0}}, 0);')
 J.append(f'tl.fromTo("#alw", {{opacity:0}}, {{opacity:1, duration:.4, immediateRender:false}}, {ta - .2:.2f});')
-H.append('<div id="title"><span>RAJASTHAN</span><b>ZILE KA KHAZANA</b></div><div id="grit"></div>')
+H.append('<div id="title"><span>RAJASTHAN</span><b>KI KHADAANEIN</b></div><div id="grit"></div>')
 J.append('tl.set("#teh", {opacity:0}, 0); tl.to("#teh", {opacity:1, duration:.4}, %s);' % (ta - .2))
 J.append('tl.set("#cred", {opacity:0}, 0); tl.to("#cred", {opacity:1, duration:.3}, %s);' % ta)
 J.append('tl.set("#dk", {opacity:.86}, 0); tl.set("#grit", {opacity:1}, 0); tl.fromTo("#rdb", {strokeDashoffset:1}, {strokeDashoffset:0, duration:1.2, ease:"power2.inOut"}, %.2f); tl.fromTo("#rdf", {fillOpacity:0}, {fillOpacity:.14, duration:.5}, %.2f); tl.fromTo("#rdg", {opacity:0}, {opacity:1, duration:.4}, %.2f);' % (max(0, FDX - .15), FDX + .8, FDX + .8))
