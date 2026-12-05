@@ -207,7 +207,8 @@ MC = [0]
 def mcard(img, name, use, t, until):
     i = f"mc{MC[0]}"; MC[0] += 1
     im = f'<div class="im" style="background-image:url(assets/img/{img})"></div>' if img.endswith(".jpg") else f'<div class="im ic">{img}</div>'
-    H.append(f'<div class="mcard" id="{i}">{im}<b>{name}</b><span>{use}</span></div>')
+    tg = '<i class="aitag">Prateekatmak chitra (AI)</i>' if img == 'm_ree.jpg' else ''
+    H.append(f'<div class="mcard" id="{i}">{im}{tg}<b>{name}</b><span>{use}</span></div>')
     show("#" + i, t, until, "{opacity:0, y:40, scale:.85}", 'opacity:1, y:0, scale:1, duration:.3, ease:"back.out(1.8)"')
 DN = [0]
 def zila(dist, t, until, icon, mineral, img, use, dy=0):
@@ -223,15 +224,15 @@ def zila(dist, t, until, icon, mineral, img, use, dy=0):
     sfx("pop", t, .25); sfx("click-soft", t + .2, .15)
 zoom(S(1) - .3, SV, .8)
 J.append('tl.set("#teh .th", {fill:"#FFD400"}, 0);')
-L_ = [("Nagaur", 1, "Nagaur", "&#128142;", "MAKRANA MARBLE", "m_marble.jpg", "TAJ MAHAL ISI SE BANA", -55),
+L_ = [("Nagaur", 1, "Nagaur", "&#128142;", "MAKRANA MARBLE", "m_taj.jpg", "TAJ MAHAL ISI SE BANA", -55),
       ("Barmer", 2, "Barmer", "&#128738;", "CRUDE OIL", "m_oil.jpg", "AAPKI GAADI KA TEL", (-120, 30)),
       ("Udaipur", 3, "Udaipur", "&#9881;", "ZINC", "m_zinc1.jpg", "DUNIYA KI BADI ZINC KHADAANEIN", (30, 10)),
       ("Bhilwara", 3, "Bhilwara", "&#9881;", "ZINC", "m_zinc2.jpg", "RAMPURA AGUCHA", (20, -10)),
       ("Jhunjhunu", 4, "Jhunjhunu", "&#9889;", "COPPER", "&#9889;", "GHAR KE BIJLI KE TAAR", 0),
-      ("Banswara", 5, "Banswara", "&#129689;", "SONA", "m_gold.jpg", "NAYE GOLD BLOCK", -10),
-      ("Balotra", 6, "Balotra", "&#128241;", "RARE EARTH", "m_rareearth.jpg", "PHONE &middot; EV MAGNET", (50, 15)),
+      ("Banswara", 5, "Banswara", "&#129689;", "SONA", "m_goldbar.jpg", "NAYE GOLD BLOCK", -10),
+      ("Balotra", 6, "Balotra", "&#128241;", "RARE EARTH", "m_ree.jpg", "PHONE &middot; EV MAGNET", (50, 15)),
       ("Hanumangarh", 7, "Hanumangarh", "&#127806;", "POTASH", "m_potash.jpg", "KHET KI KHAAD &middot; DESH KA 95%", 0),
-      ("Jalore", 8, "Jalore", "&#129704;", "GRANITE", "m_granite.jpg", "KITCHEN &middot; FLOORING", (-70, 0)),
+      ("Jalore", 8, "Jalore", "&#129704;", "GRANITE", "m_granite2.jpg", "KITCHEN &middot; FLOORING", (-70, 0)),
       ("Jaisalmer", 8, "Jaisalmer", "&#127984;", "PEELA PATHAR", "m_sonar.jpg", "SONAR QILA", -55),
       ("Chittorgarh", 8, "Chittorgarh", "&#129704;", "LIMESTONE", "m_limestone.jpg", "GHAR KA CEMENT", (70, -10))]
 for n_, (dist, ln, kw_, icon, mineral, img, use, dy) in enumerate(L_):
@@ -388,9 +389,10 @@ CSS = """@font-face{font-family:Anton;src:url(assets/fonts/anton.woff2)}@font-fa
 .ml.tg.lg{font-size:30px;padding:6px 14px}.ml.rl.green{background:#3CE65A}
 .uda{position:absolute;left:60px;right:60px;top:300px;opacity:0;z-index:16;padding:16px 26px;border-radius:12px;background:rgba(6,10,18,.94);border:2px solid #2F8CFF}.uda small{display:block;font:900 24px Mont;letter-spacing:.14em;color:#7FB6FF}.uda div{display:flex;align-items:baseline;gap:16px}.uda b{font:400 120px/1 Anton;color:#fff}.uda span{font:900 34px Mont;color:#fff;letter-spacing:.1em}.uda i{margin-left:auto;padding:6px 14px;border-radius:6px;background:#FFC42E;color:#111;font:900 28px Mont;font-style:normal}
 #cta{top:1215px!important}#cta b{font-size:52px!important;padding:14px!important}#cta span{margin-top:14px!important}#cta span{font-size:34px!important}#cta b{font-size:64px!important}#rate b{font-size:118px}
-#meter,.chap,#teaser{display:none!important}#cta{top:1215px!important}#cta b{font-size:52px!important;padding:14px!important}#cta span{margin-top:14px!important}.mcard .im{height:230px!important}.mcard .im.ic{font:900 130px Anton!important;color:#FFC42E}#neon{font-size:200px!important}
+#meter,.chap,#teaser,#nudge{display:none!important}#cta{top:1215px!important}#cta b{font-size:52px!important;padding:14px!important}#cta span{margin-top:14px!important}.mcard .im{height:230px!important}.mcard .im.ic{font:900 130px Anton!important;color:#FFC42E}#neon{font-size:200px!important}
 .znm{position:absolute;opacity:0;translate:-50% -50%;z-index:12;text-align:center;white-space:nowrap}.znm b{display:block;padding:6px 16px;border-radius:6px;background:#fff;color:#06101c;font:400 46px/1 Anton;box-shadow:0 8px 20px rgba(0,0,0,.6)}.znm i{display:inline-block;margin-top:6px;padding:4px 12px;border-radius:20px;background:#FFC42E;color:#111;font:900 24px Mont;font-style:normal}
 .mcard{position:absolute;left:0;right:0;margin:0 auto;top:1040px;width:620px;opacity:0;z-index:19;padding:10px 10px 14px;border-radius:16px;background:rgba(6,10,18,.95);border:3px solid #FFC42E;box-shadow:0 18px 44px rgba(0,0,0,.65);text-align:center}.mcard .im{height:230px;border-radius:10px;background-size:cover;background-position:center}.mcard .im.ic{display:flex;align-items:center;justify-content:center;font-size:150px;background:#141b2b}.mcard b{display:block;margin-top:8px;font:400 56px/1 Anton;color:#FFC42E}.mcard span{display:block;margin-top:6px;font:900 28px Mont;color:#fff;letter-spacing:.04em}
+.mcard .aitag{position:absolute;right:20px;top:20px;padding:3px 10px;border-radius:4px;background:rgba(0,0,0,.75);font:700 16px Mont;color:#fff;font-style:normal}
 .mchip{position:absolute;left:0;right:0;margin:0 auto;width:max-content;top:1180px;opacity:0;z-index:20;padding:12px 30px;border-radius:40px;color:#06101c;font:900 40px Mont;letter-spacing:.06em;box-shadow:0 0 30px rgba(255,255,255,.35)}
 .steps{position:absolute;left:60px;right:60px;top:330px;opacity:0;z-index:16;padding:20px 26px;border-radius:12px;background:rgba(6,10,18,.95);border:2px solid #FFC42E}.steps b{display:block;font:400 64px/1 Anton;color:#FFC42E;margin-bottom:10px}.steps div{opacity:0;display:flex;align-items:center;gap:16px;padding:10px 0;font:900 32px Mont;color:#fff;border-bottom:1px solid rgba(255,255,255,.12)}.steps div i{display:inline-flex;align-items:center;justify-content:center;width:52px;height:52px;border-radius:50%;background:#3FE0FF;color:#06101c;font:900 30px Mont;font-style:normal}.steps small{display:block;opacity:0;margin-top:12px;font:800 28px Mont;color:#3CE65A}
 .flow{position:absolute;left:40px;right:40px;top:330px;opacity:0;z-index:16;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px;padding:16px;border-radius:12px;background:rgba(6,10,18,.94);border:2px solid #FFC42E}.flow span{opacity:0;padding:8px 14px;border-radius:8px;background:#FFC42E;color:#111;font:900 28px Mont}.flow i{font:900 30px Mont;color:#fff;font-style:normal}
