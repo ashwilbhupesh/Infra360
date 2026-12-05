@@ -254,9 +254,9 @@ lab("KOTPUTLI &uarr;", wp(27.55, 75.65), tkk + .1, S(3) - .1, te, dy=0, cls="big
 lab("KISHANGARH", wp(*KG), tkk + KKD * .9, S(3) - .1, te, dy=-70, cls="big")
 BB = [(26.10, 74.32), (26.00, 74.70), (25.97, 75.15), (26.02, 75.48), (26.25, 75.95), (26.55, 76.50)]
 growsvg("bb", "#FF5FD2", 13); tbb = wt(2, "Beawar") - .1
-growline("bb", BB, tbb, max(1.2, E(2) - tbb - .2)); hide("#bb", S(3) - .1); hide("#bbg", S(3) - .1)
+growline("bb", BB, tbb, max(1.2, E(2) - tbb - .2)); hide("#bb", S(3) + .6); hide("#bbg", S(3) + .6)
 lab("BEAWAR", wp(26.10, 74.32), tbb + .1, S(3) - .1, te, dy=60, cls="big"); lab("KEKRI", wp(25.97, 75.15), tbb + .8, S(3) - .1, te, dy=60, cls="tg lg")
-lab("BHARATPUR &rarr;", wp(26.45, 76.30), E(2) - .3, S(3) - .1, te, dy=0, cls="big")
+lab("BHARATPUR &rarr;", wp(26.45, 76.15), tbb + .9, S(3) + .6, te, dy=0, cls="big")
 news("Kotputli&ndash;Kishangarh greenfield expressway", "Rajasthan Patrika", tkk + .3, wt(2, "Beawar") - .2)
 news("Beawar&ndash;Bharatpur expressway: 342 km &middot; DPR manjoor", "Construction World &middot; Patrika", wt(2, "Beawar"), S(3) - .1)
 H.append('<div class="ind" id="indx">Alignment indicative</div>'); show("#indx", tkk, S(3) - .1, "{opacity:0}", "opacity:1, duration:.3")
