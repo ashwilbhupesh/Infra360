@@ -270,7 +270,7 @@ L_ = [("Nagaur", 1, "Nagaur", "&#128142;", "MAKRANA MARBLE", "m_taj.jpg", "TAJ M
       ("Dholpur", 8, "Dholpur", "&#127963;", "LAAL PATHAR", "m_dholpur.jpg", "RASHTRAPATI BHAVAN", (-60, 45)),
       ("Jodhpur", 8, "chhittar", "&#127984;", "CHHITTAR PATHAR", "m_chhittar.jpg", "UMAID BHAWAN", (-30, 0)),
       ("Kota", 8, "Kota", "&#129704;", "KOTA STONE", "&#129704;", "GHAR KA FARSH", (70, 30)),
-      ("Ajmer", 8, "Kishangarh", "&#128142;", "KISHANGARH MARBLE", "&#128142;", "ASIA KI BADI MARBLE MANDI", (40, 0)),
+      ("Ajmer", 8, "Kishangarh", "&#128142;", "KISHANGARH MARBLE", "m_kgmarble.jpg", "ASIA KI BADI MARBLE MANDI", (40, 0)),
       ("Jalore", 8, "Jalore", "&#129704;", "GRANITE", "m_granite2.jpg", "KITCHEN &middot; FLOORING", (-70, 0)),
       ("Jaisalmer", 8, "Jaisalmer", "&#127984;", "PEELA PATHAR", "m_sonar.jpg", "SONAR QILA", -55),
       ("Chittorgarh", 8, "Chittorgarh", "&#129704;", "LIMESTONE", "m_limestone.jpg", "GHAR KA CEMENT", (70, -10))]
