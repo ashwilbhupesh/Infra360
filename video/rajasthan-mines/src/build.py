@@ -10,7 +10,7 @@ LINES = [
     "Banswara mein sona.",
     "Balotra ka rare earth, jo aapke phone aur EV mein lagta hai.",
     "Hanumangarh ka potash, desh ki khaad.",
-    "Jalore ka granite, Jaisalmer ka peela pathar, aur Chittorgarh ka limestone, aapke ghar ka cement.",
+    "Aur pathar? Bharatpur ke Bansi Paharpur ka gulabi pathar, jisse Ayodhya ka Ram Mandir bana. Dholpur ka laal pathar, Rashtrapati Bhavan mein. Jodhpur ka chhittar, Umaid Bhawan mein. Kota stone, Kishangarh ka marble, Jalore ka granite, Jaisalmer ka peela pathar, aur Chittorgarh ka limestone, aapke ghar ka cement.",
     "Aapke zile mein kaunsa khazana hai? Comment karo, aur ye map save kar lo.",
 ]
 VOICE = os.path.exists("rec/phrases.json")
@@ -120,6 +120,7 @@ def cam_js():
 
 # ---------- helpers ----------
 def show(sel, t, until=None, f="{opacity:0, scale:.7}", to="opacity:1, scale:1, duration:.3, ease:\"back.out(2)\""):
+    if until is not None and until < t + .55: until = t + .55
     J.append(f'tl.fromTo("{sel}", {f}, {{{to}, immediateRender:false}}, {t:.2f});')
     if until is not None: J.append(f'tl.to("{sel}", {{opacity:0, duration:.35, ease:"power1.inOut"}}, {until - .35:.2f});')
 NL = [0]
@@ -215,6 +216,8 @@ def dbbox(d):
     pts = [q for r in TEH[d]["rings"] for q in r]; la = [q[0] for q in pts]; lo = [q[1] for q in pts]
     return min(la), max(la), min(lo), max(lo)
 MINES = {"Nagaur": [("MAKRANA", (27.04, 74.72))],
+ "Bharatpur": [("BANSI PAHARPUR", (26.98, 77.25))], "Dholpur": [("BARI &middot; SANDSTONE", (26.65, 77.62))],
+ "Jodhpur": [("CHHITTAR QUARRIES", (26.33, 72.98))], "Kota": [("RAMGANJ MANDI", (24.65, 75.94))], "Ajmer": [("KISHANGARH MARBLE MANDI", (26.57, 74.87))],
  "Barmer": [("MANGALA OIL FIELD", (25.98, 71.40)), ("BHAGYAM", (26.15, 71.33))],
  "Udaipur": [("ZAWAR MINES", (24.35, 73.72)), ("RAJPURA DARIBA", (24.95, 74.13))],
  "Bhilwara": [("RAMPURA AGUCHA", (25.83, 74.73))],
@@ -254,10 +257,15 @@ L_ = [("Nagaur", 1, "Nagaur", "&#128142;", "MAKRANA MARBLE", "m_taj.jpg", "TAJ M
       ("Barmer", 2, "Barmer", "&#128738;", "CRUDE OIL", "m_oil.jpg", "AAPKI GAADI KA TEL", (-120, 30)),
       ("Udaipur", 3, "Udaipur", "&#9881;", "ZINC", "m_zinc1.jpg", "DUNIYA KI BADI ZINC KHADAANEIN", (30, 10)),
       ("Bhilwara", 3, "zinc", "&#9881;", "ZINC", "m_zinc2.jpg", "RAMPURA AGUCHA", (20, -10)),
-      ("Jhunjhunu", 4, "Jhunjhunu", "&#9889;", "COPPER", "&#9889;", "GHAR KE BIJLI KE TAAR", 0),
+      ("Jhunjhunu", 4, "Jhunjhunu", "&#9889;", "COPPER", "m_copper.jpg", "GHAR KE BIJLI KE TAAR", 0),
       ("Banswara", 5, "Banswara", "&#129689;", "SONA", "m_goldbar.jpg", "NAYE GOLD BLOCK", -10),
       ("Balotra", 6, "Balotra", "&#128241;", "RARE EARTH", "m_ree.jpg", "PHONE &middot; EV MAGNET", (50, 15)),
       ("Hanumangarh", 7, "Hanumangarh", "&#127806;", "POTASH", "m_potash.jpg", "KHET KI KHAAD &middot; DESH KA 95%", 0),
+      ("Bharatpur", 8, "Bansi", "&#128725;", "GULABI PATHAR", "&#128725;", "AYODHYA RAM MANDIR", (0, -30)),
+      ("Dholpur", 8, "Dholpur", "&#127963;", "LAAL PATHAR", "&#127963;", "RASHTRAPATI BHAVAN", (-60, 45)),
+      ("Jodhpur", 8, "chhittar", "&#127984;", "CHHITTAR PATHAR", "&#127984;", "UMAID BHAWAN", (-30, 0)),
+      ("Kota", 8, "Kota", "&#129704;", "KOTA STONE", "&#129704;", "GHAR KA FARSH", (70, 30)),
+      ("Ajmer", 8, "Kishangarh", "&#128142;", "KISHANGARH MARBLE", "&#128142;", "ASIA KI BADI MARBLE MANDI", (40, 0)),
       ("Jalore", 8, "Jalore", "&#129704;", "GRANITE", "m_granite2.jpg", "KITCHEN &middot; FLOORING", (-70, 0)),
       ("Jaisalmer", 8, "Jaisalmer", "&#127984;", "PEELA PATHAR", "m_sonar.jpg", "SONAR QILA", -55),
       ("Chittorgarh", 8, "Chittorgarh", "&#129704;", "LIMESTONE", "m_limestone.jpg", "GHAR KA CEMENT", (70, -10))]
@@ -333,7 +341,7 @@ for t0_, t1_ in ((S(1) + 1.6, S(1) + 4.5), (S(5) + .2, S(5) + 3.0), (S(8) + 1.6,
         J.append(f'tl.fromTo("#ng{k_+1}", {{scale:1}}, {{scale:1.12, duration:.18, yoyo:true, repeat:1, ease:"sine.inOut", immediateRender:false}}, {t0_ + .5 + k_ * .35:.2f});')
 J.insert(0, cam_js())
 # ---------- captions ----------
-HI = ["khazana", "Nagaur", "Makrana", "Taj Mahal", "Barmer", "tel", "Udaipur", "Bhilwara", "zinc", "Jhunjhunu", "Khetri", "copper", "Banswara", "sona", "Balotra", "rare earth", "phone aur EV", "Hanumangarh", "potash", "khaad", "Jalore", "granite", "Jaisalmer", "peela pathar", "Chittorgarh", "limestone", "cement", "Comment", "save"]
+HI = ["khazana", "Nagaur", "Makrana", "Taj Mahal", "Barmer", "tel", "Udaipur", "Bhilwara", "zinc", "Jhunjhunu", "Khetri", "copper", "Banswara", "sona", "Balotra", "rare earth", "phone aur EV", "Hanumangarh", "potash", "khaad", "Bansi Paharpur", "Ram Mandir", "Dholpur", "Rashtrapati Bhavan", "Jodhpur", "chhittar", "Umaid Bhawan", "Kota stone", "Kishangarh", "Jalore", "granite", "Jaisalmer", "peela pathar", "Chittorgarh", "limestone", "cement", "Comment", "save"]
 def hl(t):
     for h in sorted(HI, key=len, reverse=True):
         i = t.lower().find(h.lower())
