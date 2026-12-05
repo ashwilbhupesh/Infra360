@@ -214,19 +214,38 @@ DN = [0]
 def dbbox(d):
     pts = [q for r in TEH[d]["rings"] for q in r]; la = [q[0] for q in pts]; lo = [q[1] for q in pts]
     return min(la), max(la), min(lo), max(lo)
+MINES = {"Nagaur": [("MAKRANA", (27.04, 74.72))],
+ "Barmer": [("MANGALA OIL FIELD", (25.98, 71.40)), ("BHAGYAM", (26.15, 71.33))],
+ "Udaipur": [("ZAWAR MINES", (24.35, 73.72)), ("RAJPURA DARIBA", (24.95, 74.13))],
+ "Bhilwara": [("RAMPURA AGUCHA", (25.83, 74.73))],
+ "Jhunjhunu": [("KHETRI", (28.00, 75.78)), ("KOLIHAN", (27.96, 75.82))],
+ "Banswara": [("BHUKIA&ndash;JAGPURA", (23.58, 74.47)), ("KANKARIYA", (23.70, 74.40))],
+ "Balotra": [("SIWANA &middot; BHATI KHEDA", (25.65, 72.42))],
+ "Hanumangarh": [("JORKIAN&ndash;SATIPURA", (29.25, 74.55))],
+ "Jalore": [("JALORE GRANITE QUARRIES", (25.37, 72.60))],
+ "Jaisalmer": [("JAISALMER STONE QUARRIES", (26.85, 70.80))],
+ "Chittorgarh": [("NIMBAHERA &middot; KARUNDA", (24.62, 74.69)), ("CHANDERIA", (24.87, 74.66))]}
 FIN = []
 def zila(dist, t, until, icon, mineral, img, use, dy=0):
     la0, la1, lo0, lo1 = dbbox(dist); k = dist.replace(" ", "_")
+    for _, (ml, mo) in MINES.get(dist, []): la0, la1, lo0, lo1 = min(la0, ml), max(la1, ml), min(lo0, mo), max(lo1, mo)
     cx, cy = wp((la0 + la1) / 2, (lo0 + lo1) / 2); x0, y0 = wp(la1, lo0); x1, y1 = wp(la0, lo1)
     w = max((x1 - x0) * 1.45, (y1 - y0) * 1.45 * 1080 / 1920 * 1.9, 9000)
-    zoom(t - .45, ((cx, cy + w * .16), w), .55)
+    zoom(t - .45, ((cx, cy - w * .12), w * 1.1), .55)
     J.append(f'tl.fromTo("#th_{k}", {{fillOpacity:0}}, {{fillOpacity:.5, duration:.35, immediateRender:false}}, {t:.2f}); tl.to("#th_{k}", {{fillOpacity:.18, duration:.4}}, {until - .2:.2f});')
-    lab(dist.upper(), wp(*TEH[dist]["c"]), t + .05, until, t + .2, dy=0, cls="dname")
+    mlist = MINES.get(dist, [])
+    lab(dist.upper(), wp(*TEH[dist]["c"]), t + .05, (min(t + .45, until - .8) + .25) if mlist and min(t + .45, until - .8) >= t else until, t + .2, dy=-40, cls="dname")
     i = f"zc{DN[0]}"; DN[0] += 1
     im = f'<div class="ph" style="background-image:url(assets/img/{img})"></div>' if img.endswith(".jpg") else f'<div class="ph ic">{img}</div>'
     tg = '<i class="aitag">AI</i>' if img == "m_ree.jpg" else ''
     H.append(f'<div class="zcard" id="{i}">{im}{tg}<div class="tx"><small>{dist.upper()} ZILA</small><b>{icon} {mineral}</b><span>{use}</span></div></div>')
     show("#" + i, t, until, "{opacity:0, y:-30}", 'opacity:1, y:0, duration:.35, ease:"power3.out"')
+    for m_, (mn, mp) in enumerate(MINES.get(dist, [])):
+        q = wp(*mp); tm = min(t + .45 + m_ * .3, until - .8); kk = f"mm{DN[0]}_{m_}"
+        if tm < t: continue
+        SVG.append(f'<g id="{kk}" style="opacity:0"><circle cx="{q[0]:.0f}" cy="{q[1]:.0f}" r="{w / 34:.0f}" style="fill:#FF3246;fill-opacity:.25;stroke:#FF3246;stroke-width:6;vector-effect:non-scaling-stroke;filter:drop-shadow(0 0 12px #FF3246)"/><circle cx="{q[0]:.0f}" cy="{q[1]:.0f}" r="{w / 110:.0f}" style="fill:#fff;stroke:#FF3246;stroke-width:4;vector-effect:non-scaling-stroke"/></g>')
+        J.append(f'tl.fromTo("#{kk}", {{opacity:0, scale:.3, transformOrigin:"50% 50%", transformBox:"fill-box"}}, {{opacity:1, scale:1, duration:.35, ease:"back.out(2.5)", immediateRender:false}}, {tm:.2f}); tl.to("#{kk}", {{opacity:0, duration:.3}}, {until - .3:.2f});')
+        lab("&#9935; " + mn, q, tm + .05, until, t + .2, dy=(70 if m_ % 2 == 0 else -70), cls="mlab"); sfx("click-soft", tm, .18)
     FIN.append((dist, icon, mineral, dy))
     sfx("whoosh-short", t - .4, .2); sfx("pop", t, .22)
 def mcard(*a, **k): pass
@@ -234,7 +253,7 @@ J.append('tl.set("#teh .th", {fill:"#FFD400"}, 0);')
 L_ = [("Nagaur", 1, "Nagaur", "&#128142;", "MAKRANA MARBLE", "m_taj.jpg", "TAJ MAHAL ISI SE BANA", -55),
       ("Barmer", 2, "Barmer", "&#128738;", "CRUDE OIL", "m_oil.jpg", "AAPKI GAADI KA TEL", (-120, 30)),
       ("Udaipur", 3, "Udaipur", "&#9881;", "ZINC", "m_zinc1.jpg", "DUNIYA KI BADI ZINC KHADAANEIN", (30, 10)),
-      ("Bhilwara", 3, "Bhilwara", "&#9881;", "ZINC", "m_zinc2.jpg", "RAMPURA AGUCHA", (20, -10)),
+      ("Bhilwara", 3, "zinc", "&#9881;", "ZINC", "m_zinc2.jpg", "RAMPURA AGUCHA", (20, -10)),
       ("Jhunjhunu", 4, "Jhunjhunu", "&#9889;", "COPPER", "&#9889;", "GHAR KE BIJLI KE TAAR", 0),
       ("Banswara", 5, "Banswara", "&#129689;", "SONA", "m_goldbar.jpg", "NAYE GOLD BLOCK", -10),
       ("Balotra", 6, "Balotra", "&#128241;", "RARE EARTH", "m_ree.jpg", "PHONE &middot; EV MAGNET", (50, 15)),
@@ -404,11 +423,12 @@ CSS = """@font-face{font-family:Anton;src:url(assets/fonts/anton.woff2)}@font-fa
 .uda{position:absolute;left:60px;right:60px;top:300px;opacity:0;z-index:16;padding:16px 26px;border-radius:12px;background:rgba(6,10,18,.94);border:2px solid #2F8CFF}.uda small{display:block;font:900 24px Mont;letter-spacing:.14em;color:#7FB6FF}.uda div{display:flex;align-items:baseline;gap:16px}.uda b{font:400 120px/1 Anton;color:#fff}.uda span{font:900 34px Mont;color:#fff;letter-spacing:.1em}.uda i{margin-left:auto;padding:6px 14px;border-radius:6px;background:#FFC42E;color:#111;font:900 28px Mont;font-style:normal}
 #cta{top:1215px!important}#cta b{font-size:52px!important;padding:14px!important}#cta span{margin-top:14px!important}#cta span{font-size:34px!important}#cta b{font-size:64px!important}#rate b{font-size:118px}
 #meter,.chap,#teaser,#nudge{display:none!important}#cta{top:1215px!important}#cta b{font-size:52px!important;padding:14px!important}#cta span{margin-top:14px!important}.mcard .im{height:230px!important}.mcard .im.ic{font:900 130px Anton!important;color:#FFC42E}#neon{font-size:200px!important}
-.ml.dname{font:400 120px/1 Anton;color:#fff;letter-spacing:.03em;-webkit-text-stroke:3px rgba(6,10,18,.7);paint-order:stroke fill;text-shadow:0 0 30px rgba(255,212,0,.7),0 6px 20px rgba(0,0,0,.8)}
+.ml.mlab{padding:6px 14px;border-radius:6px;background:#FF3246;color:#fff;font:900 28px Mont;letter-spacing:.03em;box-shadow:0 6px 18px rgba(0,0,0,.6)}
+.ml.dname{font:400 96px/1 Anton;color:#fff;letter-spacing:.03em;-webkit-text-stroke:3px rgba(6,10,18,.7);paint-order:stroke fill;text-shadow:0 0 30px rgba(255,212,0,.7),0 6px 20px rgba(0,0,0,.8)}
 .zcard{position:absolute;left:40px;right:40px;top:250px;opacity:0;z-index:20;display:flex;gap:18px;align-items:center;padding:14px;border-radius:12px;border:2px solid #C9A24A;background:linear-gradient(135deg,rgba(14,12,9,.94),rgba(30,24,14,.94));box-shadow:0 16px 40px rgba(0,0,0,.6)}
-.zcard .ph{flex:0 0 300px;height:200px;border-radius:8px;background-size:cover;background-position:center}.zcard .ph.ic{display:flex;align-items:center;justify-content:center;font-size:110px;background:#141b2b}
+.zcard .ph{flex:0 0 470px;height:300px;border-radius:8px;background-size:cover;background-position:center}.zcard .ph.ic{display:flex;align-items:center;justify-content:center;font-size:110px;background:#141b2b}
 .zcard .aitag{position:absolute;left:22px;top:22px;padding:2px 8px;border-radius:4px;background:rgba(0,0,0,.75);font:700 15px Mont;color:#fff;font-style:normal}
-.zcard .tx{flex:1;text-align:left}.zcard small{display:block;font:900 22px Mont;letter-spacing:.2em;color:#F3E6C8}.zcard b{display:block;margin-top:6px;font:400 60px/1.02 Anton;background:linear-gradient(180deg,#F7E3A8,#C9A24A);-webkit-background-clip:text;color:transparent}.zcard span{display:block;margin-top:8px;font:900 26px/1.2 Mont;color:#fff}
+.zcard .tx{flex:1;text-align:left}.zcard small{display:block;font:900 22px Mont;letter-spacing:.2em;color:#F3E6C8}.zcard b{display:block;margin-top:6px;font:400 54px/1.02 Anton;background:linear-gradient(180deg,#F7E3A8,#C9A24A);-webkit-background-clip:text;color:transparent}.zcard span{display:block;margin-top:8px;font:900 26px/1.2 Mont;color:#fff}
 .znm{position:absolute;opacity:0;translate:-50% -50%;z-index:12;text-align:center;white-space:nowrap}.znm b{display:block;padding:6px 16px;border-radius:6px;background:#fff;color:#06101c;font:400 46px/1 Anton;box-shadow:0 8px 20px rgba(0,0,0,.6)}.znm i{display:inline-block;margin-top:6px;padding:4px 12px;border-radius:20px;background:#FFC42E;color:#111;font:900 24px Mont;font-style:normal}
 .mcard{position:absolute;left:0;right:0;margin:0 auto;top:1040px;width:620px;opacity:0;z-index:19;padding:10px 10px 14px;border-radius:16px;background:rgba(6,10,18,.95);border:3px solid #FFC42E;box-shadow:0 18px 44px rgba(0,0,0,.65);text-align:center}.mcard .im{height:230px;border-radius:10px;background-size:cover;background-position:center}.mcard .im.ic{display:flex;align-items:center;justify-content:center;font-size:150px;background:#141b2b}.mcard b{display:block;margin-top:8px;font:400 56px/1 Anton;color:#FFC42E}.mcard span{display:block;margin-top:6px;font:900 28px Mont;color:#fff;letter-spacing:.04em}
 .mcard .aitag{position:absolute;right:20px;top:20px;padding:3px 10px;border-radius:4px;background:rgba(0,0,0,.75);font:700 16px Mont;color:#fff;font-style:normal}
