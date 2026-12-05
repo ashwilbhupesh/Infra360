@@ -2,16 +2,16 @@
 import json, math, os
 P = "proj"
 LINES = [
-    "Rajasthan ki zameen ke neeche chhupa hai khazana. Kahan nayi khadaanein aa rahi hain, aur unke paas kahan zameen leni chahiye, end mein bataunga.",
-    "Hanumangarh mein desh ki pehli potash khadaanein auction hui hain, aur desh ka 95 percent potash Rajasthan mein hai.",
-    "Bikaner ke Sridungargarh mein bhi potash ka bada bhandar mila hai.",
-    "Balotra ke Siwana mein rare earth mile hain, jo mobile, EV aur defence mein lagte hain, aur Rajasthan rare earth ka exploration licence dene wala desh ka pehla rajya bana.",
-    "Nagaur ke Degana mein tungsten aur lithium ka block hai.",
-    "Banswara aur Salumber mein sone ke naye block, aur Bhilwara mein copper aur gold ki khadaanein auction ho rahi hain.",
-    "Aur Khetri mein copper ka utpadan double ho raha hai.",
-    "Khadaan aati hai toh saath mein aate hain workers, engineers, transport, aur paas ke shehar mein ghar, dukaan aur kiraye ki demand.",
-    "Isliye khadaan ki zameen nahi, khadaan ke paas wala shehar dekhiye, jaise Hanumangarh, Balotra, Degana, Bhilwara aur Banswara, highway ke kinare. Mining lease wali zameen pe kabhi paisa mat lagaiye, aur kagaz jaanch ke hi.",
-    "Aapke zile mein kaunsa khazana hai? Comment karo, aur ye reel us dost ko bhejo jo zameen dekh raha hai.",
+    "Rajasthan mein khadaan khareedna chahte ho? Abhi kaunsi khadaanein auction pe hain aur bid kaise hoti hai, 1 minute mein samjho.",
+    "Pichhle saal Rajasthan ne 30 khadaanein auction ki, desh mein doosra number.",
+    "Nagaur aur Chittorgarh mein limestone ke block auction ho rahe hain, aur Karunda block JK Cement ne jeeta.",
+    "Hanumangarh mein desh ki pehli potash khadaanein auction hui.",
+    "Balotra ke Siwana mein rare earth, aur Banswara aur Salumber mein sone ke naye block aa rahe hain.",
+    "Centre ke naye critical mineral auction mein Rajasthan ke 3 block hain, bid 1 January tak.",
+    "Chhote investor ke liye bajri, masonry stone aur gypsum ke plot har zile mein nilaam hote hain.",
+    "Bid ke liye MSTC portal pe registration, tender document, aur bid security chahiye. Saare notice mines.rajasthan.gov.in pe milte hain.",
+    "Aur agar khadaan nahi, zameen leni hai, toh khadaan ke paas wala shehar dekho, mining lease wali zameen nahi.",
+    "Aapko kaunsa mineral pasand hai? Comment karo, aur follow karo.",
 ]
 VOICE = os.path.exists("rec/phrases.json")
 if VOICE: PH = json.load(open("rec/phrases.json"))
@@ -180,7 +180,7 @@ FDX = float(open("rec/face_dur.txt").read()) if os.path.exists("rec/face_dur.txt
 ta = round(max(S(1) - .2, FDX + 1.0), 2)
 J.append(f'tl.set("#dimal", {{opacity:0}}, 0); tl.to("#dimal", {{opacity:1, duration:.5}}, {ta - .5:.2f}); tl.set("#rajl", {{opacity:0}}, 0);')
 J.append(f'tl.fromTo("#alw", {{opacity:0}}, {{opacity:1, duration:.4, immediateRender:false}}, {ta - .2:.2f});')
-H.append('<div id="title"><span>RAJASTHAN</span><b>KA KHAZANA</b></div><div id="grit"></div>')
+H.append('<div id="title"><span>RAJASTHAN</span><b>KI KHADAANEIN</b></div><div id="grit"></div>')
 J.append('tl.set("#teh", {opacity:0}, 0); tl.to("#teh", {opacity:1, duration:.4}, %s);' % (ta - .2))
 J.append('tl.set("#cred", {opacity:0}, 0); tl.to("#cred", {opacity:1, duration:.3}, %s);' % ta)
 J.append('tl.set("#dk", {opacity:.86}, 0); tl.set("#grit", {opacity:1}, 0); tl.fromTo("#rdb", {strokeDashoffset:1}, {strokeDashoffset:0, duration:1.2, ease:"power2.inOut"}, %.2f); tl.fromTo("#rdf", {fillOpacity:0}, {fillOpacity:.14, duration:.5}, %.2f); tl.fromTo("#rdg", {opacity:0}, {opacity:1, duration:.4}, %.2f);' % (max(0, FDX - .15), FDX + .8, FDX + .8))
@@ -191,8 +191,8 @@ J.append(f'tl.set("#tnames", {{opacity:1}}, {ta - .3:.2f});')
 J.append(f'document.querySelectorAll(".tnm").forEach((e,i)=>{{ tl.fromTo(e, {{opacity:0}}, {{opacity:1, duration:.25, immediateRender:false}}, {ta - .3:.2f} + i*.1); }});')
 J.append(f'tl.fromTo(".th", {{fillOpacity:0}}, {{fillOpacity:.18, duration:.2, yoyo:true, repeat:1, stagger:.1, immediateRender:false}}, {ta - .3:.2f});')
 tr_ = ta + .3
-J.append(f'tl.set("#rail", {{opacity:1}}, {tr_:.2f}); tl.fromTo("#rail .rw", {{strokeDashoffset:1}}, {{strokeDashoffset:0, duration:.9, ease:"power1.inOut", immediateRender:false}}, {tr_:.2f}); tl.to("#rail .rw", {{strokeWidth:3, opacity:.6, duration:.4}}, {wt(1, "potash") - .2:.2f});')
-J.append(f'tl.to(".tnm", {{opacity:.55, duration:.3}}, {wt(1, "potash") - .2:.2f});')
+J.append(f'tl.set("#rail", {{opacity:1}}, {tr_:.2f}); tl.fromTo("#rail .rw", {{strokeDashoffset:1}}, {{strokeDashoffset:0, duration:.9, ease:"power1.inOut", immediateRender:false}}, {tr_:.2f}); tl.to("#rail .rw", {{strokeWidth:3, opacity:.6, duration:.4}}, {wt(1, "30") - .2:.2f});')
+J.append(f'tl.to(".tnm", {{opacity:.55, duration:.3}}, {wt(1, "30") - .2:.2f});')
 def shade(nm, t, until, op=.42):
     if nm not in TEH: return
     k = list(TEH).index(nm) + 1
@@ -210,86 +210,80 @@ def mine(k, p, t, until, name, sub, col, dy=-70, cls="big"):
     q = wp(*p)
     SVG.append(f'<g id="mn_{k}" style="opacity:0"><circle cx="{q[0]:.0f}" cy="{q[1]:.0f}" r="{9 * PXKM:.0f}" style="fill:{col};fill-opacity:.25;stroke:{col};stroke-width:7;vector-effect:non-scaling-stroke;filter:drop-shadow(0 0 14px {col})"/><circle cx="{q[0]:.0f}" cy="{q[1]:.0f}" r="{2.5 * PXKM:.0f}" style="fill:{col}"/></g>')
     J.append(f'tl.fromTo("#mn_{k}", {{opacity:0, scale:.3, transformOrigin:"50% 50%", transformBox:"fill-box"}}, {{opacity:1, scale:1, duration:.4, ease:"back.out(2)", immediateRender:false}}, {t:.2f}); tl.to("#mn_{k}", {{opacity:0, duration:.35}}, {until - .35:.2f});')
-    J.append(f'tl.to("#mn_{k} circle:first-child", {{attr:{{r:{12 * PXKM:.0f}}}, duration:.6, yoyo:true, repeat:3, ease:"sine.inOut"}}, {t + .4:.2f});')
     at = max([t + .5] + [c0 + cd for c0, cd, _, _ in CAMS if c0 <= t + .05])
     lab(name, q, t + .1, until, at, dy=dy, cls=cls); sfx("pop", t, .25)
     if sub: lab(sub, q, t + .35, until, at, dy=-dy * .85, cls="tg lg")
 T_ = TOWN
 SV = (wp(26.4, 73.9), 62000)
 
-# ---------- 1 HANUMANGARH POTASH ----------
-t1 = zoom(S(1) - .1, (wp(29.15, 74.40), 22000), 1.3)
-names(False, S(1))
-shade("Hanumangarh", S(1) + .2, S(2) + .2, .35)
-mine("pt", T_["Satipura"], wt(1, "potash") - .1, S(2) + .2, "HANUMANGARH &middot; POTASH", "Jorkian&ndash;Satipura &middot; Jhandawali", "#B57CFF")
-news("Desh ki pehli potash khadaan Rajasthan mein auction: Oil India, Hindustan Zinc", "PIB &middot; Ministry of Mines &middot; 2025&ndash;26", S(1) + .1, wt(1, "95") - .1)
-H.append('<div class="stat one" id="p95"><div><b><em id="p95n">0</em>%</b><span>DESH KA POTASH RAJASTHAN MEIN</span></div></div>')
-show("#p95", wt(1, "95") - .2, S(2) - .1, "{opacity:0, y:-20}", "opacity:1, y:0, duration:.35"); count("p95n", 0, 95, wt(1, "95") - .1, .8); sfx("ping", wt(1, "95") + .6, .25)
+# ---------- 1 RAJASTHAN = #2 IN INDIA ----------
+t1 = zoom(S(1) - .1, SV, 1.0)
+names(True, S(1))
+H.append('<div class="stat one" id="r30"><div><b><em id="r30n">0</em> KHADAANEIN</b><span>AUCTION &middot; FY 2025&ndash;26 &middot; DESH MEIN #2</span></div></div>')
+show("#r30", wt(1, "30") - .3, S(2) - .1, "{opacity:0, y:-20}", "opacity:1, y:0, duration:.35"); count("r30n", 0, 30, wt(1, "30") - .2, .8); sfx("ping", wt(1, "30") + .6, .25)
+news("FY 2025&ndash;26: desh mein record 200 mineral blocks auction &middot; Gujarat 32, Rajasthan 30", "Ministry of Mines &middot; Business Standard", S(1) + .1, wt(1, "30") - .4)
+names(False, S(2) - .2)
 
-# ---------- 2 BIKANER LAKHASAR ----------
-t2 = zoom(S(2) - .1, (wp(28.85, 74.10), 26000), 1.0)
-shade("Bikaner", S(2) + .1, S(3) - .1, .3)
-mine("lk", T_["Lakhasar"], wt(2, "Sridungargarh") - .1, S(3) - .1, "SRIDUNGARGARH &middot; POTASH", "Lakhasar block", "#B57CFF", dy=70)
+# ---------- 2 LIMESTONE: NAGAUR + CHITTORGARH ----------
+t2 = zoom(S(2) - .1, (wp(25.75, 74.30), 30000), 1.1)
+shade("Nagaur", wt(2, "Nagaur") - .1, S(3) - .1, .35); shade("Chittorgarh", wt(2, "Chittorgarh") - .1, S(3) - .1, .35)
+mine("ng", (27.00, 73.95), wt(2, "Nagaur"), S(3) - .1, "NAGAUR &middot; LIMESTONE", "", "#E8E8E8")
+mine("kr", T_["Karunda"], wt(2, "Karunda") - .1, S(3) - .1, "KARUNDA &middot; JK CEMENT", "Chittorgarh &middot; 36 ha", "#E8E8E8", dy=70)
+news("JK Cement: Karunda limestone block ka preferred bidder", "Company filing &middot; Apr 2026", wt(2, "Karunda") - .1, S(3) - .1)
 
-# ---------- 3 RARE EARTH: BALOTRA / SIWANA ----------
-t3 = zoom(S(3) - .1, (wp(25.85, 72.45), 16000), 1.3)
-shade("Balotra", S(3) + .2, S(4) - .1, .35)
-mine("re", T_["Siwana"], wt(3, "Siwana") - .1, S(4) - .1, "SIWANA &middot; RARE EARTH", "Bhati Kheda", "#3FF2FF")
-H.append('<div class="mp" id="ree">&#128241; MOBILE &middot; EV &middot; DEFENCE</div>'); show("#ree", wt(3, "mobile") - .2, S(4) - .1, "{opacity:0, scale:1.3}", 'opacity:1, scale:1, duration:.3, ease:"back.out(2)"')
-news("Rare earth exploration licence dene wala desh ka pehla rajya: Rajasthan", "Free Press Journal &middot; Jul 2026", wt(3, "pehla") - .3, S(4) - .1)
+# ---------- 3 POTASH ----------
+t3 = zoom(S(3) - .1, (wp(29.30, 74.45), 20000), 1.1)
+shade("Hanumangarh", S(3) + .1, S(4) - .1, .35)
+mine("pt", T_["Satipura"], wt(3, "potash") - .1, S(4) - .1, "HANUMANGARH &middot; POTASH", "Oil India &middot; Hindustan Zinc", "#B57CFF")
+news("Desh ki pehli potash khadaanein Rajasthan mein auction", "PIB &middot; Ministry of Mines", S(3) + .1, S(4) - .1)
 
-# ---------- 4 DEGANA TUNGSTEN-LITHIUM ----------
-t4 = zoom(S(4) - .1, (wp(26.85, 74.20), 14000), 1.1)
-shade("Nagaur", S(4) + .1, S(5) - .1, .3)
-mine("dg", T_["Degana"], wt(4, "Degana") - .1, S(5) - .1, "DEGANA &middot; TUNGSTEN + LITHIUM", "", "#FFC42E")
-H.append('<div class="ind" id="inddg">RAMB Degana block &middot; auction dobara hona baaki</div>'); show("#inddg", S(4) + .1, S(5) - .1, "{opacity:0}", "opacity:1, duration:.3")
+# ---------- 4 RARE EARTH + GOLD ----------
+t4 = zoom(S(4) - .1, (wp(24.90, 73.30), 34000), 1.1)
+shade("Balotra", wt(4, "Siwana") - .1, S(5) - .1, .3); shade("Banswara", wt(4, "Banswara") - .1, S(5) - .1, .3); shade("Salumber", wt(4, "Salumber") - .1, S(5) - .1, .3)
+mine("re", T_["Siwana"], wt(4, "Siwana") - .1, S(5) - .1, "SIWANA &middot; RARE EARTH", "", "#3FF2FF")
+mine("bw", T_["Kankariya"], wt(4, "Banswara") - .1, S(5) - .1, "BANSWARA &middot; GOLD", "", "#FFD400", dy=70)
+mine("sl", T_["Dagotha"], wt(4, "Salumber") - .1, S(5) - .1, "SALUMBER &middot; GOLD", "", "#FFD400", dy=-70)
 
-# ---------- 5 GOLD + COPPER: BANSWARA, SALUMBER, BHILWARA ----------
-t5 = zoom(S(5) - .1, (wp(24.55, 74.35), 26000), 1.3)
-for nm_ in ("Banswara", "Salumber", "Bhilwara"): shade(nm_, wt(5, nm_) - .1, S(6) - .1, .3)
-mine("bw", T_["Kankariya"], wt(5, "Banswara") - .1, S(6) - .1, "BANSWARA &middot; GOLD", "", "#FFD400", dy=70)
-mine("sl", T_["Dagotha"], wt(5, "Salumber") - .1, S(6) - .1, "SALUMBER &middot; GOLD", "", "#FFD400", dy=-70)
-mine("bh", T_["Shahpura"], wt(5, "Bhilwara") - .1, S(6) - .1, "BHILWARA &middot; COPPER + GOLD", "", "#FF8A1E", dy=-70)
-news("Banswara, Salumber mein sone ke naye block &middot; Bhilwara mein copper-gold auction", "Rajasthan Patrika &middot; Mines Dept", S(5) + .1, S(6) - .1)
+# ---------- 5 CENTRE'S 9TH TRANCHE ----------
+t5 = zoom(S(5) - .1, SV, 1.0)
+H.append('<div class="stat" id="t9" style="top:620px"><div><b>3</b><span>RAJASTHAN BLOCKS</span></div><div><b>1 JAN</b><span>2027 TAK BID</span></div></div>')
+show("#t9", wt(5, "3") - .2, S(6) - .1, "{opacity:0, y:-20}", "opacity:1, y:0, duration:.35"); sfx("ping", wt(5, "3"), .25)
+news("Critical mineral auction ka 9th tranche: 20 blocks, Rajasthan ke 3", "Ministry of Mines &middot; Nov 2026", S(5) + .1, S(6) - .1)
 
-# ---------- 6 KHETRI COPPER ----------
-t6 = zoom(S(6) - .1, (wp(28.00, 75.70), 12000), 1.1)
-shade("Jhunjhunu", S(6) + .1, S(7) - .1, .3)
-mine("kt", T_["Khetri"], wt(6, "Khetri") - .1, S(7) - .1, "KHETRI &middot; COPPER", "Utpadan double", "#FF8A1E")
+# ---------- 6 SMALL INVESTOR: MINOR MINERAL PLOTS ----------
+H.append('<div class="mp" id="mnr">&#9935; BAJRI &middot; MASONRY STONE &middot; GYPSUM PLOTS</div>'); show("#mnr", wt(6, "bajri") - .2, S(7) - .1, "{opacity:0, scale:1.3}", 'opacity:1, scale:1, duration:.3, ease:"back.out(2)"')
+H.append('<div class="mp" id="hzl" style="top:700px;background:#FFC42E">HAR ZILE MEIN NILAAMI</div>'); show("#hzl", wt(6, "zile") - .2, S(7) - .1, "{opacity:0, scale:1.3}", 'opacity:1, scale:1, duration:.3, ease:"back.out(2)"')
+J.append(f'tl.fromTo(".th", {{fillOpacity:0}}, {{fillOpacity:.22, duration:.2, yoyo:true, repeat:1, stagger:.05, immediateRender:false}}, {wt(6, "zile"):.2f});')
+names(True, wt(6, "zile")); names(False, S(7) - .2)
 
-# ---------- 7 IMPACT: why land around mines moves ----------
-t7 = zoom(S(7) - .1, SV, 1.3)
-names(True, S(7) + .2)
-for k_ in ("pt", "lk", "re", "dg", "bw", "sl", "bh", "kt"):
-    J.append(f'tl.to("#mn_{k_}", {{opacity:1, duration:.3}}, {S(7) + .3:.2f}); tl.to("#mn_{k_}", {{opacity:0, duration:.3}}, {S(8) + .2:.2f});')
-H.append('<div class="flow" id="flow"><span id="f0">&#9935; KHADAAN</span><i>&rarr;</i><span id="f1">&#128119; WORKERS</span><i>&rarr;</i><span id="f2">&#128666; TRANSPORT</span><i>&rarr;</i><span id="f3">&#127968; GHAR &middot; DUKAAN &middot; KIRAYA</span></div>')
-show("#flow", S(7) + .1, S(8) - .1, "{opacity:0, y:-20}", "opacity:1, y:0, duration:.3")
-for n_, kw_ in enumerate(("Khadaan", "workers", "transport", "ghar")): show(f"#f{n_}", wt(7, kw_) - .1, None, "{opacity:0, scale:.6}", 'opacity:1, scale:1, duration:.3, ease:"back.out(2)"'); sfx("click-soft", wt(7, kw_), .2)
+# ---------- 7 HOW TO BID ----------
+H.append('<div class="steps" id="stp"><b>BID KAISE KAREIN</b><div id="st0"><i>1</i>MSTC PORTAL PE REGISTRATION</div><div id="st1"><i>2</i>TENDER DOCUMENT KHAREEDO</div><div id="st2"><i>3</i>BID SECURITY JAMA KARO</div><div id="st3"><i>4</i>E-AUCTION MEIN BOLI</div><small>Notice: mines.rajasthan.gov.in</small></div>')
+show("#stp", S(7) + .05, S(8) - .1, "{opacity:0, y:-24}", "opacity:1, y:0, duration:.35")
+for n_, kw_ in enumerate(("MSTC", "tender", "bid security", "mines.rajasthan")): show(f"#st{n_}", wt(7, kw_) - .1, None, "{opacity:0, x:-40}", 'opacity:1, x:0, duration:.3, ease:"power3.out"'); sfx("click-soft", wt(7, kw_), .2)
+show("#stp small", wt(7, "mines.rajasthan") - .1, None, "{opacity:0}", "opacity:1, duration:.3")
 
-# ---------- 8 INVESTMENT ----------
+# ---------- 8 LAND NEAR MINES ----------
 tinv = zoom(S(8) - .1, SV, 1.0)
-J.append(f'tl.to(".tnm", {{opacity:.35, duration:.3}}, {S(8):.2f});')
-H.append('<div class="why inv" id="inv"><b>INVESTMENT: KHADAAN KE PAAS WALA SHEHAR</b><div class="r" id="iv0">&#10003; HANUMANGARH &middot; BALOTRA</div><div class="r" id="iv1">&#10003; DEGANA &middot; BHILWARA &middot; BANSWARA</div><div class="r" id="iv2">&#10003; HIGHWAY KE KINARE</div><div class="warn">&#9888; MINING LEASE ZAMEEN MEIN PAISA NAHI</div></div>')
-show("#inv", S(8) + .1, S(9) - .1, "{opacity:0, scale:1.2}", 'opacity:1, scale:1, duration:.3, ease:"back.out(2)"'); sfx("impact-bass-1", S(8) + .1, .25)
-for n_, kw_ in ((0, "Hanumangarh"), (1, "Degana"), (2, "highway")): show(f"#iv{n_}", wt(8, kw_) - .1, None, "{opacity:0, x:-40}", 'opacity:1, x:0, duration:.3')
-show("#inv .warn", wt(8, "lease") - .2, None, "{opacity:0, scale:1.3}", 'opacity:1, scale:1, duration:.3')
-INV = [('HANUMANGARH', T_["Hanumangarh"], ("Hanumangarh", 1), -60, 0), ('BALOTRA', T_["Balotra"], ("Balotra", 1), 60, 0), ('DEGANA', T_["Degana"], ("Degana", 1), -60, 0), ('BHILWARA', T_["Bhilwara"], ("Bhilwara", 1), 60, 0), ('BANSWARA', T_["Banswara"], ("Banswara", 1), -60, 0)]
-for n_, (nm_, pp_, kw_, dy_, dx_) in enumerate(INV):
-    tt_ = wt(8, *kw_); q_ = wp(*pp_)
+H.append('<div class="why inv" id="inv"><b>ZAMEEN LENI HAI? KHADAAN KE PAAS WALA SHEHAR</b><div class="warn">&#9888; MINING LEASE WALI ZAMEEN NAHI</div></div>')
+show("#inv", S(8) + .05, S(9) - .1, "{opacity:0, scale:1.2}", 'opacity:1, scale:1, duration:.3, ease:"back.out(2)"'); sfx("impact-bass-1", S(8) + .1, .25)
+INV = [('HANUMANGARH', T_["Hanumangarh"], -60), ('NAGAUR', (27.20, 73.73), -60), ('BALOTRA', T_["Balotra"], 60), ('CHITTORGARH', (24.88, 74.62), 60), ('BANSWARA', T_["Banswara"], 60)]
+for n_, (nm_, pp_, dy_) in enumerate(INV):
+    tt_ = S(8) + .4 + n_ * .2; q_ = wp(*pp_)
     circ(q_, tt_, S(9) - .1, 14 * PXKM, "#3CE65A"); lab(nm_, q_, tt_ + .1, S(9) - .1, tinv, dy=dy_, cls="gl"); sfx("pop", tt_, .15)
-H.append('<div class="ind" id="ind3">Block locations indicative &middot; Ministry of Mines / DMG Rajasthan</div>'); show("#ind3", S(1) + .1, S(9) - .1, "{opacity:0}", "opacity:1, duration:.3")
+H.append('<div class="ind" id="ind3">Block locations indicative &middot; Ministry of Mines / DMG Rajasthan</div>'); show("#ind3", S(2) + .1, S(9) - .1, "{opacity:0}", "opacity:1, duration:.3")
 
 H.append('<div id="teaser">&#9889; END MEIN: KAHAN INVEST KAREIN?</div>')
 J.append(f'tl.set("#teaser", {{top:300, scale:.82}}, 0); tl.fromTo("#teaser", {{opacity:0, y:-12}}, {{opacity:1, y:0, duration:.4, immediateRender:false}}, {ta - .1:.2f}); tl.fromTo("#teaser", {{boxShadow:"0 0 0px rgba(60,230,90,0)"}}, {{boxShadow:"0 0 26px rgba(60,230,90,.9)", duration:.4, yoyo:true, repeat:3, ease:"sine.inOut", immediateRender:false}}, {ta + .2:.2f});')
-J.append(f'tl.to("#teaser", {{opacity:0, duration:.35}}, {wt(1, "potash") - .45:.2f});')
+J.append(f'tl.to("#teaser", {{opacity:0, duration:.35}}, {wt(1, "30") - .45:.2f});')
 # ---------- hook: INVEST neon + preview of the investment spots ----------
-tE = max(FDX + .3, wt(0, "end") - .05)
+tE = max(FDX + .3, wt(0, "auction") - .05)
 H.append('<div id="neon">INVEST</div>')
 J.append(f'tl.to("#title", {{opacity:0, scale:.9, duration:.3}}, {tE - .05:.2f});')
 J.append(f'tl.fromTo("#neon", {{opacity:0}}, {{opacity:1, duration:.06, yoyo:true, repeat:5, immediateRender:false}}, {tE:.2f}); tl.set("#neon", {{opacity:1}}, {tE + .4:.2f}); tl.fromTo("#neon", {{textShadow:"0 0 10px #FF3246,0 0 30px #FF3246,0 0 60px #FF3246"}}, {{textShadow:"0 0 18px #FF5A6A,0 0 50px #FF3246,0 0 110px #FF3246", duration:.45, yoyo:true, repeat:5, ease:"sine.inOut", immediateRender:false}}, {tE + .4:.2f}); tl.to("#neon", {{opacity:0, duration:.35}}, {ta - .3:.2f});')
 sfx("impact-bass-1", tE, .4)
 HV = (wp(26.4, 73.9), 62000); CAMS.insert(1, (round(tE + .1, 2), .7, HV[0], HV[1]))
-for n_, (nm_, pp_, _, dy_, dx_) in enumerate(INV):
+for n_, (nm_, pp_, dy_) in enumerate(INV):
+    dx_ = 0
     tq = tE + .5 + n_ * .16
     circ(wp(*pp_), tq, max(ta - .1, tq + 1.1), HV[1] / 40, "#3CE65A")
     q_ = wp(*pp_); lab(nm_.replace(" &middot; ", " "), (q_[0] + dx_ * HV[1] / 1080, q_[1]), tq + .1, max(ta, tq + 1.2), tE + 1.0, dy=dy_, cls="gl"); sfx("pop", tq, .15)
@@ -298,7 +292,7 @@ def tnp(k, img, t1, t2, side="r", top=320, pos="center"):
     H.append(f'<div class="tn {side}" id="tn_{k}" style="top:{top}px"><div class="im" style="background-image:url(assets/img/{img});background-position:{pos}"></div></div>')
     show(f"#tn_{k}", t1, t2, "{opacity:0, scale:.8}", 'opacity:1, scale:1, duration:.3, ease:"back.out(1.6)"')
 # ---------- section meter ----------
-SECS = [("NAYI KHADAANEIN", S(1) + .4, S(7)), ("ASAR", S(7), S(8)), ("INVESTMENT", S(8), S(9))]
+SECS = [("AUCTION PE KYA", S(1) + .4, S(7)), ("BID KAISE", S(7), S(8)), ("ZAMEEN", S(8), S(9))]
 H.append('<div id="meter">' + "".join(f'<div class="sg" id="sg{i}"><i id="sf{i}"></i><s id="sh{i}"></s><u id="bt{i}">&#9889;</u><b>{i + 1}. {n}</b></div>' for i, (n, _, _) in enumerate(SECS)) + '</div>')
 J.append(f'tl.fromTo("#meter", {{opacity:0, y:-20}}, {{opacity:1, y:0, duration:.35, immediateRender:false}}, {S(1) + .4:.2f}); tl.to("#meter", {{opacity:0, duration:.3}}, {S(9) + .6:.2f});')
 for i, (n, a_, b_) in enumerate(SECS):
@@ -317,9 +311,9 @@ for i, (n, a_, b_) in enumerate(SECS):
 tq9 = zoom(S(9) - .1, (wp(26.4, 73.9), 62000), 1.1)
 names(True, S(9))
 J.append(f'tl.to("#alw", {{opacity:1, duration:.3}}, {S(9):.2f});')
-H.append('<div id="cta"><b>AAPKE ZILE MEIN KAUNSA KHAZANA?</b><span class="c">COMMENT KARO</span><span class="s">DOST KO BHEJO</span></div>')
+H.append('<div id="cta"><b>KAUNSA MINERAL PASAND HAI?</b><span class="c">COMMENT KARO</span><span class="s">FOLLOW KARO</span></div>')
 show("#cta", S(9), None, "{opacity:0, y:40}", 'opacity:1, y:0, duration:.4, ease:"power3.out"')
-J.append(f'tl.to("#cta .c", {{scale:1.07, duration:.3, yoyo:true, repeat:3}}, {wt(9, "Comment"):.2f}); tl.to("#cta .s", {{scale:1.1, duration:.3, yoyo:true, repeat:3}}, {wt(9, "bhejo"):.2f});')
+J.append(f'tl.to("#cta .c", {{scale:1.07, duration:.3, yoyo:true, repeat:3}}, {wt(9, "Comment"):.2f}); tl.to("#cta .s", {{scale:1.1, duration:.3, yoyo:true, repeat:3}}, {wt(9, "follow"):.2f});')
 sfx("sparkle", wt(9, "Comment"), .3)
 
 H.append('<div id="credits"><b>CREDITS &amp; SOURCES</b><p>Map data &copy; OpenStreetMap contributors (ODbL)<br>Satellite: Sentinel-2 cloudless 2023 by EOX (CC BY 4.0)<br>Mines: Ministry of Mines &middot; PIB &middot; DMG Rajasthan<br>Potash: PIB, Tribune &middot; Rare earth: Free Press Journal, Amar Ujala<br>Gold &amp; copper: Rajasthan Patrika &middot; Khetri: Hindustan Copper<br>Plot rates: listing sites (asking prices)<br>Photos: respective owners &middot; graphics indicative</p><i>ASHWILLPOWER</i></div>')
@@ -331,7 +325,7 @@ for t0_, t1_ in ((S(1) + 1.6, S(1) + 4.5), (S(5) + .2, S(5) + 3.0), (S(8) + 1.6,
         J.append(f'tl.fromTo("#ng{k_+1}", {{scale:1}}, {{scale:1.12, duration:.18, yoyo:true, repeat:1, ease:"sine.inOut", immediateRender:false}}, {t0_ + .5 + k_ * .35:.2f});')
 J.insert(0, cam_js())
 # ---------- captions ----------
-HI = ["khazana", "khadaanein", "Hanumangarh", "potash", "95 percent", "Sridungargarh", "Siwana", "rare earth", "mobile, EV aur defence", "pehla rajya", "Degana", "tungsten", "lithium", "Banswara", "Salumber", "sone", "Bhilwara", "copper", "Khetri", "workers", "transport", "kiraye", "paas wala shehar", "Balotra", "highway", "Mining lease", "kagaz jaanch", "Comment", "dost ko bhejo"]
+HI = ["khadaan khareedna", "1 minute", "30 khadaanein", "doosra number", "Nagaur", "Chittorgarh", "limestone", "Karunda", "JK Cement", "Hanumangarh", "potash", "Siwana", "rare earth", "Banswara", "Salumber", "sone", "3 block", "1 January", "bajri", "masonry stone", "gypsum", "har zile", "MSTC", "tender document", "bid security", "mines.rajasthan.gov.in", "paas wala shehar", "mining lease", "Comment", "follow"]
 def hl(t):
     for h in sorted(HI, key=len, reverse=True):
         i = t.lower().find(h.lower())
@@ -420,6 +414,7 @@ CSS = """@font-face{font-family:Anton;src:url(assets/fonts/anton.woff2)}@font-fa
 .ml.tg.lg{font-size:30px;padding:6px 14px}.ml.rl.green{background:#3CE65A}
 .uda{position:absolute;left:60px;right:60px;top:300px;opacity:0;z-index:16;padding:16px 26px;border-radius:12px;background:rgba(6,10,18,.94);border:2px solid #2F8CFF}.uda small{display:block;font:900 24px Mont;letter-spacing:.14em;color:#7FB6FF}.uda div{display:flex;align-items:baseline;gap:16px}.uda b{font:400 120px/1 Anton;color:#fff}.uda span{font:900 34px Mont;color:#fff;letter-spacing:.1em}.uda i{margin-left:auto;padding:6px 14px;border-radius:6px;background:#FFC42E;color:#111;font:900 28px Mont;font-style:normal}
 #cta{top:330px!important}#cta span{font-size:34px!important}#cta b{font-size:64px!important}#rate b{font-size:118px}
+.steps{position:absolute;left:60px;right:60px;top:330px;opacity:0;z-index:16;padding:20px 26px;border-radius:12px;background:rgba(6,10,18,.95);border:2px solid #FFC42E}.steps b{display:block;font:400 64px/1 Anton;color:#FFC42E;margin-bottom:10px}.steps div{opacity:0;display:flex;align-items:center;gap:16px;padding:10px 0;font:900 32px Mont;color:#fff;border-bottom:1px solid rgba(255,255,255,.12)}.steps div i{display:inline-flex;align-items:center;justify-content:center;width:52px;height:52px;border-radius:50%;background:#3FE0FF;color:#06101c;font:900 30px Mont;font-style:normal}.steps small{display:block;opacity:0;margin-top:12px;font:800 28px Mont;color:#3CE65A}
 .flow{position:absolute;left:40px;right:40px;top:330px;opacity:0;z-index:16;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px;padding:16px;border-radius:12px;background:rgba(6,10,18,.94);border:2px solid #FFC42E}.flow span{opacity:0;padding:8px 14px;border-radius:8px;background:#FFC42E;color:#111;font:900 28px Mont}.flow i{font:900 30px Mont;color:#fff;font-style:normal}
 .hdl{position:absolute;left:50px;right:50px;opacity:0;z-index:18;padding:14px 22px 12px;border-radius:12px;background:#fff;box-shadow:0 18px 44px rgba(0,0,0,.65);border-left:10px solid #E8202A}.hdl u{display:inline-block;text-decoration:none;padding:3px 10px;border-radius:4px;background:#E8202A;color:#fff;font:900 20px Mont;letter-spacing:.12em}.hdl b{display:block;margin-top:8px;font:800 34px/1.18 Mont;color:#111}.hdl i{display:block;margin-top:6px;font:700 19px Mont;font-style:normal;color:#666}
 .r3{position:absolute;left:60px;right:60px;top:300px;opacity:0;z-index:16;padding:16px 26px;border-radius:12px;background:rgba(6,10,18,.94);border:2px solid #FFC42E}.r3 small{display:block;font:900 24px Mont;letter-spacing:.14em;color:#3FE0FF;margin-bottom:6px}.r3 .r{opacity:0;display:flex;justify-content:space-between;align-items:baseline;padding:8px 4px;border-bottom:1px solid rgba(255,255,255,.12)}.r3 b{font:400 52px/1 Anton;color:#fff}.r3 i{font:400 56px/1 Anton;font-style:normal;color:#FFC42E}
