@@ -224,16 +224,16 @@ def zila(dist, t, until, icon, mineral, img, use, dy=0):
 zoom(S(1) - .3, SV, .8)
 J.append('tl.set("#teh .th", {fill:"#FFD400"}, 0);')
 L_ = [("Nagaur", 1, "Nagaur", "&#128142;", "MAKRANA MARBLE", "m_marble.jpg", "TAJ MAHAL ISI SE BANA", -55),
-      ("Barmer", 2, "Barmer", "&#128738;", "CRUDE OIL", "&#9981;", "AAPKI GAADI KA TEL", (-120, 30)),
-      ("Udaipur", 3, "Udaipur", "&#9881;", "ZINC", "Zn", "DUNIYA KI BADI ZINC KHADAANEIN", (30, 10)),
-      ("Bhilwara", 3, "Bhilwara", "&#9881;", "ZINC", "Zn", "RAMPURA AGUCHA", (20, -10)),
+      ("Barmer", 2, "Barmer", "&#128738;", "CRUDE OIL", "m_oil.jpg", "AAPKI GAADI KA TEL", (-120, 30)),
+      ("Udaipur", 3, "Udaipur", "&#9881;", "ZINC", "m_zinc1.jpg", "DUNIYA KI BADI ZINC KHADAANEIN", (30, 10)),
+      ("Bhilwara", 3, "Bhilwara", "&#9881;", "ZINC", "m_zinc2.jpg", "RAMPURA AGUCHA", (20, -10)),
       ("Jhunjhunu", 4, "Jhunjhunu", "&#9889;", "COPPER", "&#9889;", "GHAR KE BIJLI KE TAAR", 0),
       ("Banswara", 5, "Banswara", "&#129689;", "SONA", "m_gold.jpg", "NAYE GOLD BLOCK", -10),
       ("Balotra", 6, "Balotra", "&#128241;", "RARE EARTH", "m_rareearth.jpg", "PHONE &middot; EV MAGNET", (50, 15)),
-      ("Hanumangarh", 7, "Hanumangarh", "&#127806;", "POTASH", "&#127806;", "KHET KI KHAAD &middot; DESH KA 95%", 0),
+      ("Hanumangarh", 7, "Hanumangarh", "&#127806;", "POTASH", "m_potash.jpg", "KHET KI KHAAD &middot; DESH KA 95%", 0),
       ("Jalore", 8, "Jalore", "&#129704;", "GRANITE", "m_granite.jpg", "KITCHEN &middot; FLOORING", (-70, 0)),
-      ("Jaisalmer", 8, "Jaisalmer", "&#127984;", "PEELA PATHAR", "&#127984;", "SONAR QILA", -55),
-      ("Chittorgarh", 8, "Chittorgarh", "&#129704;", "LIMESTONE", "CaCO<sub>3</sub>", "GHAR KA CEMENT", (70, -10))]
+      ("Jaisalmer", 8, "Jaisalmer", "&#127984;", "PEELA PATHAR", "m_sonar.jpg", "SONAR QILA", -55),
+      ("Chittorgarh", 8, "Chittorgarh", "&#129704;", "LIMESTONE", "m_limestone.jpg", "GHAR KA CEMENT", (70, -10))]
 for n_, (dist, ln, kw_, icon, mineral, img, use, dy) in enumerate(L_):
     t = wt(ln, kw_) - .1
     nxt = [wt(l2, k2) - .15 for (_, l2, k2, *_r) in L_[n_ + 1:]] + [S(9) - .1]
@@ -388,7 +388,7 @@ CSS = """@font-face{font-family:Anton;src:url(assets/fonts/anton.woff2)}@font-fa
 .ml.tg.lg{font-size:30px;padding:6px 14px}.ml.rl.green{background:#3CE65A}
 .uda{position:absolute;left:60px;right:60px;top:300px;opacity:0;z-index:16;padding:16px 26px;border-radius:12px;background:rgba(6,10,18,.94);border:2px solid #2F8CFF}.uda small{display:block;font:900 24px Mont;letter-spacing:.14em;color:#7FB6FF}.uda div{display:flex;align-items:baseline;gap:16px}.uda b{font:400 120px/1 Anton;color:#fff}.uda span{font:900 34px Mont;color:#fff;letter-spacing:.1em}.uda i{margin-left:auto;padding:6px 14px;border-radius:6px;background:#FFC42E;color:#111;font:900 28px Mont;font-style:normal}
 #cta{top:1215px!important}#cta b{font-size:52px!important;padding:14px!important}#cta span{margin-top:14px!important}#cta span{font-size:34px!important}#cta b{font-size:64px!important}#rate b{font-size:118px}
-#meter,.chap,#teaser{display:none!important}#cta{top:1215px!important}#cta b{font-size:52px!important;padding:14px!important}#cta span{margin-top:14px!important}.mcard .im{height:190px!important}.mcard .im.ic{font:900 130px Anton!important;color:#FFC42E}#neon{font-size:200px!important}
+#meter,.chap,#teaser{display:none!important}#cta{top:1215px!important}#cta b{font-size:52px!important;padding:14px!important}#cta span{margin-top:14px!important}.mcard .im{height:230px!important}.mcard .im.ic{font:900 130px Anton!important;color:#FFC42E}#neon{font-size:200px!important}
 .znm{position:absolute;opacity:0;translate:-50% -50%;z-index:12;text-align:center;white-space:nowrap}.znm b{display:block;padding:6px 16px;border-radius:6px;background:#fff;color:#06101c;font:400 46px/1 Anton;box-shadow:0 8px 20px rgba(0,0,0,.6)}.znm i{display:inline-block;margin-top:6px;padding:4px 12px;border-radius:20px;background:#FFC42E;color:#111;font:900 24px Mont;font-style:normal}
 .mcard{position:absolute;left:0;right:0;margin:0 auto;top:1040px;width:620px;opacity:0;z-index:19;padding:10px 10px 14px;border-radius:16px;background:rgba(6,10,18,.95);border:3px solid #FFC42E;box-shadow:0 18px 44px rgba(0,0,0,.65);text-align:center}.mcard .im{height:230px;border-radius:10px;background-size:cover;background-position:center}.mcard .im.ic{display:flex;align-items:center;justify-content:center;font-size:150px;background:#141b2b}.mcard b{display:block;margin-top:8px;font:400 56px/1 Anton;color:#FFC42E}.mcard span{display:block;margin-top:6px;font:900 28px Mont;color:#fff;letter-spacing:.04em}
 .mchip{position:absolute;left:0;right:0;margin:0 auto;width:max-content;top:1180px;opacity:0;z-index:20;padding:12px 30px;border-radius:40px;color:#06101c;font:900 40px Mont;letter-spacing:.06em;box-shadow:0 0 30px rgba(255,255,255,.35)}
