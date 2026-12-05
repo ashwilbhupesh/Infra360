@@ -230,13 +230,22 @@ MINES = {"Nagaur": [("MAKRANA", (27.04, 74.72))],
  "Chittorgarh": [("NIMBAHERA &middot; KARUNDA", (24.62, 74.69)), ("CHANDERIA", (24.87, 74.66))]}
 FIN = []
 def zila(dist, t, until, icon, mineral, img, use, dy=0):
-    la0, la1, lo0, lo1 = dbbox(dist); k = dist.replace(" ", "_")
-    for _, (ml, mo) in MINES.get(dist, []): la0, la1, lo0, lo1 = min(la0, ml), max(la1, ml), min(lo0, mo), max(lo1, mo)
+    dl = dist.split("+"); dist = dl[0]
+    bb = [dbbox(d) for d in dl]; la0 = min(x[0] for x in bb); la1 = max(x[1] for x in bb); lo0 = min(x[2] for x in bb); lo1 = max(x[3] for x in bb)
+    MM = [m for d in dl for m in MINES.get(d, [])]
+    for _, (ml, mo) in MM: la0, la1, lo0, lo1 = min(la0, ml), max(la1, ml), min(lo0, mo), max(lo1, mo)
+    k = dist.replace(" ", "_")
+    for d2 in dl[1:]:
+        k2 = d2.replace(" ", "_")
+        d_ = " ".join(pd([wp(*q) for q in rr], True) for rr in TEH[d2]["rings"])
+        SVG.append(f'<path id="hl2_{k2}" d="{d_}" style="fill:#FFD400;fill-opacity:.5;stroke:#fff;stroke-width:2;vector-effect:non-scaling-stroke;opacity:0"/>')
+        J.append(f'tl.fromTo("#hl2_{k2}", {{opacity:0}}, {{opacity:1, duration:.35, immediateRender:false}}, {t:.2f}); tl.to("#hl2_{k2}", {{opacity:0, duration:.4}}, {until - .2:.2f});')
+        lab(d2.upper(), wp(*TEH[d2]["c"]), t + .05, min(t + .45, until - .8) + .25, t + .2, dy=-40, cls="dname")
     cx, cy = wp((la0 + la1) / 2, (lo0 + lo1) / 2); x0, y0 = wp(la1, lo0); x1, y1 = wp(la0, lo1)
     w = max((x1 - x0) * 1.45, (y1 - y0) * 1.45 * 1080 / 1920 * 1.9, 9000)
     zoom(t - .45, ((cx, cy - w * .12), w * 1.1), .55)
     J.append(f'tl.fromTo("#th_{k}", {{fillOpacity:0}}, {{fillOpacity:.5, duration:.35, immediateRender:false}}, {t:.2f}); tl.to("#th_{k}", {{fillOpacity:.18, duration:.4}}, {until - .2:.2f});')
-    mlist = MINES.get(dist, [])
+    mlist = MM
     lab(dist.upper(), wp(*TEH[dist]["c"]), t + .05, (min(t + .45, until - .8) + .25) if mlist and min(t + .45, until - .8) >= t else until, t + .2, dy=-40, cls="dname")
     i = f"zc{DN[0]}"; DN[0] += 1
     im = f'<div class="ph" style="background-image:url(assets/img/{img})"></div>' if img.endswith(".jpg") else f'<div class="ph ic">{img}</div>'
@@ -246,22 +255,22 @@ def zila(dist, t, until, icon, mineral, img, use, dy=0):
         im = im[:-6] + f'<div class="ph2" id="{i}u" style="background-image:url(assets/img/{USE[img]})"></div></div>'
         J.append(f'tl.fromTo("#{i}u", {{opacity:0}}, {{opacity:1, duration:.35, immediateRender:false}}, {min(t + 1.0, until - .6):.2f});')
         J.append(f'tl.to("#{i} .aitag", {{opacity:0, duration:.2}}, {min(t + 1.0, until - .6):.2f});')
-    H.append(f'<div class="zcard" id="{i}">{im}{tg}<div class="tx"><small>{dist.upper()} ZILA</small><b>{icon} {mineral}</b><span>{use}</span></div></div>')
+    H.append(f'<div class="zcard" id="{i}">{im}{tg}<div class="tx"><small>{" + ".join(d.upper() for d in dl)} ZILA</small><b>{icon} {mineral}</b><span>{use}</span></div></div>')
     show("#" + i, t, until, "{opacity:0, y:-30}", 'opacity:1, y:0, duration:.35, ease:"power3.out"')
-    for m_, (mn, mp) in enumerate(MINES.get(dist, [])):
+    for m_, (mn, mp) in enumerate(MM):
         q = wp(*mp); tm = min(t + .45 + m_ * .3, until - .8); kk = f"mm{DN[0]}_{m_}"
         if tm < t: continue
         SVG.append(f'<g id="{kk}" style="opacity:0"><circle cx="{q[0]:.0f}" cy="{q[1]:.0f}" r="{w / 34:.0f}" style="fill:#FF3246;fill-opacity:.25;stroke:#FF3246;stroke-width:6;vector-effect:non-scaling-stroke;filter:drop-shadow(0 0 12px #FF3246)"/><circle cx="{q[0]:.0f}" cy="{q[1]:.0f}" r="{w / 110:.0f}" style="fill:#fff;stroke:#FF3246;stroke-width:4;vector-effect:non-scaling-stroke"/></g>')
         J.append(f'tl.fromTo("#{kk}", {{opacity:0, scale:.3, transformOrigin:"50% 50%", transformBox:"fill-box"}}, {{opacity:1, scale:1, duration:.35, ease:"back.out(2.5)", immediateRender:false}}, {tm:.2f}); tl.to("#{kk}", {{opacity:0, duration:.3}}, {until - .3:.2f});')
         lab("&#9935; " + mn, q, tm + .05, until, t + .2, dy=(70 if m_ % 2 == 0 else -70), cls="mlab"); sfx("click-soft", tm, .18)
     FIN.append((dist, icon, mineral, dy))
+    for d2 in dl[1:]: FIN.append((d2, icon, mineral, 0))
     sfx("whoosh-short", t - .4, .2); sfx("pop", t, .22)
 def mcard(*a, **k): pass
 J.append('tl.set("#teh .th", {fill:"#FFD400"}, 0);')
 L_ = [("Nagaur", 1, "Nagaur", "&#128142;", "MAKRANA MARBLE", "m_taj.jpg", "TAJ MAHAL ISI SE BANA", -55),
       ("Barmer", 2, "Barmer", "&#128738;", "CRUDE OIL", "m_oil.jpg", "AAPKI GAADI KA TEL", (-120, 30)),
-      ("Udaipur", 3, "Udaipur", "&#9881;", "ZINC", "m_zinc1.jpg", "DUNIYA KI BADI ZINC KHADAANEIN", (30, 10)),
-      ("Bhilwara", 3, "zinc", "&#9881;", "ZINC", "m_zinc2.jpg", "RAMPURA AGUCHA", (20, -10)),
+      ("Udaipur+Bhilwara", 3, "Udaipur", "&#9881;", "ZINC", "m_zinc1.jpg", "DUNIYA KI SABSE BADI ZINC KHADAANEIN", (30, 10)),
       ("Jhunjhunu", 4, "Jhunjhunu", "&#9889;", "COPPER", "m_copper.jpg", "GHAR KE BIJLI KE TAAR", 0),
       ("Banswara", 5, "Banswara", "&#129689;", "SONA", "m_goldbar.jpg", "NAYE GOLD BLOCK", -10),
       ("Balotra", 6, "Balotra", "&#128241;", "RARE EARTH", "m_ree.jpg", "PHONE &middot; EV MAGNET", (50, 15)),
