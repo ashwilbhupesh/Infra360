@@ -18,7 +18,7 @@ if VOICE: PH = json.load(open("rec/phrases.json"))
 else:
     PH = []; t = .2
     for n_, l in enumerate(LINES):
-        d = len(l) / 15 + .2; PH.append({"s": round(t, 2), "e": round(t + d, 2), "t": l}); t += d + .25
+        d = len(l) / (9 if n_ == 8 else 15) + .2; PH.append({"s": round(t, 2), "e": round(t + d, 2), "t": l}); t += d + .25
 def S(k): return PH[k]["s"]
 def E(k): return PH[k]["e"]
 def tchar(k, ci):
