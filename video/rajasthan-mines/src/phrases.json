@@ -1,0 +1,99 @@
+[
+ {
+  "s": 0,
+  "e": 4.7,
+  "t": "Aapki zameen ke paas bhi khazana ho sakta hai. Aaiye, Rajasthan ki khadaanon ka ye naksha dekhiye."
+ },
+ {
+  "s": 4.82,
+  "e": 7.85,
+  "t": "Nagaur ke Makrana ka marble, jisse Taj Mahal bana tha."
+ },
+ {
+  "s": 7.97,
+  "e": 10.24,
+  "t": "Barmer ka tel, jo aapki gaadi chalata hai."
+ },
+ {
+  "s": 10.36,
+  "e": 13.93,
+  "t": "Udaipur aur Bhilwara ka zinc, duniya ki sabse badi zinc khadaanon mein se."
+ },
+ {
+  "s": 14.05,
+  "e": 17.92,
+  "t": "Jhunjhunu ke Khetri ka copper, aapke ghar ke bijli ka taar yahan se banta hai."
+ },
+ {
+  "s": 18.04,
+  "e": 19.35,
+  "t": "Banswara mein sona."
+ },
+ {
+  "s": 19.47,
+  "e": 22.66,
+  "t": "Balotra ka rare earth, jo aapke phone aur EV mein lagta hai."
+ },
+ {
+  "s": 22.78,
+  "e": 25.11,
+  "t": "Hanumangarh ka potash, desh ki khaad."
+ },
+ {
+  "s": 25.229999999999997,
+  "e": 52.01,
+  "t": "Aur pathar? Bharatpur ke Bansi Paharpur ka gulabi pathar, jisse Ayodhya ka mandir bana. Dholpur ka laal pathar, jo Rashtrapati Bhavan mein laga hai. Jodhpur ka chhittar, jo Umaid Bhawan Palace mein laga hai. Kota stone, jo har kahin dikhta hai. Kishangarh ka marble, jo world famous hai. Jalore ka granite, jo bahut hi strong hota hai. Jaisalmer ka peela pathar, jo bahut hi naazuk lekin sundar hai. Chittorgarh ka limestone, jo aapke cement mein kaam aata hai.",
+  "parts": [
+   {
+    "s": 25.23,
+    "e": 25.8,
+    "t": "Aur pathar?"
+   },
+   {
+    "s": 26.3,
+    "e": 30.14,
+    "t": "Bharatpur ke Bansi Paharpur ka gulabi pathar, jisse Ayodhya ka mandir bana."
+   },
+   {
+    "s": 30.64,
+    "e": 33.6,
+    "t": "Dholpur ka laal pathar, jo Rashtrapati Bhavan mein laga hai."
+   },
+   {
+    "s": 34.1,
+    "e": 36.89,
+    "t": "Jodhpur ka chhittar, jo Umaid Bhawan Palace mein laga hai."
+   },
+   {
+    "s": 37.39,
+    "e": 39.09,
+    "t": "Kota stone, jo har kahin dikhta hai."
+   },
+   {
+    "s": 39.59,
+    "e": 41.89,
+    "t": "Kishangarh ka marble, jo world famous hai."
+   },
+   {
+    "s": 42.39,
+    "e": 44.66,
+    "t": "Jalore ka granite, jo bahut hi strong hota hai."
+   },
+   {
+    "s": 45.16,
+    "e": 48.64,
+    "t": "Jaisalmer ka peela pathar, jo bahut hi naazuk lekin sundar hai."
+   },
+   {
+    "s": 49.14,
+    "e": 52.01,
+    "t": "Chittorgarh ka limestone, jo aapke cement mein kaam aata hai."
+   }
+  ]
+ },
+ {
+  "s": 52.13,
+  "e": 56.34,
+  "t": "Aapke zile mein kaunsa khazana hai? Comment karke bataiye, aur ye map save kar lijiye."
+ }
+]

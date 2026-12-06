@@ -2,16 +2,16 @@
 import json, math, os
 P = "proj"
 LINES = [
-    "Aaiye, Rajasthan ki khadaanein dekhte hain, kis zile ke neeche kaunsa khazana chhupa hai.",
-    "Nagaur ke Makrana ka marble, jisse Taj Mahal bana.",
-    "Barmer ka tel, jo aapki gaadi tak jaata hai.",
+    "Aapki zameen ke paas bhi khazana ho sakta hai. Aaiye, Rajasthan ki khadaanon ka ye naksha dekhiye.",
+    "Nagaur ke Makrana ka marble, jisse Taj Mahal bana tha.",
+    "Barmer ka tel, jo aapki gaadi chalata hai.",
     "Udaipur aur Bhilwara ka zinc, duniya ki sabse badi zinc khadaanon mein se.",
-    "Jhunjhunu ke Khetri ka copper, aapke ghar ke bijli ke taar.",
+    "Jhunjhunu ke Khetri ka copper, aapke ghar ke bijli ka taar yahan se banta hai.",
     "Banswara mein sona.",
     "Balotra ka rare earth, jo aapke phone aur EV mein lagta hai.",
     "Hanumangarh ka potash, desh ki khaad.",
-    "Aur pathar? Bharatpur ke Bansi Paharpur ka gulabi pathar, jisse Ayodhya ka Ram Mandir bana. Dholpur ka laal pathar, Rashtrapati Bhavan mein. Jodhpur ka chhittar, Umaid Bhawan mein. Kota stone, Kishangarh ka marble, Jalore ka granite, Jaisalmer ka peela pathar, aur Chittorgarh ka limestone, aapke ghar ka cement.",
-    "Aapke zile mein kaunsa khazana hai? Comment karo, aur ye map save kar lo.",
+    "Aur pathar? Bharatpur ke Bansi Paharpur ka gulabi pathar, jisse Ayodhya ka mandir bana. Dholpur ka laal pathar, jo Rashtrapati Bhavan mein laga hai. Jodhpur ka chhittar, jo Umaid Bhawan Palace mein laga hai. Kota stone, jo har kahin dikhta hai. Kishangarh ka marble, jo world famous hai. Jalore ka granite, jo bahut hi strong hota hai. Jaisalmer ka peela pathar, jo bahut hi naazuk lekin sundar hai. Chittorgarh ka limestone, jo aapke cement mein kaam aata hai.",
+    "Aapke zile mein kaunsa khazana hai? Comment karke bataiye, aur ye map save kar lijiye.",
 ]
 VOICE = os.path.exists("rec/phrases.json")
 if VOICE: PH = json.load(open("rec/phrases.json"))
@@ -346,7 +346,7 @@ show("#cta", S(9), None, "{opacity:0, y:40}", 'opacity:1, y:0, duration:.4, ease
 J.append(f'tl.to("#cta .c", {{scale:1.07, duration:.3, yoyo:true, repeat:3}}, {wt(9, "Comment"):.2f}); tl.to("#cta .s", {{scale:1.1, duration:.3, yoyo:true, repeat:3}}, {wt(9, "save"):.2f});')
 sfx("sparkle", wt(9, "Comment"), .3)
 
-H.append('<div id="credits"><b>CREDITS &amp; SOURCES</b><p>Map data &copy; OpenStreetMap contributors (ODbL)<br>Satellite: Sentinel-2 cloudless 2023 by EOX (CC BY 4.0)<br>Mines: Ministry of Mines &middot; PIB &middot; DMG Rajasthan<br>Potash: PIB, Tribune &middot; Rare earth: Free Press Journal, Amar Ujala<br>Gold &amp; copper: Rajasthan Patrika &middot; Khetri: Hindustan Copper<br>Plot rates: listing sites (asking prices)<br>Photos: respective owners &middot; graphics indicative</p><i>ASHWILLPOWER</i></div>')
+H.append('<div id="credits"><b>CREDITS &amp; SOURCES</b><p>Map data &copy; OpenStreetMap contributors (ODbL)<br>Satellite: Sentinel-2 cloudless 2023 by EOX (CC BY 4.0)<br>Mines: Ministry of Mines &middot; PIB &middot; DMG Rajasthan<br>Potash: PIB, Tribune &middot; Rare earth: Free Press Journal, Amar Ujala<br>Gold &amp; copper: Rajasthan Patrika &middot; Khetri: Hindustan Copper<br>Zinc &amp; mines: Hindustan Zinc &middot; Oil: Cairn/Vedanta<br>Photos: respective owners &middot; graphics indicative</p><i>ASHWILLPOWER</i></div>')
 show("#credits", E(9) + .6, None, "{opacity:0}", 'opacity:1, duration:.4')
 H.append('<div id="nudge"><span id="ng1"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-9.2-8.6C1.3 8.4 3 5 6.3 5c2 0 3.3 1.2 5.7 3.5C14.4 6.2 15.7 5 17.7 5 21 5 22.7 8.4 21.2 11.4 19 15.6 12 20 12 20z" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></svg>LIKE</span><span id="ng2"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></svg>COMMENT</span><span id="ng3"><svg viewBox="0 0 24 24"><path d="M21 3L10 14M21 3l-7 18-4-7-7-4z" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></svg>SHARE</span></div>')
 for t0_, t1_ in ((S(1) + 1.6, S(1) + 4.5), (S(5) + .2, S(5) + 3.0), (S(8) + 1.6, S(8) + 4.5)):
