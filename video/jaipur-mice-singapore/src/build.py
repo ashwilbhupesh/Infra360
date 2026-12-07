@@ -68,12 +68,38 @@ def src(txt, t, until):
     H.append(f'<div class="src" id="{i}">{txt}</div>'); fade(f"#{i}", t, until, .3)
 
 # ---------- 0 HOOK: Singapore money ----------
-bg("b0", "mbs.jpg", T0, wt(0, "Jaipur") + .1, 1.18, 1.02, -30, 30, "brightness(.6) saturate(1.2) contrast(1.1)")
+# world map opener: Asia -> zoom Singapore -> flight arc -> Jaipur
+WM = json.load(open("world_meta.json"))
+def wpx(lat, lon):
+    n = 2 ** WM["z"] * 256
+    return ((lon + 180) / 360 * n - WM["x0"] * 256, (1 - math.asinh(math.tan(math.radians(lat))) / math.pi) / 2 * n - WM["y0"] * 256)
+sgx, sgy = wpx(1.29, 103.85); jpx, jpy = wpx(26.91, 75.79); cx0, cy0 = wpx(16, 92)
+tJ = wt(0, "Jaipur")
+H.append(f'<div id="wmap"><div id="wcam"><img src="assets/img/world.jpg"/><svg viewBox="0 0 {WM["W"]} {WM["H"]}" width="{WM["W"]}" height="{WM["H"]}">'
+         f'<path id="warc" pathLength="1" d="M{sgx:.0f} {sgy:.0f} Q{(sgx + jpx) / 2 + 60:.0f} {min(sgy, jpy) - 260:.0f} {jpx:.0f} {jpy:.0f}"/>'
+         f'<g class="wp" id="wsg" transform="translate({sgx:.0f} {sgy:.0f})"><circle class="pl" r="22"/><circle class="pl2" r="22"/><circle r="9"/><text x="0" y="-34" text-anchor="middle">SINGAPORE</text></g>'
+         f'<g class="wp gold" id="wjp" transform="translate({jpx:.0f} {jpy:.0f})"><circle class="pl" r="22"/><circle r="10"/><text x="0" y="-34" text-anchor="middle">JAIPUR</text></g>'
+         f'<circle id="plane" r="9" cx="{sgx:.0f}" cy="{sgy:.0f}"/></svg></div><div class="vig"></div></div>')
+def wcam(x, y, sc, t, d, cy=990, ease="power2.inOut"):
+    J.append(f'tl.to("#wcam", {{x:{540 - x * sc:.0f}, y:{cy - y * sc:.0f}, scale:{sc}, duration:{d:.2f}, ease:"{ease}"}}, {t:.2f});')
+J.append(f'tl.set("#wcam", {{transformOrigin:"0 0", x:{540 - cx0 * .95:.0f}, y:{960 - cy0 * .95:.0f}, scale:.95}}, 0); tl.set("#warc", {{strokeDasharray:1, strokeDashoffset:1}}, 0); tl.set("#wjp, #plane", {{opacity:0}}, 0);')
+J.append(f'tl.fromTo("#wmap", {{opacity:0}}, {{opacity:1, duration:.4, immediateRender:false}}, {T0:.2f}); tl.to("#wmap", {{opacity:0, duration:.15}}, {tJ:.2f});')
+J.append(f'tl.fromTo("#wsg", {{opacity:0, scale:4, transformOrigin:"50% 50%"}}, {{opacity:1, scale:1, duration:.5, ease:"back.out(2)", immediateRender:false}}, {T0 + .25:.2f});')
+J.append(f'tl.fromTo("#wsg .pl", {{scale:1, opacity:.9, transformOrigin:"50% 50%"}}, {{scale:4, opacity:0, duration:1, repeat:8, ease:"power1.out", immediateRender:false}}, {T0 + .3:.2f}); tl.fromTo("#wsg .pl2", {{scale:1, opacity:.9, transformOrigin:"50% 50%"}}, {{scale:4, opacity:0, duration:1, repeat:8, ease:"power1.out", immediateRender:false}}, {T0 + .8:.2f});')
+tz = max(T0 + 1.2, tJ - 1.6)
+wcam(sgx, sgy, 1.25, T0 + .5, tz - T0 - .5)
+J.append(f'tl.to("#warc", {{strokeDashoffset:0, duration:1.1, ease:"power1.inOut"}}, {tz:.2f}); tl.set("#plane", {{opacity:1}}, {tz:.2f}); (function(){{ const p=document.getElementById("warc"), c=document.getElementById("plane"), L=p.getTotalLength(), o={{v:0}}; tl.fromTo(o, {{v:0}}, {{v:1, duration:1.1, ease:"power1.inOut", immediateRender:false, onUpdate:()=>{{ const q=p.getPointAtLength(o.v*L); c.setAttribute("cx", q.x); c.setAttribute("cy", q.y); }}}}, {tz:.2f}); }})();')
+wcam((sgx + jpx) / 2, (sgy + jpy) / 2 - 80, .8, tz, .6)
+wcam(jpx, jpy, 1.6, tz + .6, tJ - tz - .55, 1000, "power2.in")
+J.append(f'tl.fromTo("#wjp", {{opacity:0, scale:3, transformOrigin:"50% 50%"}}, {{opacity:1, scale:1, duration:.35, ease:"back.out(2)", immediateRender:false}}, {tz + .9:.2f});')
+sfx("whoosh", tz, .35)
+H.append('<div id="sgc"><div class="ph" style="background-image:url(assets/img/mbs.jpg)"></div><b>SINGAPORE</b></div>')
+show("#sgc", T0 + 1.0, tz + .2, "{opacity:0, y:40, scale:.9}", 'opacity:1, y:0, scale:1, duration:.4, ease:"back.out(1.6)"')
 H.append('<div id="hk"><small>EK CHHOTA SA DESH &middot; SIRF MEETINGS SE</small><div class="num">&#8377;<em id="hkn">0</em><span>CR</span></div><div class="sub">HAR SAAL</div></div>')
-show("#hk", T0 + .15, wt(0, "Jaipur"), "{opacity:0, scale:1.25}", 'opacity:1, scale:1, duration:.6, ease:"power3.out"')
+show("#hk", T0 + .15, tz + .3, "{opacity:0, scale:1.25}", 'opacity:1, scale:1, duration:.6, ease:"power3.out"')
 count("hkn", 0, 15000, wt(0, "15 hazaar") - .9, 1.3)
 sfx("riser", T0, .35); sfx("impact-bass-1", wt(0, "15 hazaar"), .45)
-src("&#8776; S$2.3 bn MICE tourism receipts, 2025 &middot; Singapore Tourism Board", T0 + .3, wt(0, "Jaipur"))
+src("&#8776; S$2.3 bn MICE tourism receipts, 2025 &middot; Singapore Tourism Board", T0 + .3, tz + .3)
 bg("b0j", "hawa.jpg", wt(0, "Jaipur") - .05, S(1) + .3, 1.3, 1.05, 0, 0, "brightness(.6) saturate(1.2) contrast(1.05)")
 H.append('<div id="hk2"><b>JAIPUR</b><span>ISSE BEHTAR KAR SAKTA HAI</span></div>')
 show("#hk2", wt(0, "Jaipur"), S(1) + .1, "{opacity:0, scale:1.6}", 'opacity:1, scale:1, duration:.4, ease:"expo.out"')
@@ -277,6 +303,12 @@ CSS = """@font-face{font-family:Anton;src:url(assets/fonts/anton.woff2)}@font-fa
 .bg{position:absolute;inset:0;opacity:0;z-index:1;overflow:hidden}.bg .ph{position:absolute;inset:-4%;background-size:cover}.bg .ph.fallback{background:radial-gradient(ellipse at 50% 40%,#2a2340,#05070b)}
 .bg:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,7,11,.55) 0%,rgba(5,7,11,0) 30%,rgba(5,7,11,0) 60%,rgba(5,7,11,.85) 100%)}
 .bgsolid{position:absolute;inset:0;opacity:0;z-index:2;background:radial-gradient(ellipse at 50% 35%,#1b2436 0%,#05070b 75%)}.bgsolid.warm{background:radial-gradient(ellipse at 50% 35%,#4a2410 0%,#0b0604 75%)}
+#wmap{position:absolute;inset:0;z-index:3;opacity:0;overflow:hidden;background:#02040a}#wcam{position:absolute;left:0;top:0;transform-origin:0 0}#wcam img{display:block;filter:brightness(.75) saturate(1.2) contrast(1.1)}#wcam svg{position:absolute;left:0;top:0;overflow:visible}
+#wmap .vig{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 55%,rgba(0,0,0,0) 30%,rgba(0,0,0,.8) 100%)}
+.wp circle{fill:#3FE0FF;stroke:#fff;stroke-width:3}.wp .pl,.wp .pl2{fill:rgba(63,224,255,.4);stroke:none}.wp text{font:400 38px Anton;fill:#fff;letter-spacing:2px;paint-order:stroke;stroke:#000;stroke-width:6px}
+.wp.gold circle{fill:#E9B949}.wp.gold .pl{fill:rgba(233,185,73,.45)}.wp.gold text{fill:#E9B949}
+#warc{fill:none;stroke:#E9B949;stroke-width:6;stroke-linecap:round;filter:drop-shadow(0 0 10px #E9B949)}#plane{fill:#fff;filter:drop-shadow(0 0 12px #fff)}
+#sgc{position:absolute;left:300px;right:300px;top:1140px;height:240px;z-index:19;opacity:0;border-radius:16px;overflow:hidden;border:3px solid #3FE0FF;box-shadow:0 0 40px rgba(63,224,255,.4)}#sgc .ph{position:absolute;inset:0;background-size:cover;background-position:center}#sgc b{position:absolute;left:12px;bottom:10px;padding:4px 12px;border-radius:6px;background:#3FE0FF;color:#06101c;font:400 32px Anton}
 #hk{position:absolute;left:0;right:0;top:520px;text-align:center;z-index:20;opacity:0}#hk small{font:900 30px Mont;letter-spacing:.22em;color:#fff}
 #hk .num{margin-top:18px;font:400 230px/1 Anton;color:#fff;text-shadow:0 0 60px rgba(233,185,73,.55)}#hk .num em{font-style:normal;color:#E9B949}#hk .num span{font-size:110px;margin-left:12px}
 #hk .sub{margin-top:8px;font:400 64px Anton;color:#fff;letter-spacing:.3em}
