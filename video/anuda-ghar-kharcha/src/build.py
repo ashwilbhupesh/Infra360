@@ -160,8 +160,8 @@ J.append(f'tl.to("#cta .c", {{scale:1.08, duration:.3, yoyo:true, repeat:3}}, {w
 J.append(f'tl.to("#redwipe", {{opacity:.0, duration:.4}}, {S(8) + .1:.2f});')
 J.append(f'tl.to("#stage", {{opacity:1, y:330, scale:.75, duration:.5}}, {S(8) + .1:.2f}); tl.to("#world", {{rotationZ:-120, rotationX:58, duration:{END - S(8):.2f}, ease:"none"}}, {S(8) + .1:.2f});')
 
-H.append('<div id="pp">Paid partnership &middot; Anuda Construction</div>')
-show("#pp", S(7) - .2, None, "{opacity:0}", "opacity:1, duration:.3")
+H.append('<div id="spon"><div class="l"><small>SPONSORED BY</small><div class="nm"><img src="assets/img/anuda_u.png"/><b>ANUDA<span>CONSTRUCTION</span></b></div></div><div class="r"><i>&#128222;</i><b>+91 74471 58001</b><span>JAIPUR &middot; GHAR BANAO, BINA JHANJHAT</span></div></div>')
+show("#spon", T0 + .3, None, "{opacity:0, x:-30}", 'opacity:1, x:0, duration:.4, ease:"power3.out"')
 H.append('<div id="note">Rates indicative &middot; Jaipur 2026 &middot; area, design aur material ke hisaab se badal sakte hain</div>')
 show("#note", S(3) + .1, S(7) - .2, "{opacity:0}", "opacity:1, duration:.3")
 
@@ -249,6 +249,7 @@ CSS = """@font-face{font-family:Anton;src:url(assets/fonts/anton.woff2)}@font-fa
 #cta{top:300px!important}#cta .alogo{background:#fff;border-radius:16px;padding:18px;margin-bottom:16px}#cta b{border-color:#E31E24!important;background:rgba(26,31,44,.96)!important}#cta .c{background:#E31E24!important;color:#fff!important}#cta .s{background:#fff!important;color:#1a1f2c!important}
 .y{color:#fff!important;background:#E31E24!important}
 #gal{top:1160px!important}
+#spon{position:absolute;left:30px;right:30px;top:1585px;z-index:45;opacity:0;display:flex;align-items:center;gap:14px;padding:10px 12px;border-radius:16px;background:#fff;box-shadow:0 10px 30px rgba(0,0,0,.5);border:3px solid #E31E24}#spon .l{flex:0 0 auto;padding-right:14px;border-right:2px solid #e2e8f0}#spon small{display:block;font:900 14px Mont;letter-spacing:.14em;color:#64748b}#spon .nm{display:flex;align-items:center;gap:8px;margin-top:4px}#spon img{width:58px;height:58px}#spon .nm b{font:900 34px/1 Mont;color:#1a1f2c}#spon .nm b span{display:block;font:900 13px Mont;letter-spacing:.18em;color:#E31E24}#spon .r{flex:1;display:grid;grid-template-columns:auto 1fr;align-items:center;column-gap:10px;padding:8px 14px;border-radius:12px;background:#E31E24}#spon .r i{grid-row:1/3;font-size:44px;font-style:normal}#spon .r b{font:400 50px/1 Anton;color:#fff;letter-spacing:.02em}#spon .r span{font:900 14px Mont;color:#fff;letter-spacing:.06em}
 .cp{position:absolute;left:40px;right:40px;top:1470px;text-align:center;opacity:0;z-index:35}.cp div{display:inline-block;padding:4px 20px 8px;border-radius:10px;background:#fff;font:900 60px/1.12 Mont;color:#111;box-shadow:0 8px 24px rgba(0,0,0,.45)}.y{color:#111;background:#FFC42E;border-radius:6px;padding:0 6px}"""
 audio = (f'<audio id="voice" class="clip" src="assets/voice.wav" data-start="0" data-duration="{END}" data-track-index="1" data-volume="1"></audio><audio id="music" class="clip" src="assets/music.mp3" data-start="0" data-duration="{END}" data-track-index="10" data-volume="0.12" data-fade-out="1.5"></audio>' if VOICE
          else f'<audio id="music" class="clip" src="assets/music.mp3" data-start="0" data-duration="{END}" data-track-index="10" data-volume="0.55" data-fade-out="1.5"></audio>')
