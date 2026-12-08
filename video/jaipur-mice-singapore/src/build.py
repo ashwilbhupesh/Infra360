@@ -93,7 +93,7 @@ wcam((sgx + jpx) / 2, (sgy + jpy) / 2 - 80, .8, tz, .6)
 wcam(jpx, jpy, 1.6, tz + .6, tJ - tz - .55, 1000, "power2.in")
 J.append(f'tl.fromTo("#wjp", {{opacity:0, scale:3, transformOrigin:"50% 50%"}}, {{opacity:1, scale:1, duration:.35, ease:"back.out(2)", immediateRender:false}}, {tz + .9:.2f});')
 sfx("whoosh", tz, .35)
-H.append('<div id="sgc"><div class="ph" style="background-image:url(assets/img/mbs.jpg)"></div><b>SINGAPORE</b></div>')
+H.append('<div id="sgc"><div class="ph" style="background-image:url(assets/img/mbs2.jpg)"></div><b>SINGAPORE</b></div>')
 show("#sgc", T0 + 1.0, tz + .2, "{opacity:0, y:40, scale:.9}", 'opacity:1, y:0, scale:1, duration:.4, ease:"back.out(1.6)"')
 H.append('<div id="hk"><small>EK CHHOTA SA DESH &middot; SIRF MEETINGS SE</small><div class="num">&#8377;<em id="hkn">0</em><span>CR</span></div><div class="sub">HAR SAAL</div></div>')
 show("#hk", T0 + .15, tz + .3, "{opacity:0, scale:1.25}", 'opacity:1, scale:1, duration:.6, ease:"power3.out"')
@@ -111,9 +111,9 @@ show("#fol", wt(0, "Follow") - .2, S(1) + .2, "{opacity:0, scale:.5}", 'opacity:
 
 # ---------- 1 SINGAPORE: 2x spend ----------
 chap("ch1", "SEEKH #1 &middot; SINGAPORE", "MEETINGS = INDUSTRY", S(1), S(2) - .05)
-bg("b1", "expo.jpg", S(1) - .1, S(2) + .1, 1.0, 1.12, 0, 0, "brightness(.3) saturate(.9) blur(2px)", "15% center")
-H.append('<div id="cmp"><div class="col"><i>&#129523;</i><b>TOURIST</b><div class="bar"><u id="br1"></u></div><em>1&times;</em></div>'
-         '<div class="col gd"><i>&#128188;</i><b>BUSINESS VISITOR</b><div class="bar"><u id="br2"></u></div><em>2&times;</em></div></div>')
+bg("b1", "stbconf.jpg", S(1) - .1, S(2) + .1, 1.0, 1.15, 0, 0, "brightness(.5) saturate(1.15)", "60% center")
+H.append('<div id="cmp"><div class="col"><i class="pic" style="background-image:url(assets/img/tourist.jpg)"></i><b>TOURIST</b><div class="bar"><u id="br1"></u></div><em>1&times;</em></div>'
+         '<div class="col gd"><i class="pic" style="background-image:url(assets/img/biz.jpg)"></i><b>BUSINESS VISITOR</b><div class="bar"><u id="br2"></u></div><em>2&times;</em></div></div>')
 show("#cmp", wt(1, "Business") - .3, S(2) - .05, "{opacity:0, y:80}", 'opacity:1, y:0, duration:.45, ease:"power3.out"')
 J.append(f'tl.fromTo("#br1", {{scaleY:0}}, {{scaleY:1, duration:.6, ease:"power2.out", immediateRender:false}}, {wt(1, "tourist") - .2:.2f}); tl.fromTo("#br2", {{scaleY:0}}, {{scaleY:1, duration:.8, ease:"back.out(1.4)", immediateRender:false}}, {wt(1, "do guna") - .3:.2f});')
 J.append(f'tl.fromTo("#cmp .gd em", {{scale:3, opacity:0}}, {{scale:1, opacity:1, duration:.4, ease:"back.out(2)", immediateRender:false}}, {wt(1, "do guna"):.2f});')
@@ -172,13 +172,21 @@ J.append(f'tl.fromTo("#pn_air", {{opacity:0, y:"-=60"}}, {{opacity:1, y:"+=60", 
 J.append(f'tl.fromTo("#map .pin.gold .pl", {{scale:1, opacity:.8, transformOrigin:"50% 50%"}}, {{scale:2.6, opacity:0, duration:1.1, repeat:6, ease:"power1.out", immediateRender:false}}, {wt(3, "JECC"):.2f});')
 cam("jecc", 1.0, wt(3, "airport") + .3, 1.4, 540, 820)
 sfx("whoosh", S(3) - .1, .3); sfx("ping", wt(3, "JECC"), .35); sfx("pop", wt(3, "airport"), .3)
+H.append('<div class="pcard" id="pjecc"><div class="ph" style="background-image:url(assets/img/jecc.jpg)"></div><b>JECC &middot; SITAPURA</b></div>')
+show("#pjecc", wt(3, "JECC") + .1, wt(3, "Meet") - .2, "{opacity:0, y:-40, scale:.9}", 'opacity:1, y:0, scale:1, duration:.4, ease:"back.out(1.6)"')
+H.append('<div class="pcard" id="pmii"><div class="ph" style="background-image:url(assets/img/mii.jpg)"></div><b>MEET IN INDIA &middot; JAIPUR 2025</b></div>')
+show("#pmii", wt(3, "Meet") - .2, S(4) - .05, "{opacity:0, rotationY:-90, transformPerspective:1000}", 'opacity:1, rotationY:0, duration:.45, ease:"back.out(1.6)"')
 H.append('<div class="news" id="nw"><small>PIB &middot; MINISTRY OF TOURISM &middot; 2025</small><b>&ldquo;Meet in India&rdquo; Conclave held in <u>Jaipur</u></b><span>GITB follows at JECC</span></div>')
 show("#nw", wt(3, "Meet") - .3, S(4) - .05, "{opacity:0, rotationX:-90, transformPerspective:900, y:-20}", 'opacity:1, rotationX:0, y:0, duration:.45, ease:"back.out(1.6)"'); sfx("whoosh-short", wt(3, "Meet") - .3, .3)
 
 # ---------- 4 CTA: share ----------
 H.append('<div id="cta1"><div class="ph1"><div class="scr"><div class="msg">&#127909; Singapore jaisa Jaipur &middot; plan</div><div class="fw">&#10150; FORWARD</div></div></div>'
          '<div class="to"><span id="to1">&#128084; OFFICER</span><span id="to2">&#127981; INDUSTRIALIST</span></div><b>YE PLAN SAHI LOGON<br>TAK PAHUNCHAO</b></div>')
-H.append('<div class="bgsolid" id="b4"></div>'); fade("#b4", S(4) - .2, S(5) + .1, .3)
+bg("b4", "vidhan.jpg", S(4) - .2, wt(4, "officer") + .2, 1.15, 1.0, 0, 0, "brightness(.62) saturate(1.15)")
+bg("b4b", "sachiv.jpg", wt(4, "officer") - .2, wt(4, "industrialist") + .2, 1.0, 1.12, 0, 0, "brightness(.62) saturate(1.15)")
+bg("b4c", "refinery.jpg", wt(4, "industrialist") - .2, S(5) + .1, 1.12, 1.0, 0, 0, "brightness(.65) saturate(1.15)")
+H.append('<div class="dmk" id="dmk"><span id="dk1">VIDHAN SABHA</span><span id="dk2">SACHIVALAYA</span><span id="dk3">INDUSTRY</span></div>')
+J.append(f'tl.set("#dmk span", {{opacity:0}}, 0); tl.to("#dk1", {{opacity:1, duration:.3}}, {S(4):.2f}); tl.to("#dk1", {{opacity:0, duration:.2}}, {wt(4, "officer") - .1:.2f}); tl.to("#dk2", {{opacity:1, duration:.3}}, {wt(4, "officer"):.2f}); tl.to("#dk2", {{opacity:0, duration:.2}}, {wt(4, "industrialist") - .1:.2f}); tl.to("#dk3", {{opacity:1, duration:.3}}, {wt(4, "industrialist"):.2f}); tl.to("#dk3", {{opacity:0, duration:.2}}, {S(5) - .1:.2f});')
 show("#cta1", S(4), S(5) - .05, "{opacity:0, scale:.9}", 'opacity:1, scale:1, duration:.4, ease:"power3.out"')
 J.append(f'tl.fromTo("#cta1 .ph1", {{rotationY:-35, rotationX:12, transformPerspective:1200}}, {{rotationY:0, rotationX:0, duration:1.2, ease:"power2.out", immediateRender:false}}, {S(4):.2f});')
 J.append(f'tl.fromTo("#cta1 .fw", {{scale:1}}, {{scale:1.12, duration:.3, yoyo:true, repeat:5, immediateRender:false}}, {wt(4, "bhejo") - 1.0:.2f});')
@@ -309,6 +317,9 @@ CSS = """@font-face{font-family:Anton;src:url(assets/fonts/anton.woff2)}@font-fa
 .wp.gold circle{fill:#E9B949}.wp.gold .pl{fill:rgba(233,185,73,.45)}.wp.gold text{fill:#E9B949}
 #warc{fill:none;stroke:#E9B949;stroke-width:6;stroke-linecap:round;filter:drop-shadow(0 0 10px #E9B949)}#plane{fill:#fff;filter:drop-shadow(0 0 12px #fff)}
 #sgc{position:absolute;left:300px;right:300px;top:1140px;height:240px;z-index:19;opacity:0;border-radius:16px;overflow:hidden;border:3px solid #3FE0FF;box-shadow:0 0 40px rgba(63,224,255,.4)}#sgc .ph{position:absolute;inset:0;background-size:cover;background-position:center}#sgc b{position:absolute;left:12px;bottom:10px;padding:4px 12px;border-radius:6px;background:#3FE0FF;color:#06101c;font:400 32px Anton}
+.pcard{position:absolute;left:70px;right:70px;top:200px;height:340px;z-index:25;opacity:0;border-radius:18px;overflow:hidden;border:4px solid #fff;box-shadow:0 30px 70px rgba(0,0,0,.7)}.pcard .ph{position:absolute;inset:0;background-size:cover;background-position:center}.pcard b{position:absolute;left:16px;bottom:14px;padding:6px 16px;border-radius:8px;background:#E9B949;color:#111;font:400 40px Anton}
+#cmp .col i.pic{display:block;height:230px;border-radius:16px;background-size:cover;background-position:center;border:3px solid rgba(255,255,255,.85);box-shadow:0 20px 40px rgba(0,0,0,.6)}#cmp .gd i.pic{border-color:#E9B949}#cmp .bar{height:300px!important}#cmp{top:470px!important}
+.dmk{position:absolute;left:0;right:0;top:230px;z-index:21;text-align:center}.dmk span{position:absolute;left:0;right:0;margin:0 auto;width:max-content;padding:10px 26px;border-radius:10px;background:rgba(0,0,0,.7);font:400 64px Anton;letter-spacing:.12em;color:#E9B949}
 #hk{position:absolute;left:0;right:0;top:520px;text-align:center;z-index:20;opacity:0}#hk small{font:900 30px Mont;letter-spacing:.22em;color:#fff}
 #hk .num{margin-top:18px;font:400 230px/1 Anton;color:#fff;text-shadow:0 0 60px rgba(233,185,73,.55)}#hk .num em{font-style:normal;color:#E9B949}#hk .num span{font-size:110px;margin-left:12px}
 #hk .sub{margin-top:8px;font:400 64px Anton;color:#fff;letter-spacing:.3em}
@@ -333,10 +344,10 @@ CSS = """@font-face{font-family:Anton;src:url(assets/fonts/anton.woff2)}@font-fa
 .pin circle{fill:#fff;stroke:#111;stroke-width:3}.pin .pl{fill:rgba(255,255,255,.35);stroke:none}.pin.gold circle{fill:#E9B949}.pin.gold .pl{fill:rgba(233,185,73,.5)}
 .pin .lb rect{fill:rgba(10,12,18,.9);stroke:#fff;stroke-width:2}.pin .lb text{font:400 52px Anton;fill:#fff;letter-spacing:1px}.pin.gold .lb rect{fill:#E9B949;stroke:none}.pin.gold .lb text{fill:#111}
 .news{position:absolute;left:60px;right:60px;top:1150px;z-index:25;opacity:0;padding:20px 26px;border-radius:14px;background:#fff;border-left:12px solid #E9B949;box-shadow:0 20px 50px rgba(0,0,0,.6)}.news small{display:block;font:900 20px Mont;color:#64748b;letter-spacing:.1em}.news b{display:block;margin-top:6px;font:900 44px/1.15 Mont;color:#111}.news b u{text-decoration:none;background:#E9B949;padding:0 6px}.news span{display:block;margin-top:6px;font:700 24px Mont;color:#475569}
-#cta1{position:absolute;left:0;right:0;top:300px;z-index:20;opacity:0;text-align:center}
-#cta1 .ph1{width:420px;height:600px;margin:0 auto;border-radius:48px;background:#111;border:10px solid #2b2f38;box-shadow:0 40px 80px rgba(0,0,0,.6),0 0 0 2px #555;padding:30px 22px;position:relative}
+#cta1{position:absolute;left:0;right:0;top:640px;z-index:20;opacity:0;text-align:center}
+#cta1 .ph1{width:300px;height:420px;margin:0 auto;border-radius:48px;background:#111;border:10px solid #2b2f38;box-shadow:0 40px 80px rgba(0,0,0,.6),0 0 0 2px #555;padding:30px 22px;position:relative}
 #cta1 .scr{height:100%;border-radius:28px;background:linear-gradient(180deg,#0f1f1a,#0b1411);padding:26px 18px;display:flex;flex-direction:column;justify-content:flex-end;gap:18px}
-#cta1 .msg{align-self:flex-start;max-width:90%;padding:16px;border-radius:14px;background:#1f2c34;color:#fff;font:700 26px Mont;text-align:left}#cta1 .fw{align-self:center;padding:14px 30px;border-radius:40px;background:#25D366;color:#06101c;font:900 32px Mont}
+#cta1 .msg{align-self:flex-start;max-width:90%;padding:16px;border-radius:14px;background:#1f2c34;color:#fff;font:700 19px Mont;text-align:left}#cta1 .fw{align-self:center;padding:10px 22px;border-radius:40px;background:#25D366;color:#06101c;font:900 22px Mont;white-space:nowrap}
 #cta1 .to{display:flex;justify-content:center;gap:20px;margin-top:30px}#cta1 .to span{padding:12px 24px;border-radius:12px;background:#fff;color:#111;font:900 30px Mont}
 #cta1 > b{display:block;margin-top:28px;font:400 82px/1.02 Anton;color:#fff}
 #plan{position:absolute;left:0;right:0;top:600px;z-index:26;opacity:0;text-align:center}#plan b{display:block;font:400 200px/1 Anton;color:#E9B949;text-shadow:0 0 60px rgba(233,185,73,.5)}#plan span{font:900 40px Mont;color:#fff;letter-spacing:.4em}
