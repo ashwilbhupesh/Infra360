@@ -1,0 +1,14 @@
+LINES = [
+    "Ek chhota sa desh, sirf meetings karwa ke saal mein 15 hazaar crore kamata hai. Jaipur ye usse behtar kar sakta hai. Follow karo.",
+    "Singapore ne conferences aur exhibitions ko industry bana diya. Business visitor, tourist se do guna kharch karta hai.",
+    "Jaipur mein tourist sirf sardiyon mein aate hain. Par meetings ka koi mausam nahi hota.",
+    "Aur Jaipur ke paas JECC Sitapura hai, airport paas mein, aur 2025 ka Meet in India conclave yahin hua.",
+    "Ab jo plan bata raha hoon, wo Jaipur ke decision-makers tak pahunchna chahiye. Kisi officer ya industrialist ko jaante ho, unhe ye video bhejo.",
+    "Pehla: Jaipur Convention Bureau, jo duniya ke bade conferences ki bidding kare.",
+    "Doosra: Rajasthan ka Canton Fair. China mein saal mein do baar duniya bhar ke buyers aate hain, aur poore desh ki factories ko order milte hain. Waise hi JECC mein poore Rajasthan ka maal, aur order seedha Kishangarh, Bhilwara, Jodhpur tak.",
+    "Teesra: har expo ke saath factory visit. Buyer Kishangarh ka marble aur Sanganer ki chhapai apni aankhon se dekhe, aur wahin order de.",
+    "Chautha: Amer aur Nahargarh pe gala dinner, yaani Meet in a Palace package.",
+    "Paanchva: garmi mein events pe incentive, taaki hotel baarah mahine full rahein.",
+    "Aur sirf 5,000 naye hotel room bhare, toh har room pe 2 direct aur 8 indirect naukriyan. Yaani lagbhag 50,000 rozgaar.",
+    "Badlaav hum hi laayenge. Share karo.",
+]

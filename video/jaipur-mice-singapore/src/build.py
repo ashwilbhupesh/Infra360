@@ -8,8 +8,8 @@ LINES = [
     "Aur Jaipur ke paas JECC Sitapura hai, airport paas mein, aur 2025 ka Meet in India conclave yahin hua.",
     "Ab jo plan bata raha hoon, wo Jaipur ke decision-makers tak pahunchna chahiye. Kisi officer ya industrialist ko jaante ho, unhe ye video bhejo.",
     "Pehla: Jaipur Convention Bureau, jo duniya ke bade conferences ki bidding kare.",
-    "Doosra: JECC ke paas hotels ka cluster, aur airport se seedha connection.",
-    "Teesra: gems, jewellery, textile, marble ke duniya ke sabse bade shows Jaipur mein.",
+    "Doosra: Rajasthan ka Canton Fair. China mein saal mein do baar duniya bhar ke buyers aate hain, aur poore desh ki factories ko order milte hain. Waise hi JECC mein poore Rajasthan ka maal, aur order seedha Kishangarh, Bhilwara, Jodhpur tak.",
+    "Teesra: har expo ke saath factory visit. Buyer Kishangarh ka marble aur Sanganer ki chhapai apni aankhon se dekhe, aur wahin order de.",
     "Chautha: Amer aur Nahargarh pe gala dinner, yaani Meet in a Palace package.",
     "Paanchva: garmi mein events pe incentive, taaki hotel baarah mahine full rahein.",
     "Aur sirf 5,000 naye hotel room bhare, toh har room pe 2 direct aur 8 indirect naukriyan. Yaani lagbhag 50,000 rozgaar.",
@@ -213,23 +213,49 @@ J.append(f'tl.fromTo("#globe .grid", {{rotation:-20, transformOrigin:"50% 50%"}}
 J.append(f'tl.set("#globe .arc", {{strokeDasharray:1, strokeDashoffset:1}}, 0); tl.to("#globe .arc", {{strokeDashoffset:0, duration:.6, stagger:.2, ease:"power2.out"}}, {wt(5, "duniya") - .2:.2f}); tl.fromTo("#globe .ct", {{opacity:0}}, {{opacity:1, duration:.2, stagger:.2, immediateRender:false}}, {wt(5, "duniya") - .3:.2f});')
 J.append(f'tl.fromTo("#jp .pl", {{scale:1, opacity:.9, transformOrigin:"50% 50%"}}, {{scale:3.5, opacity:0, duration:.9, repeat:4, immediateRender:false}}, {wt(5, "duniya") + .6:.2f});')
 sfx("sparkle", wt(5, "bidding"), .3)
-# 6 hotel cluster on map
-fade("#map", S(6) - .15, S(7) + .05, .35)
-cam(((ax + jx) / 2 + 60, (ay + jy) / 2), 1.25, S(6) - .2, .9, 540, 760)
-step(2, 6, "JECC HOTEL CLUSTER", "+ Airport se seedha connection", S(6), S(7) - .05)
-J.append(f'tl.to("#map .ht", {{opacity:1, duration:.25, stagger:.06, ease:"back.out(3)"}}, {wt(6, "hotels") - .2:.2f}); tl.fromTo("#map .ht", {{scale:0, transformOrigin:"50% 100%"}}, {{scale:1, duration:.3, stagger:.06, ease:"back.out(3)", immediateRender:false}}, {wt(6, "hotels") - .2:.2f});')
-J.append(f'tl.to("#lnk", {{opacity:1, strokeDashoffset:0, duration:.8, ease:"power2.inOut"}}, {wt(6, "airport") - .1:.2f});')
-sfx("pop", wt(6, "hotels"), .3); sfx("whoosh-short", wt(6, "airport"), .3)
-# 7 shows: photo triptych
+# 6 Rajasthan ka Canton Fair: Canton photo, then Rajasthan hub map with order lines out of Jaipur
+bg("b6", "canton.jpg", S(6) - .2, wt(6, "buyers") + .1, 1.15, 1.0, 0, 0, "brightness(.5) saturate(1.1)")
+bg("b6b", "canton2.jpg", wt(6, "buyers") - .3, wt(6, "Waise") + .2, 1.0, 1.15, 0, 0, "brightness(.5) saturate(1.1)")
+step(2, 6, "RAJASTHAN KA CANTON FAIR", "Saal mein 2 baar &middot; poore Rajasthan ka maal", S(6), S(7) - .05)
+H.append('<div id="cf"><b>CANTON FAIR &middot; CHINA</b><span>Saal mein <u>2 baar</u> &middot; duniya bhar ke buyers</span><em>&#8594; poore desh ki factories ko order</em></div>')
+show("#cf", wt(6, "China") - .2, wt(6, "Waise") - .1, "{opacity:0, y:60}", 'opacity:1, y:0, duration:.4, ease:"back.out(1.6)"')
+J.append(f'tl.fromTo("#cf em", {{opacity:0, x:-40}}, {{opacity:1, x:0, duration:.3, immediateRender:false}}, {wt(6, "factories") - .3:.2f});')
+def rpx(lat, lon):
+    n = 2 ** 8 * 256
+    return ((lon + 180) / 360 * n - 177 * 256, (1 - math.asinh(math.tan(math.radians(lat))) / math.pi) / 2 * n - 105 * 256)
+HUB = [("KISHANGARH", "MARBLE", 26.59, 74.86, "Kishangarh"), ("BHILWARA", "TEXTILE", 25.35, 74.63, "Bhilwara"), ("JODHPUR", "FURNITURE", 26.24, 73.02, "Jodhpur"), ("BIKANER", "WOOL", 28.02, 73.31, "Jodhpur")]
+jx8, jy8 = rpx(26.91, 75.79)
+hubs = ""
+for n, (nm, pr, la, lo, w) in enumerate(HUB):
+    x, y = rpx(la, lo)
+    wl = max(len(nm) * 24, len(pr) * 21) + 28; lx = -wl - 6 if nm == "KISHANGARH" else -10
+    hubs += (f'<path class="ol" id="ol{n}" pathLength="1" d="M{jx8:.0f} {jy8:.0f} Q{(jx8 + x) / 2:.0f} {(jy8 + y) / 2 - 140:.0f} {x:.0f} {y:.0f}"/>'
+             f'<g class="hb" id="hb{n}" transform="translate({x:.0f} {y:.0f})"><circle r="16"/><rect x="{lx}" y="24" width="{wl}" height="92" rx="10"/><text x="{lx + 16}" y="64" class="a">{nm}</text><text x="{lx + 16}" y="100" class="b">{pr}</text></g>')
+H.append(f'<div id="rmap"><div id="rcam"><img src="assets/img/raj8.jpg"/><svg viewBox="0 0 1792 1792" width="1792" height="1792">{hubs}'
+         f'<g id="jhub" transform="translate({jx8:.0f} {jy8:.0f})"><circle class="pl" r="30"/><circle r="22"/><rect x="-150" y="-112" width="300" height="70" rx="12"/><text x="0" y="-62" text-anchor="middle">JECC JAIPUR</text></g></svg></div><div class="vig"></div>'
+         f'<div class="ordt">ORDER &#8594; RAJASTHAN KI FACTORIES</div></div>')
+cxr, cyr = rpx(26.55, 74.45)
+J.append(f'tl.set("#rcam", {{transformOrigin:"0 0", x:{540 - cxr * 1.0:.0f}, y:{900 - cyr * 1.0:.0f}, scale:1.0}}, 0); tl.set("#rmap .ol", {{strokeDasharray:1, strokeDashoffset:1}}, 0); tl.set("#rmap .hb", {{opacity:0}}, 0);')
+tw6 = wt(6, "Waise") - .1
+fade("#rmap", tw6, S(7) + .05, .35)
+J.append(f'tl.fromTo("#rcam", {{scale:1.7, x:{540 - jx8 * 1.7:.0f}, y:{900 - jy8 * 1.7:.0f}}}, {{scale:1.12, x:{540 - cxr * 1.12:.0f}, y:{900 - cyr * 1.12:.0f}, duration:1.4, ease:"power2.inOut", immediateRender:false}}, {tw6:.2f});')
+J.append(f'tl.fromTo("#jhub .pl", {{scale:1, opacity:.9, transformOrigin:"50% 50%"}}, {{scale:3, opacity:0, duration:1, repeat:5, immediateRender:false}}, {tw6:.2f});')
+J.append(f'tl.to("#rmap .ol", {{strokeDashoffset:0, duration:.6, stagger:.2, ease:"power2.out"}}, {wt(6, "order seedha") - .2:.2f}); tl.to("#rmap .hb", {{opacity:1, duration:.25, stagger:.2}}, {wt(6, "order seedha") + .2:.2f});')
+J.append(f'tl.fromTo("#rmap .ordt", {{opacity:0, y:30}}, {{opacity:1, y:0, duration:.35, immediateRender:false}}, {wt(6, "order seedha") - .1:.2f});')
+sfx("whoosh", tw6, .3)
+for n in range(4): sfx("pop", wt(6, "order seedha") + .2 + n * .2, .22)
+src("Canton Fair (China Import &amp; Export Fair), Guangzhou &middot; held every spring &amp; autumn since 1957", wt(6, "China") - .2, wt(6, "Waise") - .1)
+# 7 expo + factory visit
 H.append('<div class="bgsolid" id="b7"></div>'); fade("#b7", S(7) - .2, S(8) + .1, .3)
-step(3, 7, "WORLD-CLASS SHOWS", "Jaipur ki taakat, duniya ka stage", S(7), S(8) - .05)
-SH = [("gems.jpg", "GEMS &amp; JEWELLERY", "gems"), ("textile.jpg", "TEXTILE", "textile"), ("marble.jpg", "MARBLE", "marble")]
-H.append('<div id="tri">' + "".join(f'<div class="tp" id="tp{n}"><div class="ph" style="background-image:url(assets/img/{f})"></div><b>{t}</b></div>' for n, (f, t, w) in enumerate(SH)) + '</div>')
+step(3, 7, "EXPO + FACTORY VISIT", "Buyer khud dekhe, wahin order de", S(7), S(8) - .05)
+SH = [("jecc.jpg", "1 &middot; EXPO @ JECC", "expo"), ("marble.jpg", "2 &middot; KISHANGARH MARBLE", "Kishangarh"), ("textile.jpg", "3 &middot; SANGANER CHHAPAI", "Sanganer")]
+H.append('<div id="tri">' + "".join(f'<div class="tp" id="tp{n}"><div class="ph" style="background-image:url(assets/img/{f})"></div><b>{t}</b></div>' for n, (f, t, w) in enumerate(SH)) + '<div class="ok" id="okd">&#9989; ORDER</div></div>')
 show("#tri", S(7), S(8) - .05, "{opacity:0}", "opacity:1, duration:.2")
 for n, (f, t, w) in enumerate(SH):
     tw = wt(7, w) - .2
     J.append(f'tl.fromTo("#tp{n}", {{opacity:0, rotationY:90, transformPerspective:1200}}, {{opacity:1, rotationY:0, duration:.5, ease:"back.out(1.4)", immediateRender:false}}, {tw:.2f}); tl.fromTo("#tp{n} .ph", {{scale:1.3}}, {{scale:1, duration:2.5, ease:"power2.out", immediateRender:false}}, {tw:.2f});')
     sfx("whoosh-short", tw, .25)
+J.append(f'tl.fromTo("#okd", {{opacity:0, scale:2.5}}, {{opacity:1, scale:1, duration:.4, ease:"back.out(2.5)", immediateRender:false}}, {wt(7, "order") - .2:.2f});'); sfx("impact-bass-1", wt(7, "order"), .35)
 # 8 palace: day / night split
 bg("b8", "amer.jpg", S(8) - .15, S(9) + .1, 1.2, 1.0, 0, 0, "brightness(.7) saturate(1.25)")
 step(4, 8, "MEET IN A PALACE", "Amer &middot; Nahargarh pe gala dinner", S(8), S(9) - .05)
@@ -281,7 +307,7 @@ for k in (1, 3, 5, 8, 10):
     J.append(f'tl.fromTo("#flash", {{opacity:0}}, {{opacity:.35, duration:.07, yoyo:true, repeat:1, immediateRender:false}}, {S(k) - .1:.2f});')
 
 # ---------- captions ----------
-HI = ["15 hazaar crore", "behtar", "Follow", "Singapore", "industry", "do guna", "sardiyon", "koi mausam nahi", "JECC Sitapura", "airport", "Meet in India", "decision-makers", "officer", "industrialist", "bhejo", "Convention Bureau", "bidding", "hotels ka cluster", "seedha connection", "gems", "textile", "marble", "sabse bade shows", "gala dinner", "Meet in a Palace", "incentive", "baarah mahine", "5,000", "2 direct", "8 indirect", "50,000 rozgaar", "hum hi", "Share"]
+HI = ["15 hazaar crore", "behtar", "Follow", "Singapore", "industry", "do guna", "sardiyon", "koi mausam nahi", "JECC Sitapura", "airport", "Meet in India", "decision-makers", "officer", "industrialist", "bhejo", "Convention Bureau", "bidding", "Canton Fair", "do baar", "factories", "Kishangarh", "Bhilwara", "Jodhpur", "factory visit", "Sanganer", "order de", "gala dinner", "Meet in a Palace", "incentive", "baarah mahine", "5,000", "2 direct", "8 indirect", "50,000 rozgaar", "hum hi", "Share"]
 def hl(t):
     for h in sorted(HI, key=len, reverse=True):
         i = t.lower().find(h.lower())
@@ -320,6 +346,12 @@ CSS = """@font-face{font-family:Anton;src:url(assets/fonts/anton.woff2)}@font-fa
 .pcard{position:absolute;left:70px;right:70px;top:200px;height:340px;z-index:25;opacity:0;border-radius:18px;overflow:hidden;border:4px solid #fff;box-shadow:0 30px 70px rgba(0,0,0,.7)}.pcard .ph{position:absolute;inset:0;background-size:cover;background-position:center}.pcard b{position:absolute;left:16px;bottom:14px;padding:6px 16px;border-radius:8px;background:#E9B949;color:#111;font:400 40px Anton}
 #cmp .col i.pic{display:block;height:230px;border-radius:16px;background-size:cover;background-position:center;border:3px solid rgba(255,255,255,.85);box-shadow:0 20px 40px rgba(0,0,0,.6)}#cmp .gd i.pic{border-color:#E9B949}#cmp .bar{height:300px!important}#cmp{top:470px!important}
 .dmk{position:absolute;left:0;right:0;top:230px;z-index:21;text-align:center}.dmk span{position:absolute;left:0;right:0;margin:0 auto;width:max-content;padding:10px 26px;border-radius:10px;background:rgba(0,0,0,.7);font:400 64px Anton;letter-spacing:.12em;color:#E9B949}
+#cf{position:absolute;left:60px;right:60px;top:620px;z-index:20;opacity:0;padding:24px;border-radius:18px;background:rgba(8,10,16,.88);border:3px solid #E31E24;text-align:center}#cf b{display:block;font:400 78px/1 Anton;color:#fff}#cf span{display:block;margin-top:12px;font:900 34px Mont;color:#cbd5e1}#cf span u{text-decoration:none;color:#111;background:#E9B949;padding:0 8px;border-radius:6px}#cf em{display:block;margin-top:14px;font:900 34px Mont;font-style:normal;color:#E9B949}
+#rmap{position:absolute;inset:0;z-index:3;opacity:0;overflow:hidden;background:#000}#rcam{position:absolute;left:0;top:0;transform-origin:0 0}#rcam img{display:block;filter:brightness(.8) saturate(1.2) contrast(1.1)}#rcam svg{position:absolute;left:0;top:0;overflow:visible}#rmap .vig{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,rgba(0,0,0,0) 35%,rgba(0,0,0,.75) 100%)}
+#rmap .ol{fill:none;stroke:#E9B949;stroke-width:8;stroke-linecap:round;filter:drop-shadow(0 0 10px #E9B949)}#rmap .hb circle{fill:#fff;stroke:#111;stroke-width:4}#rmap .hb rect{fill:rgba(8,10,16,.88);stroke:#E9B949;stroke-width:2}#rmap .hb text.a{font:400 40px Anton;fill:#fff}#rmap .hb text.b{font:900 26px Mont;fill:#E9B949}
+#jhub circle{fill:#E9B949;stroke:#fff;stroke-width:4}#jhub .pl{fill:rgba(233,185,73,.5);stroke:none}#jhub rect{fill:#E9B949}#jhub text{font:400 48px Anton;fill:#111}
+#rmap .ordt{position:absolute;left:0;right:0;margin:0 auto;width:max-content;top:1330px;padding:12px 26px;border-radius:10px;background:#E9B949;color:#111;font:400 46px Anton;opacity:0}
+#tri .ok{align-self:center;padding:10px 30px;border-radius:40px;background:#3CE65A;color:#06101c;font:400 52px Anton;opacity:0}
 #hk{position:absolute;left:0;right:0;top:520px;text-align:center;z-index:20;opacity:0}#hk small{font:900 30px Mont;letter-spacing:.22em;color:#fff}
 #hk .num{margin-top:18px;font:400 230px/1 Anton;color:#fff;text-shadow:0 0 60px rgba(233,185,73,.55)}#hk .num em{font-style:normal;color:#E9B949}#hk .num span{font-size:110px;margin-left:12px}
 #hk .sub{margin-top:8px;font:400 64px Anton;color:#fff;letter-spacing:.3em}
