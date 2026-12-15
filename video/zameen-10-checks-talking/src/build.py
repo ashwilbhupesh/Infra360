@@ -2,8 +2,8 @@
 import json, os
 P = "proj"
 LINES = [
-    "Rajasthan mein koi bhi zameen mat lena, jab tak ye 10 cheezein check nahi ki. Warna bahut badi cheating ho sakti hai.",
-    "Ek-ek karke samjhata hoon. Video save kar lo.",
+    "Zameen lene se pehle ye 10 cheezein check karo, warna cheating pakki.",
+    "Ek-ek karke batata hoon, video save kar lo.",
     "Pehla: asli maalik. Bechne wale ki pehchaan aur purane maalikon ki poori chain dekho. Ek kadi gayab, toh chain kachchi.",
     "Doosra: jamabandi. Usme bechne wale ka naam hai, aur namantaran hua hai? Registry se maalik bante ho, namantaran se record mein.",
     "Teesra: hissedaar. Zameen mein waaris ya partner hain, toh sabke sign chahiye. Ek bhi sign missing, toh case pakka.",
@@ -61,11 +61,11 @@ H.append('<div id="case"><b>CASE 01</b> | ASHWILLPOWER FILES | <i>&#2344;&#2350;
 show("#case", S(0), None, "{opacity:0}", "opacity:1, duration:.3")
 
 # ---------- 0 HOOK ----------
-H.append('<div id="hook"><b class="l1">RAJASTHAN MEIN</b><b class="l2">ZAMEEN MAT LENA</b><b class="l3">jab tak&hellip;</b></div>')
+H.append('<div id="hook"><b class="l1">ZAMEEN LENE SE PEHLE</b><b class="l2">YE 10 CHECK</b><b class="l3">warna&hellip;</b></div>')
 show("#hook", S(0) + .05, S(1) - .05, "{opacity:0}", "opacity:1, duration:.1")
 J.append(f'tl.fromTo("#hook .l1", {{opacity:0, x:-80}}, {{opacity:1, x:0, duration:.3, ease:"expo.out", immediateRender:false}}, {S(0) + .05:.2f});')
-J.append(f'tl.fromTo("#hook .l2", {{opacity:0, scaleX:0, transformOrigin:"0% 50%"}}, {{opacity:1, scaleX:1, duration:.35, ease:"expo.out", immediateRender:false}}, {wt(0, "zameen") - .1:.2f});')
-J.append(f'tl.fromTo("#hook .l3", {{opacity:0, x:60}}, {{opacity:1, x:0, duration:.3, immediateRender:false}}, {wt(0, "jab tak") - .1:.2f});')
+J.append(f'tl.fromTo("#hook .l2", {{opacity:0, scaleX:0, transformOrigin:"0% 50%"}}, {{opacity:1, scaleX:1, duration:.35, ease:"expo.out", immediateRender:false}}, {wt(0, "ye 10") - .1:.2f});')
+J.append(f'tl.fromTo("#hook .l3", {{opacity:0, x:60}}, {{opacity:1, x:0, duration:.3, immediateRender:false}}, {wt(0, "warna") - .1:.2f});')
 H.append('<div id="cheat">&#9888; CHEATING</div>')
 show("#cheat", wt(0, "cheating") - .15, S(1) - .05, "{opacity:0, scale:2.5, rotation:-12}", 'opacity:1, scale:1, rotation:-6, duration:.3, ease:"back.out(2.5)"')
 sfx("impact-bass-1", S(0) + .05, .4); sfx("impact-bass-1", wt(0, "cheating"), .4)
@@ -209,8 +209,8 @@ CSS = """@font-face{font-family:Deva;font-weight:700;src:url(assets/fonts/deva.w
 #talk{position:absolute;inset:0;width:1080px;height:1920px;object-fit:cover;z-index:1}#talk.ph .img{position:absolute;inset:0;background-size:cover;background-position:center;filter:blur(6px) brightness(.45)}
 #talk .you{position:absolute;left:0;right:0;top:1040px;text-align:center;color:rgba(255,255,255,.55)}#talk .you i{font-size:90px;font-style:normal}#talk .you b{display:block;font:400 70px Anton}#talk .you span{font:800 26px Mont}
 #topg{position:absolute;left:0;right:0;top:0;height:1120px;z-index:3;opacity:0;-webkit-mask-image:linear-gradient(180deg,#000 82%,transparent 100%);overflow:hidden}#topg .im{position:absolute;inset:-40px;background:url(assets/img/b_road.jpg) center/cover;filter:blur(2px) brightness(.32) saturate(.8)}#topg:after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 40%,rgba(0,0,0,0) 30%,rgba(0,0,0,.6) 100%)}
-#hook{position:absolute;left:60px;right:60px;top:220px;z-index:20;opacity:0}#hook b{display:block;font:400 118px/1.02 Anton;color:#fff;transform:skewX(-6deg);text-shadow:0 6px 30px rgba(0,0,0,.7)}
-#hook .l2{display:inline-block;margin-top:6px;padding:4px 20px;background:#E31E24;font-size:104px}#hook .l3{margin-top:8px;font-size:84px;text-align:right;font-weight:400;color:#fff;opacity:.95}
+#hook{position:absolute;left:60px;right:60px;top:220px;z-index:20;opacity:0}#hook b{display:block;font:400 104px/1.02 Anton;color:#fff;transform:skewX(-6deg);text-shadow:0 6px 30px rgba(0,0,0,.7)}
+#hook .l2{display:inline-block;margin-top:6px;padding:4px 20px;background:#E31E24;font-size:130px}#hook .l3{margin-top:8px;font-size:84px;text-align:right;font-weight:400;color:#fff;opacity:.95}
 #cheat{position:absolute;right:80px;top:700px;z-index:21;opacity:0;padding:12px 26px;border:6px solid #E31E24;color:#E31E24;font:400 72px Anton;background:rgba(0,0,0,.6);border-radius:10px}
 #lst{position:absolute;left:90px;right:90px;top:170px;z-index:20;opacity:0}#lst b{display:block;text-align:center;font:400 96px Anton;color:#fff;transform:skewX(-6deg);margin-bottom:16px}
 #lst .li{font:900 40px/1.5 Mont;color:#fff;border-bottom:2px dashed rgba(255,255,255,.35);font-style:italic}#lst .li i{display:inline-block;width:70px;color:#E9B949;font-style:normal}
