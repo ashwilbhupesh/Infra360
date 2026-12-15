@@ -3,19 +3,24 @@ import json, os
 P = "proj"
 LINES = [
     "Rajasthan mein koi bhi zameen mat lena, jab tak ye 10 cheezein check nahi ki. Warna bahut badi cheating ho sakti hai.",
-    "Ek-ek karke detail mein samjhata hoon. Video save kar lo.",
-    "Pehla: asli maalik. Bechne wala sach mein maalik hai? Uski pehchaan aur purane maalikon ki chain dekho.",
-    "Doosra: jamabandi. Usme uska naam hai ya nahi, aur namantaran ki entry hui hai ya nahi.",
-    "Teesra: hissedaar. Zameen mein waaris ya partner hain, toh sabke sign chahiye.",
-    "Chautha: loan ya case. Koi bank loan, court case, stay ya purana agreement toh nahi chal raha?",
-    "Paanchva: conversion. Kheti ki zameen pe ghar ya godaam banana hai, toh conversion zaroori hai.",
-    "Chhatha: patta aur layout. Plot hai toh patta, approved layout aur JDA se verification.",
-    "Saatva: naap aur kabza. Mauke pe naap karwao, aur dekho kabza kiska hai.",
-    "Aathva: raasta. Jo raasta dikh raha hai, wo kaagzon mein darj hai ya nahi?",
-    "Nauva: khatre. Adhigrahan, van bhoomi, naala ya high-tension line toh nahi?",
-    "Dasva: poora kharcha. Stamp duty, registry, brokerage, bakaya jodo, aur refund-kabze ki shartein likhit mein lo.",
-    "Poori checklist chahiye? Comment karo ZAMEEN, main DM kar dunga. Aur jo zameen dekh raha hai, use ye video bhejo.",
+    "Ek-ek karke samjhata hoon. Video save kar lo.",
+    "Pehla: asli maalik. Bechne wale ki pehchaan aur purane maalikon ki poori chain dekho. Ek kadi gayab, toh chain kachchi.",
+    "Doosra: jamabandi. Usme bechne wale ka naam hai, aur namantaran hua hai? Registry se maalik bante ho, namantaran se record mein.",
+    "Teesra: hissedaar. Zameen mein waaris ya partner hain, toh sabke sign chahiye. Ek bhi sign missing, toh case pakka.",
+    "Chautha: loan ya case. Koi bank loan, court case, stay ya purana agreement toh nahi? Girvi zameen li, toh paisa phasa.",
+    "Paanchva: conversion. Kheti ki zameen pe ghar ya godaam banana hai, toh conversion zaroori. Warna seal ka khatra.",
+    "Chhatha: patta aur layout. Plot hai toh patta, approved layout aur JDA se verify. Patta nahi, toh plot aapka nahi.",
+    "Saatva: naap aur kabza. Mauke pe naap karwao, kabza kiska hai dekho. Kaagaz pe 200 gaj, zameen pe 170 bhi nikalta hai.",
+    "Aathva: raasta. Jo raasta dikh raha hai, wo kaagzon mein darj hai? Darj nahi, toh kal band bhi ho sakta hai.",
+    "Nauva: khatre. Adhigrahan, van bhoomi, naala ya high-tension line toh nahi? Ek bhi hai, toh door raho.",
+    "Dasva: poora kharcha. Stamp duty, registry, brokerage, bakaya, sab jodo. Aur refund aur kabze ki shartein likhit mein lo.",
+    "Poori checklist chahiye? Comment karo ZAMEEN, main DM kar dunga. Aur jo dost zameen dekh raha hai, use ye video bhejo.",
 ]
+PUNCH = [("Ek kadi", 'EK KADI GAYAB =', '<r>CHAIN KACHCHI</r>'), ("Registry se", 'REGISTRY = <y>MAALIK</y>', 'NAMANTARAN = <y>RECORD</y>'),
+         ("Ek bhi sign", 'EK SIGN MISSING =', '<r>CASE PAKKA</r>'), ("Girvi", 'GIRVI ZAMEEN =', '<r>PAISA PHASA</r>'),
+         ("Warna", 'BINA CONVERSION =', '<r>SEAL KA KHATRA</r>'), ("Patta nahi", 'PATTA NAHI =', '<r>PLOT AAPKA NAHI</r>'),
+         ("Kaagaz pe", 'KAAGAZ PE <y>200 GAJ</y>', 'ZAMEEN PE <r>170?</r>'), ("Darj nahi", 'DARJ NAHI =', '<r>KAL RAASTA BAND</r>'),
+         ("Ek bhi hai", 'EK BHI KHATRA =', '<r>DOOR RAHO</r>'), ("Aur refund", 'REFUND + KABZA =', '<y>LIKHIT MEIN</y>')]
 VOICE = os.path.exists("rec/phrases.json")
 if VOICE: PH = json.load(open("rec/phrases.json"))
 else:
@@ -50,8 +55,10 @@ if os.path.exists(f"{P}/assets/talk.mp4"):
     H.append(f'<video id="talk" class="clip" src="assets/talk.mp4" data-start="0" data-duration="{END}" data-track-index="2" playsinline></video>')
 else:
     H.append('<div id="talk" class="ph"><div class="img" style="background-image:url(assets/img/hawa.jpg)"></div><div class="you"><i>&#127909;</i><b>AAPKA VIDEO</b><span>talking head yahan aayega</span></div></div>')
-H.append('<div id="topg"></div>')
-J.append(f'tl.fromTo("#topg", {{opacity:0}}, {{opacity:1, duration:.3, immediateRender:false}}, {S(0):.2f}); tl.to("#topg", {{opacity:0, duration:.3}}, {S(1) - .2:.2f});')
+H.append('<div id="topg"><div class="im"></div></div>')
+J.append(f'tl.fromTo("#topg", {{opacity:0}}, {{opacity:1, duration:.3, immediateRender:false}}, {S(0):.2f}); tl.to("#topg", {{opacity:0, duration:.3}}, {S(1) - .2:.2f}); tl.fromTo("#topg .im", {{scale:1}}, {{scale:1.25, duration:{END:.2f}, ease:"none", immediateRender:false}}, 0);')
+H.append('<div id="case"><b>CASE 01</b> | ASHWILLPOWER FILES | <i>&#2344;&#2350;&#2370;&#2344;&#2366; documents &middot; naam/number kalpanik</i><em>@ASHWILLPOWER</em></div>')
+show("#case", S(0), None, "{opacity:0}", "opacity:1, duration:.3")
 
 # ---------- 0 HOOK ----------
 H.append('<div id="hook"><b class="l1">RAJASTHAN MEIN</b><b class="l2">ZAMEEN MAT LENA</b><b class="l3">jab tak&hellip;</b></div>')
@@ -79,9 +86,12 @@ sfx("whoosh", S(1) - .1, .3)
 ORD = ["Pehla", "Doosra", "Teesra", "Chautha", "Paanchva", "Chhatha", "Saatva", "Aathva", "Nauva", "Dasva"]
 def head(n):
     k = n + 2; t = S(k); u = S(k + 1) - .05
-    w = round(min(u, t + max(3.4, .62 * (u - t))), 2)
+    P = wt(k, PUNCH[n][0]); w = round(P - .1, 2)
+    J.append(f'tl.fromTo("#pu{n} b", {{opacity:0, y:40, scale:.9}}, {{opacity:1, y:0, scale:1, duration:.3, stagger:.25, ease:"back.out(2)", immediateRender:false}}, {P - .05:.2f}); tl.to("#pu{n}", {{opacity:0, duration:.2}}, {u - .2:.2f}); tl.set("#pu{n}", {{opacity:1}}, 0);')
+    sfx("impact-bass-1", P, .35)
     a, sub = TT[n]
     if n: H.append('</div>')
+    H.append(f'<div class="pun" id="pu{n}"><b>{PUNCH[n][1]}</b><b>{PUNCH[n][2]}</b></div>')
     H.append(f'<div class="pt" id="pt{n}">')
     J.append(f'tl.set("#pt{n}", {{opacity:1}}, 0); tl.to("#pt{n}", {{opacity:0, duration:.3}}, {w - .3:.2f}); tl.set("#pt{n}", {{opacity:1}}, {t - .1:.2f});')
     J.append(f'tl.to("#topg", {{opacity:1, duration:.25}}, {t - .1:.2f}); tl.to("#topg", {{opacity:0, duration:.35}}, {w - .3:.2f});')
@@ -106,12 +116,12 @@ NOTE = '<small class="ill">Illustrative</small>'
 
 # 1 asli maalik: chain
 k, t, u = head(0)
-H.append('<div class="gfx" id="g0"><div class="chn">' + "".join(f'<div class="nd"><b>{y}</b><span>{w}</span></div>' + ('<i>&#10142;</i>' if j < 3 else '') for j, (y, w) in enumerate([("1995", "Maalik A"), ("2008", "Maalik B"), ("2019", "Maalik C"), ("AAJ", "Seller")])) + '</div><div class="idc">&#129706; PEHCHAAN &middot; AADHAAR / PAN MATCH</div>' + NOTE + '</div>')
+H.append('<div class="gfx" id="g0"><div class="chn">' + "".join(f'<div class="nd"><u>&#2357;&#2367;&#2325;&#2381;&#2352;&#2351; &#2346;&#2340;&#2381;&#2352;</u><b>{y}</b><span>{w}</span></div>' + ('<i>&#10142;</i>' if j < 3 else '') for j, (y, w) in enumerate([("1995", "Maalik A"), ("2008", "Maalik B"), ("2019", "Maalik C"), ("AAJ", "Seller")])) + '</div><div class="idc">&#129706; PEHCHAAN &middot; AADHAAR / PAN MATCH</div>' + NOTE + '</div>')
 show("#g0", t + .3, None, "{opacity:0}", "opacity:1, duration:.2"); pops("#g0 .nd, #g0 .chn i", t + .4, .15)
 J.append(f'tl.fromTo("#g0 .idc", {{opacity:0, y:30}}, {{opacity:1, y:0, duration:.3, immediateRender:false}}, {t + 1.6:.2f});')
 # 2 jamabandi
 k, t, u = head(1)
-H.append('<div class="gfx" id="g1"><div class="doc"><h4>JAMABANDI</h4><p>Khasra no. &middot; Rakba &middot; Khatedar</p><div class="rw" id="j1"><span>Naam</span><b>&#10004; SELLER</b></div><div class="rw" id="j2"><span>Namantaran</span><b>&#10004; ENTRY</b></div></div>' + NOTE + '</div>')
+H.append('<div class="gfx" id="g1"><div class="doc"><h5>&#2332;&#2350;&#2366;&#2348;&#2306;&#2342;&#2368; (&#2344;&#2350;&#2370;&#2344;&#2366;)</h5><h4>JAMABANDI</h4><p>&#2326;&#2360;&#2352;&#2366; &#2344;&#2306;. &middot; &#2352;&#2325;&#2348;&#2366; &middot; &#2326;&#2366;&#2340;&#2375;&#2342;&#2366;&#2352;</p><div class="wm">&#2344;&#2350;&#2370;&#2344;&#2366; &middot; SAMPLE</div><div class="seal">&#2340;&#2361;&#2360;&#2368;&#2354;&#2342;&#2366;&#2352;</div><div class="rw" id="j1"><span>Naam</span><b>&#10004; SELLER</b></div><div class="rw" id="j2"><span>Namantaran</span><b>&#10004; ENTRY</b></div></div>' + NOTE + '</div>')
 show("#g1", t + .4, u, "{opacity:0, y:60, rotation:4}", 'opacity:1, y:0, rotation:-2, duration:.45, ease:"back.out(1.5)"')
 pops("#j1", wt(k, "naam") - .1); pops("#j2", wt(k, "namantaran") - .1)
 sfx("click-soft", wt(k, "naam"), .3); sfx("click-soft", wt(k, "namantaran"), .3)
@@ -165,11 +175,11 @@ pops("#g9 .tot", wt(k, "jodo") - .1); pops("#g9 .lik", wt(k, "likhit") - .3); sf
 # ---------- 12 CTA ----------
 H.append('</div>')
 J.append(f'tl.to("#topg", {{opacity:1, duration:.3}}, {S(12) - .2:.2f});')
-H.append('<div id="cta"><div class="cm">COMMENT: <b>&ldquo;ZAMEEN&rdquo;</b></div><span>poori checklist DM mein</span><div class="sh">&#10150; Zameen dekhne waale ko bhejo</div></div>')
+H.append('<div id="cta"><div class="ok">&#10004; 10/10 CHECKED</div><div class="cm">COMMENT: <b>&ldquo;ZAMEEN&rdquo;</b></div><span>poori checklist DM mein</span><div class="sh">&#10150; Zameen dekhne waale ko bhejo</div></div>')
 show("#cta", S(12) - .1, None, "{opacity:0, y:-40}", 'opacity:1, y:0, duration:.4, ease:"expo.out"')
 J.append(f'tl.fromTo("#cta .sh", {{opacity:0, scale:.6}}, {{opacity:1, scale:1, duration:.35, ease:"back.out(2.5)", immediateRender:false}}, {wt(12, "bhejo") - .8:.2f});')
 J.append(f'tl.to("#cta .cm b", {{scale:1.12, duration:.3, yoyo:true, repeat:5}}, {wt(12, "ZAMEEN"):.2f});'); sfx("sparkle", wt(12, "ZAMEEN"), .35)
-H.append('<div id="bug">@ASHWILLPOWER</div>')
+
 
 # ---------- captions ----------
 HI = ["10 cheezein", "cheating", "save", "asli maalik", "chain", "jamabandi", "namantaran", "hissedaar", "sabke sign", "bank loan", "court case", "stay", "agreement", "conversion", "patta", "approved layout", "JDA", "naap", "kabza", "raasta", "kaagzon mein darj", "Adhigrahan", "van bhoomi", "naala", "high-tension line", "Stamp duty", "registry", "brokerage", "bakaya", "likhit mein", "ZAMEEN", "bhejo"]
@@ -193,19 +203,19 @@ for n, ph in enumerate(PH[:1]):
         J.append(f'tl.fromTo("#cp{ci}", {{opacity:0, scale:.88}}, {{opacity:1, scale:1, duration:.1, immediateRender:false}}, {max(.02, a_ - .04):.2f}); tl.to("#cp{ci}", {{opacity:0, duration:.04}}, {max(a_ + .1, b_ - .04):.2f});')
         ci += 1
 
-CSS = """@font-face{font-family:Anton;src:url(assets/fonts/anton.woff2)}@font-face{font-family:Mont;font-weight:700;src:url(assets/fonts/mont700.woff2)}@font-face{font-family:Mont;font-weight:800;src:url(assets/fonts/mont800.woff2)}@font-face{font-family:Mont;font-weight:900;src:url(assets/fonts/mont900.woff2)}
+CSS = """@font-face{font-family:Deva;font-weight:700;src:url(assets/fonts/deva.woff2)}@font-face{font-family:Anton;src:url(assets/fonts/anton.woff2)}@font-face{font-family:Mont;font-weight:700;src:url(assets/fonts/mont700.woff2)}@font-face{font-family:Mont;font-weight:800;src:url(assets/fonts/mont800.woff2)}@font-face{font-family:Mont;font-weight:900;src:url(assets/fonts/mont900.woff2)}
 *{margin:0;padding:0;box-sizing:border-box}html,body{width:1080px;height:1920px;overflow:hidden;background:#000}
 #root{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:Mont,sans-serif;background:#000}
 #talk{position:absolute;inset:0;width:1080px;height:1920px;object-fit:cover;z-index:1}#talk.ph .img{position:absolute;inset:0;background-size:cover;background-position:center;filter:blur(6px) brightness(.45)}
 #talk .you{position:absolute;left:0;right:0;top:1040px;text-align:center;color:rgba(255,255,255,.55)}#talk .you i{font-size:90px;font-style:normal}#talk .you b{display:block;font:400 70px Anton}#talk .you span{font:800 26px Mont}
-#topg{position:absolute;left:0;right:0;top:0;height:1100px;z-index:3;opacity:0;background:linear-gradient(180deg,rgba(0,0,0,.92) 0%,rgba(0,0,0,.75) 55%,rgba(0,0,0,0) 100%)}
+#topg{position:absolute;left:0;right:0;top:0;height:1120px;z-index:3;opacity:0;-webkit-mask-image:linear-gradient(180deg,#000 82%,transparent 100%);overflow:hidden}#topg .im{position:absolute;inset:-40px;background:url(assets/img/b_road.jpg) center/cover;filter:blur(2px) brightness(.32) saturate(.8)}#topg:after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 40%,rgba(0,0,0,0) 30%,rgba(0,0,0,.6) 100%)}
 #hook{position:absolute;left:60px;right:60px;top:220px;z-index:20;opacity:0}#hook b{display:block;font:400 118px/1.02 Anton;color:#fff;transform:skewX(-6deg);text-shadow:0 6px 30px rgba(0,0,0,.7)}
 #hook .l2{display:inline-block;margin-top:6px;padding:4px 20px;background:#E31E24;font-size:104px}#hook .l3{margin-top:8px;font-size:84px;text-align:right;font-weight:400;color:#fff;opacity:.95}
 #cheat{position:absolute;right:80px;top:700px;z-index:21;opacity:0;padding:12px 26px;border:6px solid #E31E24;color:#E31E24;font:400 72px Anton;background:rgba(0,0,0,.6);border-radius:10px}
 #lst{position:absolute;left:90px;right:90px;top:170px;z-index:20;opacity:0}#lst b{display:block;text-align:center;font:400 96px Anton;color:#fff;transform:skewX(-6deg);margin-bottom:16px}
 #lst .li{font:900 40px/1.5 Mont;color:#fff;border-bottom:2px dashed rgba(255,255,255,.35);font-style:italic}#lst .li i{display:inline-block;width:70px;color:#E9B949;font-style:normal}
 #prog{position:absolute;left:60px;right:60px;top:150px;z-index:22;opacity:0;display:flex;gap:8px}#prog i{flex:1;height:8px;border-radius:4px;background:rgba(255,255,255,.25)}
-.pt{position:absolute;inset:0;z-index:15}.hd{position:absolute;left:0;right:0;top:110px;z-index:21;text-align:center;opacity:0}
+.pt{position:absolute;inset:0;z-index:15}.hd{position:absolute;left:0;right:0;top:100px;z-index:21;text-align:center;opacity:0}
 .hd .num{font:400 220px/0.9 Anton;color:transparent;-webkit-text-stroke:3px rgba(255,255,255,.55);transform:skewX(-6deg)}
 .hd .bar{display:inline-block;margin-top:-90px;position:relative;padding:8px 34px 12px;border-radius:12px;background:#0b0b0b;border:3px solid #fff;box-shadow:0 10px 40px rgba(0,0,0,.6)}.hd .bar b{font:400 92px/1 Anton;color:#fff;transform:skewX(-6deg);display:inline-block}
 .hd span{display:block;margin-top:12px;font:900 34px Mont;color:#E9B949}
@@ -239,6 +249,12 @@ CSS = """@font-face{font-family:Anton;src:url(assets/fonts/anton.woff2)}@font-fa
 #cta{position:absolute;left:0;right:0;top:260px;z-index:20;opacity:0;text-align:center}#cta .cm{display:inline-block;padding:16px 40px;background:#0b0b0b;border-top:3px solid #fff;border-bottom:3px solid #fff;font:400 104px Anton;color:#fff;transform:skewX(-6deg)}#cta .cm b{display:inline-block;color:#E9B949;font-weight:400}
 #cta span{display:block;margin-top:14px;font:900 40px Mont;color:#fff;font-style:italic;text-shadow:0 4px 20px #000}#cta .sh{display:inline-block;margin-top:24px;padding:14px 34px;border-radius:40px;background:#E9B949;color:#111;font:900 36px Mont}
 #bug{position:absolute;right:40px;top:60px;z-index:30;font:900 22px Mont;letter-spacing:.1em;color:rgba(255,255,255,.75);text-shadow:0 2px 8px #000}
+#case{position:absolute;left:40px;right:40px;top:44px;z-index:40;opacity:0;font:800 19px Mont;color:rgba(255,255,255,.8);white-space:nowrap}#case b{padding:2px 8px;border-radius:4px;background:#E9B949;color:#111}#case i{font-family:Deva,Mont;font-style:italic}#case em{float:right;font-style:normal;letter-spacing:.08em}
+.pun{position:absolute;left:30px;right:30px;top:820px;z-index:24;text-align:center}.pun b{opacity:0;display:block;font:900 64px/1.12 Mont;color:#fff;text-shadow:0 4px 0 #000,0 0 30px rgba(0,0,0,.9),0 0 8px #000}.pun r{color:#FF3B3F}.pun y{color:#F5CE3E}
+.doc{position:relative;overflow:hidden}.doc h5{text-align:center;font:700 26px Deva;color:#7a5c1e}.doc p{font-family:Deva,Mont!important}.wm{position:absolute;left:-40px;right:-40px;top:46%;text-align:center;transform:rotate(-18deg);font:700 70px Deva,Mont;color:rgba(200,40,40,.13);pointer-events:none}
+.seal{position:absolute;right:40px;top:24px;width:110px;height:110px;border-radius:50%;border:4px double rgba(40,60,160,.6);display:flex;align-items:center;justify-content:center;font:700 20px Deva;color:rgba(40,60,160,.7);transform:rotate(-14deg)}
+.chn .nd u{display:block;text-decoration:none;font:700 16px Deva;color:#7a5c1e;border-bottom:1px solid #ccc;margin-bottom:4px}
+#cta .ok{display:inline-block;margin-bottom:22px;padding:10px 30px;border-radius:40px;background:#16a34a;color:#fff;font:900 38px Mont}
 .cp{position:absolute;left:40px;right:40px;top:1560px;text-align:center;opacity:0;z-index:35}.cp div{display:inline-block;padding:4px 20px 8px;border-radius:10px;background:#fff;font:900 56px/1.12 Mont;color:#111;box-shadow:0 8px 24px rgba(0,0,0,.45)}.y{color:#111;background:#E9B949;border-radius:6px;padding:0 6px}"""
 
 audio = (f'<audio id="voice" class="clip" src="assets/voice.wav" data-start="0" data-duration="{END}" data-track-index="1" data-volume="1"></audio><audio id="music" class="clip" src="assets/music.mp3" data-start="0" data-duration="{END}" data-track-index="10" data-volume="0.1" data-fade-out="1.5"></audio>' if VOICE
