@@ -2,29 +2,29 @@
 import json, os
 P = "proj"
 LINES = [
-    "Jaipur mein property: kis mein invest karo, aur kya sirf tab lo jab khud use karna ho.",
-    "Pehle invest wali list.",
-    "Ek: JDA approved residential plot. Patta ho, area grow kar raha ho, toh zameen ki value badhti hai.",
-    "Do: highway ke paas zameen. Ring Road ya naye expressway ke paas, par paanch-das saal ki soch ke saath.",
-    "Teen: main road pe ground floor shop. Kiraya bhi aata hai, value bhi badhti hai.",
-    "Chaar: warehouse ya industrial plot. Company lambe time ke liye kiraye pe leti hai.",
-    "Ab wo, jo sirf tab lo jab khud use karna ho.",
+    "Jaipur mein property: kis mein invest karo, aur kis mein nahi, jab tak khud use na karna ho.",
+    "Pehle invest.",
+    "Ek: khet ki zameen. Shehar ke badhte kinaare pe, sahi kaagzon ke saath. Zameen sabse lambi race jeetti hai.",
+    "Do: residential plot ya kothi. JDA approved, patta ke saath. Zameen bhi aapki, value bhi aapki.",
+    "Teen: warehouse. Company lambe time ke liye kiraye pe leti hai, kiraya steady aata hai.",
+    "Chaar: industrial plot. RIICO area mein, jahan udyog badh rahe hain, wahan demand bhi badhti hai.",
+    "Ab don't invest. Inhe sirf tab lo, jab khud use karna ho.",
     "Ek: high-rise flat. Building purani hoti hai, maintenance badhta hai. Rehna hai toh lo, investment ke liye nahi.",
     "Do: builder floor. Zameen mein hissa chhota, aur resale mushkil.",
-    "Teen: mall mein shop. Kai mall khaali pade hain. Khud dukaan chalani hai, toh hi lo.",
-    "Chaar: farmhouse ya resort plot. Shauk ke liye theek, return ke liye nahi.",
+    "Teen: commercial office space. Supply bahut zyada hai, toh khaali padne ka risk bhi.",
+    "Chaar: mall mein shop. Kai mall khaali pade hain. Khud dukaan chalani hai, toh hi lo.",
     "Aapke paas kaunsi property hai? Comment mein likho. Aur jo flat ko investment samajh raha hai, use ye video bhejo.",
 ]
 # (line idx, column, slot, label, image|svg, punch word, punch1, punch2)
 ITEMS = [
-    (2, 0, 0, "APPROVED PLOT", "svg:plot", "Patta ho", 'PATTA + GROWING AREA =', '<y>ZAMEEN BADHTI HAI</y>'),
-    (3, 0, 1, "HIGHWAY KI ZAMEEN", "exp.jpg", "par paanch", '<y>5-10 SAAL</y> KA', 'SABAR CHAHIYE'),
-    (4, 0, 2, "MAIN ROAD SHOP", "shop.jpg", "Kiraya", 'KIRAYA <y>+</y> VALUE', '<y>DONO</y>'),
-    (5, 0, 3, "WAREHOUSE", "b_wh.jpg", "Company", 'LAMBA LEASE =', '<y>STEADY KIRAYA</y>'),
+    (2, 0, 0, "AGRICULTURAL LAND", "b_field.jpg", "Zameen sabse", 'ZAMEEN JEETTI HAI', '<y>LAMBI RACE</y>'),
+    (3, 0, 1, "RESIDENTIAL PLOT / KOTHI", "b_home.jpg", "Zameen bhi", 'ZAMEEN BHI <y>AAPKI</y>', 'VALUE BHI <y>AAPKI</y>'),
+    (4, 0, 2, "WAREHOUSE", "b_wh.jpg", "kiraya steady", 'LAMBA LEASE =', '<y>STEADY KIRAYA</y>'),
+    (5, 0, 3, "INDUSTRIAL PLOT", "refinery.jpg", "wahan demand", 'UDYOG BADHE =', '<y>DEMAND BADHE</y>'),
     (7, 1, 0, "HIGH-RISE FLAT", "tower.jpg", "Rehna", 'REHNA HAI TOH <y>HAAN</y>', 'INVESTMENT KE LIYE <r>NAA</r>'),
     (8, 1, 1, "BUILDER FLOOR", "svg:floor", "Zameen mein", 'ZAMEEN MEIN HISSA', '<r>CHHOTA</r>'),
-    (9, 1, 2, "MALL MEIN SHOP", "mall.jpg", "Kai mall", 'FOOTFALL NAHI =', '<r>KIRAYA NAHI</r>'),
-    (10, 1, 3, "FARMHOUSE", "b_resort.jpg", "Shauk", 'SHAUK KE LIYE <y>HAAN</y>', 'RETURN KE LIYE <r>NAA</r>'),
+    (9, 1, 2, "COMMERCIAL SPACE", "svg:office", "toh khaali", 'SUPPLY ZYADA =', '<r>KHAALI KA RISK</r>'),
+    (10, 1, 3, "SHOP IN A MALL", "mall.jpg", "Kai mall", 'FOOTFALL NAHI =', '<r>KIRAYA NAHI</r>'),
 ]
 VOICE = os.path.exists("rec/phrases.json")
 if VOICE: PH = json.load(open("rec/phrases.json"))
@@ -56,6 +56,7 @@ def show(sel, t, until=None, f="{opacity:0, y:30}", to='opacity:1, y:0, duration
 
 SVG = {
     "plot": '<svg viewBox="0 0 300 220"><rect width="300" height="220" fill="#e9e3d2"/><rect x="0" y="95" width="300" height="30" fill="#9ca3af"/>' + "".join(f'<rect x="{10 + c * 72}" y="{10 + r * 125}" width="62" height="75" fill="#fff" stroke="#555" stroke-width="2"/>' for r in range(2) for c in range(4)) + '<rect x="154" y="135" width="62" height="75" fill="#E9B949" stroke="#111" stroke-width="4"/><text x="185" y="180" text-anchor="middle" font-family="Anton" font-size="22">PATTA</text></svg>',
+    "office": '<svg viewBox="0 0 300 220"><rect width="300" height="220" fill="#c7d2fe"/><rect x="60" y="14" width="180" height="200" fill="#e2e8f0" stroke="#334155" stroke-width="3"/>' + "".join(f'<rect x="{72 + j * 42}" y="{26 + i * 38}" width="32" height="26" fill="{"#fff" if (i + j) % 2 else "#93c5fd"}" stroke="#64748b"/>' for i in range(5) for j in range(4)) + '<rect x="80" y="90" width="140" height="34" fill="#E31E24"/><text x="150" y="115" text-anchor="middle" font-family="Anton" font-size="24" fill="#fff">TO LET</text></svg>',
     "floor": '<svg viewBox="0 0 300 220"><rect width="300" height="220" fill="#cfd8e3"/><rect x="70" y="20" width="160" height="190" fill="#f1f5f9" stroke="#334155" stroke-width="3"/>' + "".join(f'<rect x="70" y="{20 + i * 47.5}" width="160" height="47.5" fill="{"#E9B949" if i == 2 else "none"}" stroke="#334155" stroke-width="2"/>' + "".join(f'<rect x="{88 + j * 44}" y="{32 + i * 47.5}" width="28" height="22" fill="#93c5fd"/>' for j in range(3)) for i in range(4)) + '<rect x="40" y="208" width="220" height="10" fill="#7c5c2e"/><text x="236" y="138" font-family="Anton" font-size="17" fill="#111">AAPKA</text></svg>',
 }
 def media(m, cls="im"):
@@ -69,16 +70,16 @@ else:
 H.append('<div id="topg"></div><div id="botg"></div>')
 
 # title
-H.append('<div id="ttl"><div class="t1">INVEST KARO <i>ya</i></div><div class="t2">SIRF KHUD KE LIYE LO?</div></div>')
+H.append('<div id="ttl"><div class="t1">INVEST <i>ya</i> DON&rsquo;T INVEST</div><div class="t2">JAIPUR REAL ESTATE</div></div>')
 J.append(f'tl.fromTo("#ttl .t1", {{opacity:0, y:-60}}, {{opacity:1, y:0, duration:.35, ease:"expo.out", immediateRender:false}}, {S(0):.2f});')
-J.append(f'tl.fromTo("#ttl .t2", {{opacity:0, scaleX:0}}, {{opacity:1, scaleX:1, duration:.4, ease:"expo.out", immediateRender:false}}, {wt(0, "sirf") - .1 if "sirf" in LINES[0] else wt(0, "jab khud") - .3:.2f});')
+J.append(f'tl.fromTo("#ttl .t2", {{opacity:0, scaleX:0}}, {{opacity:1, scaleX:1, duration:.4, ease:"expo.out", immediateRender:false}}, {wt(0, "aur kis") - .1:.2f});')
 J.append(f'tl.set("#ttl", {{opacity:1}}, 0);')
-sfx("impact-bass-1", S(0), .4); sfx("whoosh", wt(0, "jab khud") - .3, .3)
+sfx("impact-bass-1", S(0), .4); sfx("whoosh", wt(0, "aur kis") - .2, .3)
 H.append('<div id="disc">Meri raay &middot; financial advice nahi &middot; har deal alag hoti hai</div>')
 show("#disc", S(0) + .5, None, "{opacity:0}", "opacity:1, duration:.4")
 
 # board
-cols = [("INVEST &#10004;", "inv"), ("SIRF USE KE LIYE", "use")]
+cols = [("INVEST", "inv"), ("DON&rsquo;T<br>INVEST", "use")]
 bh = '<div id="brd"><div class="cols">'
 for c, (hd, cl) in enumerate(cols):
     bh += f'<div class="col {cl}" id="col{c}"><div class="ch">{hd}</div><div class="tiles">'
@@ -100,7 +101,7 @@ sfx("impact-bass-1", S(1), .3); sfx("impact-bass-1", S(6), .3)
 for n, (k, c, sl, lab, m, pw, p1, p2) in enumerate(ITEMS):
     t = S(k); u = S(k + 1) - .05; PT = wt(k, pw)
     nums = ["EK", "DO", "TEEN", "CHAAR"]
-    H.append(f'<div class="big {"g" if c == 0 else "r"}" id="bg{n}"><div class="bn">{nums[sl]}</div>{media(m, "bim")}<div class="bl">{lab}</div><div class="bt">{"&#10004; INVEST" if c == 0 else "&#9888; SIRF USE"}</div></div>')
+    H.append(f'<div class="big {"g" if c == 0 else "r"}" id="bg{n}"><div class="bn">{nums[sl]}</div>{media(m, "bim")}<div class="bl">{lab}</div><div class="bt">{"&#10004; INVEST" if c == 0 else "&#10008; DON&rsquo;T"}</div></div>')
     J.append(f'tl.fromTo("#bg{n}", {{opacity:0, scale:.6, rotation:{-6 if c == 0 else 6}}}, {{opacity:1, scale:1, rotation:{-2 if c == 0 else 2}, duration:.45, ease:"back.out(1.6)", immediateRender:false}}, {t - .05:.2f});')
     J.append(f'tl.fromTo("#bg{n} .bim", {{scale:1.15}}, {{scale:1, duration:{PT - t:.2f}, ease:"none", immediateRender:false}}, {t:.2f});')
     J.append(f'tl.fromTo("#bg{n} .bt", {{opacity:0, scale:2, rotation:-14}}, {{opacity:1, scale:1, rotation:-8, duration:.3, ease:"back.out(2.5)", immediateRender:false}}, {t + .6:.2f});')
@@ -123,7 +124,7 @@ sfx("sparkle", S(11), .35)
 
 # captions only on bridge lines (no punch there)
 CAPL = [0, 1, 6]
-HI = ["invest", "khud use", "sirf"]
+HI = ["invest", "khud use", "nahi"]
 def hl(t):
     for h in HI:
         i = t.lower().find(h)
@@ -152,13 +153,13 @@ CSS = """@font-face{font-family:Anton;src:url(assets/fonts/anton.woff2)}@font-fa
 #topg{position:absolute;left:0;right:0;top:0;height:420px;z-index:3;background:linear-gradient(180deg,rgba(0,0,0,.6),rgba(0,0,0,0))}
 #botg{position:absolute;left:0;right:0;bottom:0;height:1000px;z-index:3;background:linear-gradient(0deg,rgba(0,0,0,.85) 55%,rgba(0,0,0,0))}
 #ttl{position:absolute;left:0;right:0;top:120px;z-index:20;text-align:center;opacity:0}
-#ttl .t1{display:inline-block;padding:10px 40px 14px;border-radius:14px;background:#0b0b0b;font:400 96px/1 Anton;color:#fff;opacity:0}#ttl .t1 i{font-family:Mont;font-weight:900;font-size:60px;color:#bbb}
+#ttl .t1{display:inline-block;padding:10px 40px 14px;border-radius:14px;background:#0b0b0b;font:400 84px/1 Anton;color:#fff;opacity:0}#ttl .t1 i{font-family:Mont;font-weight:900;font-size:60px;color:#bbb}
 #ttl .t2{display:block;width:max-content;margin:-6px auto 0;padding:10px 36px 14px;border-radius:14px;background:#0b0b0b;font:400 84px/1 Anton;color:#F5E33E;opacity:0}
 #disc{position:absolute;left:0;right:0;top:372px;z-index:20;text-align:center;opacity:0;font:800 22px Mont;color:rgba(255,255,255,.7);text-shadow:0 2px 8px #000}
 #brd{position:absolute;left:30px;right:30px;top:1160px;z-index:25;opacity:0;padding:12px;border-radius:20px;background:rgba(15,15,15,.88);border:2px solid rgba(255,255,255,.25)}
 #brd .cols{display:flex;gap:12px}.col{flex:1;transform-origin:50% 0}.col+.col{border-left:3px solid #fff;padding-left:12px}
 .ch{height:96px;display:flex;align-items:center;justify-content:center;font:900 52px/1 Georgia,serif;letter-spacing:.02em;border-bottom:3px solid #fff;margin-bottom:12px}
-.inv .ch{color:#3BE36A}.use .ch{color:#FF2D3A;font-size:44px}
+.inv .ch{color:#3BE36A;font-size:64px}.use .ch{color:#FF2D3A;font-size:46px;line-height:1}
 .tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .tile{position:relative;height:270px;border-radius:8px;overflow:hidden;background:#222;opacity:0}
 .tile .lb{position:absolute;left:0;right:0;top:0;z-index:2;height:58px;display:flex;align-items:center;justify-content:center;text-align:center;padding:0 6px;background:#B3141C;color:#fff;font:900 22px/1.05 Mont}
