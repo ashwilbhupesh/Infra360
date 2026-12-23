@@ -17,9 +17,9 @@ LINES = [
     "Poori checklist chahiye? Comment karo ZAMEEN, main DM kar dunga. Aur jo dost zameen dekh raha hai, use ye video bhejo.",
 ]
 PUNCH = [("Ek kadi", 'EK KADI GAYAB =', '<r>CHAIN KACHCHI</r>'), ("Registry se", 'REGISTRY = <y>MAALIK</y>', 'NAMANTARAN = <y>RECORD</y>'),
-         ("Ek bhi sign", 'EK SIGN MISSING =', '<r>CASE PAKKA</r>'), ("Girvi", 'GIRVI ZAMEEN =', '<r>PAISA PHASA</r>'),
+         ("Ek bhi sign", 'EK SIGN MISSING =', '<r>CASE HO SAKTA HAI</r>'), ("Girvi", 'GIRVI ZAMEEN =', '<r>PAISA PHASA</r>'),
          ("Warna", 'BINA CONVERSION =', '<r>SEAL KA KHATRA</r>'), ("Patta nahi", 'PATTA NAHI =', '<r>PLOT AAPKA NAHI</r>'),
-         ("Kaagaz pe", 'KAAGAZ PE <y>200 GAJ</y>', 'ZAMEEN PE <r>170?</r>'), ("Darj nahi", 'DARJ NAHI =', '<r>KAL RAASTA BAND</r>'),
+         ("Kaagaz mein", 'KAAGAZ MEIN <y>200 GAJ</y>', 'ZAMEEN PE <r>170?</r>'), ("Darj nahi", 'DARJ NAHI =', '<r>KAL RAASTA BAND</r>'),
          ("Ek bhi hai", 'EK BHI KHATRA =', '<r>DOOR RAHO</r>'), ("Aur refund", 'REFUND + KABZA =', '<y>LIKHIT MEIN</y>')]
 VOICE = os.path.exists("rec/phrases.json")
 if VOICE: PH = json.load(open("rec/phrases.json"))
@@ -41,7 +41,7 @@ def wt(k, w, n=1):
     s = PH[k]["t"].lower(); i = -1
     for _ in range(n): i = s.find(w.lower(), i + 1)
     assert i >= 0, (k, w); return round(tchar(k, i), 2)
-END = round(E(12) + 2.5, 2)
+END = 95.7 if VOICE else round(E(12) + 2.5, 2)
 H, J, SFX = [], [], []
 def sfx(n, t, v=.3): SFX.append(f'<audio id="sx{len(SFX)}" class="clip" src="assets/sfx/{n}.mp3" data-start="{max(0, t):.2f}" data-duration="2" data-track-index="{20 + len(SFX)}" data-volume="{v}"></audio>')
 def show(sel, t, until=None, f="{opacity:0, y:30}", to='opacity:1, y:0, duration:.35, ease:"power3.out"'):
@@ -52,23 +52,21 @@ GOLD, RED = "#E9B949", "#E31E24"
 
 # ---------- talking-head layer (placeholder until recording arrives) ----------
 if os.path.exists(f"{P}/assets/talk.mp4"):
-    H.append(f'<video id="talk" class="clip" src="assets/talk.mp4" data-start="0" data-duration="{END}" data-track-index="2" playsinline></video>')
+    H.append(f'<video id="talk" class="clip" src="assets/talk.mp4" data-start="0" data-duration="{END}" data-track-index="2" muted playsinline></video>')
 else:
     H.append('<div id="talk" class="ph"><div class="img" style="background-image:url(assets/img/hawa.jpg)"></div><div class="you"><i>&#127909;</i><b>AAPKA VIDEO</b><span>talking head yahan aayega</span></div></div>')
 H.append('<div id="topg"><div class="im"></div></div>')
-J.append(f'tl.fromTo("#topg", {{opacity:0}}, {{opacity:1, duration:.3, immediateRender:false}}, {S(0):.2f}); tl.to("#topg", {{opacity:0, duration:.3}}, {S(1) - .2:.2f}); tl.fromTo("#topg .im", {{scale:1}}, {{scale:1.25, duration:{END:.2f}, ease:"none", immediateRender:false}}, 0);')
+J.append(f'tl.set("#topg", {{opacity:0}}, 0); tl.fromTo("#topg .im", {{scale:1}}, {{scale:1.25, duration:{END:.2f}, ease:"none", immediateRender:false}}, 0);')
 H.append('<div id="case"><b>CASE 01</b> | ASHWILLPOWER FILES | <i>&#2344;&#2350;&#2370;&#2344;&#2366; documents &middot; naam/number kalpanik</i><em>@ASHWILLPOWER</em></div>')
 show("#case", S(0), None, "{opacity:0}", "opacity:1, duration:.3")
 
 # ---------- 0 HOOK ----------
-H.append('<div id="hook"><b class="l1">ZAMEEN LENE SE PEHLE</b><b class="l2">YE 10 CHECK</b><b class="l3">warna&hellip;</b></div>')
-show("#hook", S(0) + .05, S(1) - .05, "{opacity:0}", "opacity:1, duration:.1")
+H.append('<div id="hook"><b class="l1">ZAMEEN KHARIDNE SE PEHLE</b><b class="l2">YE 10 BAATEIN</b><b class="l3">achhe se jaan lo&hellip;</b></div>')
+show("#hook", S(0) + .05, S(2) - .1, "{opacity:0}", "opacity:1, duration:.1")
 J.append(f'tl.fromTo("#hook .l1", {{opacity:0, x:-80}}, {{opacity:1, x:0, duration:.3, ease:"expo.out", immediateRender:false}}, {S(0) + .05:.2f});')
-J.append(f'tl.fromTo("#hook .l2", {{opacity:0, scaleX:0, transformOrigin:"0% 50%"}}, {{opacity:1, scaleX:1, duration:.35, ease:"expo.out", immediateRender:false}}, {wt(0, "ye 10") - .1:.2f});')
-J.append(f'tl.fromTo("#hook .l3", {{opacity:0, x:60}}, {{opacity:1, x:0, duration:.3, immediateRender:false}}, {wt(0, "warna") - .1:.2f});')
-H.append('<div id="cheat">&#9888; CHEATING</div>')
-show("#cheat", wt(0, "cheating") - .15, S(1) - .05, "{opacity:0, scale:2.5, rotation:-12}", 'opacity:1, scale:1, rotation:-6, duration:.3, ease:"back.out(2.5)"')
-sfx("impact-bass-1", S(0) + .05, .4); sfx("impact-bass-1", wt(0, "cheating"), .4)
+J.append(f'tl.fromTo("#hook .l2", {{opacity:0, scaleX:0, transformOrigin:"0% 50%"}}, {{opacity:1, scaleX:1, duration:.35, ease:"expo.out", immediateRender:false}}, {wt(0, "das baatein") - .1:.2f});')
+J.append(f'tl.fromTo("#hook .l3", {{opacity:0, x:60}}, {{opacity:1, x:0, duration:.3, immediateRender:false}}, {wt(0, "achhe") - .1:.2f});')
+sfx("impact-bass-1", S(0) + .05, .4); sfx("impact-bass-1", wt(0, "das baatein"), .4)
 
 # ---------- 1 LIST ----------
 TT = [("ASLI MAALIK", "Pehchaan + maalikon ki chain"), ("JAMABANDI", "Naam + namantaran ki entry"), ("HISSEDAAR", "Waaris / partner, sabke sign"),
@@ -135,7 +133,7 @@ k, t, u = head(3)
 card("c3", "b_statue.jpg", t + .3, u, top=420, h=400, tag="CASE?")
 H.append('<div class="tags" id="g3">' + "".join(f'<b id="tg3{j}">{x}</b>' for j, x in enumerate(["&#127974; BANK LOAN", "&#9878; COURT CASE", "&#9995; STAY", "&#128221; PURANA AGREEMENT"])) + '</div>')
 show("#g3", t + .3, u, "{opacity:0}", "opacity:1, duration:.2")
-for j, w in enumerate(["bank loan", "court case", "stay", "agreement"]): pops(f"#tg3{j}", wt(k, w) - .15); sfx("pop", wt(k, w), .25)
+for j, (w, nn) in enumerate([("loan", 2), ("court case", 1), ("stay", 1), ("purana", 1)]): pops(f"#tg3{j}", wt(k, w, nn) - .15); sfx("pop", wt(k, w, nn), .25)
 # 5 conversion
 k, t, u = head(4)
 H.append('<div class="gfx" id="g4"><div class="cv"><div class="pc" style="background-image:url(assets/img/b_field.jpg)"><b>KHETI</b></div><i>&#10142;</i><div class="pc" style="background-image:url(assets/img/b_home.jpg)"><b>GHAR</b></div><div class="pc" style="background-image:url(assets/img/b_wh.jpg)"><b>GODAAM</b></div></div><div class="stamp">CONVERSION ZAROORI</div></div>')
@@ -153,7 +151,7 @@ k, t, u = head(6)
 H.append('<div class="gfx" id="g6"><div class="site" style="background-image:url(assets/img/b_clear.jpg)"><svg viewBox="0 0 900 520"><polygon id="bnd" points="150,110 760,80 800,440 120,460" pathLength="1"/>' + "".join(f'<circle cx="{x}" cy="{y}" r="16"/>' for x, y in [(150, 110), (760, 80), (800, 440), (120, 460)]) + '</svg><b class="m1">NAAP &#10004;</b><b class="m2">KABZA KISKA?</b></div></div>')
 show("#g6", t + .3, u, "{opacity:0, scale:.9}", 'opacity:1, scale:1, duration:.4, ease:"power3.out"')
 J.append(f'tl.fromTo("#bnd", {{strokeDasharray:1, strokeDashoffset:1}}, {{strokeDashoffset:0, duration:1, ease:"power2.inOut", immediateRender:false}}, {wt(k, "naap") - .2:.2f});')
-pops("#g6 .m1", wt(k, "karwao") - .1); pops("#g6 .m2", wt(k, "kabza", 2) - .2)
+pops("#g6 .m1", wt(k, "karwa") - .1); pops("#g6 .m2", wt(k, "kabza", 2) - .2)
 # 8 raasta
 k, t, u = head(7)
 card("c7", "b_road.jpg", t + .3, u, top=420, h=460, tag="RAASTA")
@@ -170,15 +168,15 @@ H.append('<div class="gfx" id="g9"><div class="stack">' + "".join(f'<div class="
 show("#g9", t + .3, u, "{opacity:0}", "opacity:1, duration:.2")
 pops("#sr0", t + .4)
 for j, w in enumerate(["stamp", "registry", "brokerage", "bakaya"]): pops(f"#sr{j + 1}", wt(k, w) - .15, 0); sfx("click-soft", wt(k, w), .25)
-pops("#g9 .tot", wt(k, "jodo") - .1); pops("#g9 .lik", wt(k, "likhit") - .3); sfx("impact-bass-1", wt(k, "likhit"), .35)
+pops("#g9 .tot", wt(k, "jod ke") - .1); pops("#g9 .lik", wt(k, "likhit") - .3); sfx("impact-bass-1", wt(k, "likhit"), .35)
 
 # ---------- 12 CTA ----------
 H.append('</div>')
-J.append(f'tl.to("#topg", {{opacity:1, duration:.3}}, {S(12) - .2:.2f});')
-H.append('<div id="cta"><div class="ok">&#10004; 10/10 CHECKED</div><div class="cm">COMMENT: <b>&ldquo;ZAMEEN&rdquo;</b></div><span>poori checklist DM mein</span><div class="sh">&#10150; Zameen dekhne waale ko bhejo</div></div>')
+
+H.append('<div id="cta"><div class="ok">&#10004; 10/10 CHECKED</div><div class="cm">REEL <b>SAVE</b> KARO</div><span>poori checklist yahi hai</span><div class="sh">&#10150; Doston ko share karo</div></div>')
 show("#cta", S(12) - .1, None, "{opacity:0, y:-40}", 'opacity:1, y:0, duration:.4, ease:"expo.out"')
-J.append(f'tl.fromTo("#cta .sh", {{opacity:0, scale:.6}}, {{opacity:1, scale:1, duration:.35, ease:"back.out(2.5)", immediateRender:false}}, {wt(12, "bhejo") - .8:.2f});')
-J.append(f'tl.to("#cta .cm b", {{scale:1.12, duration:.3, yoyo:true, repeat:5}}, {wt(12, "ZAMEEN"):.2f});'); sfx("sparkle", wt(12, "ZAMEEN"), .35)
+J.append(f'tl.fromTo("#cta .sh", {{opacity:0, scale:.6}}, {{opacity:1, scale:1, duration:.35, ease:"back.out(2.5)", immediateRender:false}}, {wt(12, "share") - .2:.2f});')
+J.append(f'tl.to("#cta .cm b", {{scale:1.12, duration:.3, yoyo:true, repeat:5}}, {wt(12, "save"):.2f});'); sfx("sparkle", wt(12, "save"), .35)
 
 
 # ---------- captions ----------
@@ -209,8 +207,8 @@ CSS = """@font-face{font-family:Deva;font-weight:700;src:url(assets/fonts/deva.w
 #talk{position:absolute;inset:0;width:1080px;height:1920px;object-fit:cover;z-index:1}#talk.ph .img{position:absolute;inset:0;background-size:cover;background-position:center;filter:blur(6px) brightness(.45)}
 #talk .you{position:absolute;left:0;right:0;top:1040px;text-align:center;color:rgba(255,255,255,.55)}#talk .you i{font-size:90px;font-style:normal}#talk .you b{display:block;font:400 70px Anton}#talk .you span{font:800 26px Mont}
 #topg{position:absolute;left:0;right:0;top:0;height:1120px;z-index:3;opacity:0;-webkit-mask-image:linear-gradient(180deg,#000 82%,transparent 100%);overflow:hidden}#topg .im{position:absolute;inset:-40px;background:url(assets/img/b_road.jpg) center/cover;filter:blur(2px) brightness(.32) saturate(.8)}#topg:after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 40%,rgba(0,0,0,0) 30%,rgba(0,0,0,.6) 100%)}
-#hook{position:absolute;left:60px;right:60px;top:220px;z-index:20;opacity:0}#hook b{display:block;font:400 104px/1.02 Anton;color:#fff;transform:skewX(-6deg);text-shadow:0 6px 30px rgba(0,0,0,.7)}
-#hook .l2{display:inline-block;margin-top:6px;padding:4px 20px;background:#E31E24;font-size:130px}#hook .l3{margin-top:8px;font-size:84px;text-align:right;font-weight:400;color:#fff;opacity:.95}
+#hook{position:absolute;left:60px;right:60px;top:110px;z-index:20;opacity:0}#hook b{display:block;font:400 84px/1.02 Anton;color:#fff;transform:skewX(-6deg);text-shadow:0 6px 30px rgba(0,0,0,.7)}
+#hook .l2{display:inline-block;margin-top:6px;padding:4px 20px;background:#E31E24;font-size:112px}#hook .l3{margin-top:8px;font-size:64px;text-align:right;font-weight:400;color:#fff;opacity:.95}
 #cheat{position:absolute;right:80px;top:700px;z-index:21;opacity:0;padding:12px 26px;border:6px solid #E31E24;color:#E31E24;font:400 72px Anton;background:rgba(0,0,0,.6);border-radius:10px}
 #lst{position:absolute;left:90px;right:90px;top:170px;z-index:20;opacity:0}#lst b{display:block;text-align:center;font:400 96px Anton;color:#fff;transform:skewX(-6deg);margin-bottom:16px}
 #lst .li{font:900 40px/1.5 Mont;color:#fff;border-bottom:2px dashed rgba(255,255,255,.35);font-style:italic}#lst .li i{display:inline-block;width:70px;color:#E9B949;font-style:normal}
@@ -223,12 +221,12 @@ CSS = """@font-face{font-family:Deva;font-weight:700;src:url(assets/fonts/deva.w
 .gfx{position:absolute;left:50px;right:50px;top:420px;z-index:16;opacity:0}.ill{display:block;margin-top:10px;text-align:right;font:700 18px Mont;color:rgba(255,255,255,.5)}
 .chn{display:flex;align-items:center;justify-content:center;gap:8px}.chn .nd{opacity:0;width:178px;padding:14px 6px;border-radius:14px;background:#fff;text-align:center}.chn .nd b{display:block;font:400 46px Anton;color:#111}.chn .nd span{font:900 22px Mont;color:#475569}.chn .nd:last-child{background:#E9B949}.chn i{opacity:0;font-style:normal;font-size:44px;color:#E9B949}
 .idc{opacity:0;margin-top:26px;text-align:center;padding:14px;border-radius:12px;background:rgba(0,0,0,.7);border:2px solid #E9B949;color:#fff;font:900 30px Mont}
-#brd{position:absolute;left:56px;right:56px;top:1048px;z-index:25;opacity:0;padding:10px;border-radius:18px;background:rgba(0,0,0,.55);box-shadow:0 20px 60px rgba(0,0,0,.5)}
-#brd .bh{margin-bottom:8px;padding:10px 0 12px;border-radius:12px;background:#F5CE3E;text-align:center;font:400 50px/1 Anton;color:#111;border:3px solid #111}
-#brd .row{opacity:0;display:flex;gap:6px;height:64px;margin-top:6px;transform-origin:50% 50%}
-#brd .no{width:74px;display:flex;align-items:center;justify-content:center;border-radius:10px;background:#111;border:2px solid #fff;font:400 40px Anton;color:#fff}
-#brd .ti{width:330px;display:flex;align-items:center;justify-content:center;border-radius:10px;background:#F5CE3E;font:400 38px/1 Anton;color:#111;text-align:center}
-#brd .me{flex:1;display:flex;align-items:center;justify-content:center;padding:0 10px;border-radius:10px;background:#F5CE3E;font:900 25px/1.1 Mont;color:#111;text-align:center}#brd .me span{opacity:0}
+#brd{position:absolute;left:56px;right:56px;top:1190px;z-index:25;opacity:0;padding:10px;border-radius:18px;background:rgba(0,0,0,.55);box-shadow:0 20px 60px rgba(0,0,0,.5)}
+#brd .bh{margin-bottom:8px;padding:10px 0 12px;border-radius:12px;background:#F5CE3E;text-align:center;font:400 40px/1 Anton;color:#111;border:3px solid #111}
+#brd .row{opacity:0;display:flex;gap:6px;height:52px;margin-top:5px;transform-origin:50% 50%}
+#brd .no{width:74px;display:flex;align-items:center;justify-content:center;border-radius:10px;background:#111;border:2px solid #fff;font:400 32px Anton;color:#fff}
+#brd .ti{width:330px;display:flex;align-items:center;justify-content:center;border-radius:10px;background:#F5CE3E;font:400 32px/1 Anton;color:#111;text-align:center}
+#brd .me{flex:1;display:flex;align-items:center;justify-content:center;padding:0 10px;border-radius:10px;background:#F5CE3E;font:900 22px/1.1 Mont;color:#111;text-align:center}#brd .me span{opacity:0}
 
 .doc{margin:0 60px;padding:30px;border-radius:12px;background:#f7f3e8;box-shadow:0 30px 60px rgba(0,0,0,.6)}.doc h4{font:400 70px Anton;color:#111;text-align:center;border-bottom:3px double #111;padding-bottom:8px}.doc p{margin:14px 0 20px;text-align:center;font:800 26px Mont;color:#555}
 .doc .rw{opacity:0;display:flex;justify-content:space-between;align-items:center;padding:16px 10px;border-top:1px dashed #999}.doc .rw span{font:900 34px Mont;color:#333}.doc .rw b{padding:6px 16px;border-radius:8px;background:#16a34a;color:#fff;font:900 30px Mont}
@@ -246,18 +244,18 @@ CSS = """@font-face{font-family:Deva;font-weight:700;src:url(assets/fonts/deva.w
 .grid4{display:grid;grid-template-columns:1fr 1fr;gap:16px}.grid4 .tl{opacity:0;height:270px;border-radius:14px;border:4px solid #fff;background-size:cover;background-position:center;position:relative}.grid4 .tl b{position:absolute;left:10px;bottom:10px;padding:4px 14px;border-radius:8px;background:#E31E24;color:#fff;font:400 44px Anton}
 .stack{margin:-20px 80px 0}.sr{opacity:0;display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;padding:8px 24px;border-radius:12px;background:#fff}.sr span{font:900 34px Mont;color:#111}.sr b{font:900 40px Mont;color:#E31E24}
 .tot{opacity:0;padding:16px;border-radius:12px;background:#E9B949;text-align:center;font:400 64px Anton;color:#111}.lik{opacity:0;margin:22px auto 0;width:max-content;padding:12px 24px;border-radius:12px;background:#111;border:3px solid #E9B949;color:#fff;font:900 32px Mont}
-#cta{position:absolute;left:0;right:0;top:260px;z-index:20;opacity:0;text-align:center}#cta .cm{display:inline-block;padding:16px 40px;background:#0b0b0b;border-top:3px solid #fff;border-bottom:3px solid #fff;font:400 104px Anton;color:#fff;transform:skewX(-6deg)}#cta .cm b{display:inline-block;color:#E9B949;font-weight:400}
+#cta{position:absolute;left:0;right:0;top:120px;z-index:20;opacity:0;text-align:center}#cta .cm{display:inline-block;padding:16px 40px;background:#0b0b0b;border-top:3px solid #fff;border-bottom:3px solid #fff;font:400 104px Anton;color:#fff;transform:skewX(-6deg)}#cta .cm b{display:inline-block;color:#E9B949;font-weight:400}
 #cta span{display:block;margin-top:14px;font:900 40px Mont;color:#fff;font-style:italic;text-shadow:0 4px 20px #000}#cta .sh{display:inline-block;margin-top:24px;padding:14px 34px;border-radius:40px;background:#E9B949;color:#111;font:900 36px Mont}
 #bug{position:absolute;right:40px;top:60px;z-index:30;font:900 22px Mont;letter-spacing:.1em;color:rgba(255,255,255,.75);text-shadow:0 2px 8px #000}
 #case{position:absolute;left:40px;right:40px;top:44px;z-index:40;opacity:0;font:800 19px Mont;color:rgba(255,255,255,.8);white-space:nowrap}#case b{padding:2px 8px;border-radius:4px;background:#E9B949;color:#111}#case i{font-family:Deva,Mont;font-style:italic}#case em{float:right;font-style:normal;letter-spacing:.08em}
-.pun{position:absolute;left:30px;right:30px;top:820px;z-index:24;text-align:center}.pun b{opacity:0;display:block;font:900 64px/1.12 Mont;color:#fff;text-shadow:0 4px 0 #000,0 0 30px rgba(0,0,0,.9),0 0 8px #000}.pun r{color:#FF3B3F}.pun y{color:#F5CE3E}
+.pun{position:absolute;left:30px;right:30px;top:1035px;z-index:24;text-align:center}.pun b{opacity:0;display:block;font:900 64px/1.12 Mont;color:#fff;text-shadow:0 4px 0 #000,0 0 30px rgba(0,0,0,.9),0 0 8px #000}.pun r{color:#FF3B3F}.pun y{color:#F5CE3E}
 .doc{position:relative;overflow:hidden}.doc h5{text-align:center;font:700 26px Deva;color:#7a5c1e}.doc p{font-family:Deva,Mont!important}.wm{position:absolute;left:-40px;right:-40px;top:46%;text-align:center;transform:rotate(-18deg);font:700 70px Deva,Mont;color:rgba(200,40,40,.13);pointer-events:none}
 .seal{position:absolute;right:40px;top:24px;width:110px;height:110px;border-radius:50%;border:4px double rgba(40,60,160,.6);display:flex;align-items:center;justify-content:center;font:700 20px Deva;color:rgba(40,60,160,.7);transform:rotate(-14deg)}
 .chn .nd u{display:block;text-decoration:none;font:700 16px Deva;color:#7a5c1e;border-bottom:1px solid #ccc;margin-bottom:4px}
 #cta .ok{display:inline-block;margin-bottom:22px;padding:10px 30px;border-radius:40px;background:#16a34a;color:#fff;font:900 38px Mont}
 .cp{position:absolute;left:40px;right:40px;top:1560px;text-align:center;opacity:0;z-index:35}.cp div{display:inline-block;padding:4px 20px 8px;border-radius:10px;background:#fff;font:900 56px/1.12 Mont;color:#111;box-shadow:0 8px 24px rgba(0,0,0,.45)}.y{color:#111;background:#E9B949;border-radius:6px;padding:0 6px}"""
 
-audio = (f'<audio id="voice" class="clip" src="assets/voice.wav" data-start="0" data-duration="{END}" data-track-index="1" data-volume="1"></audio><audio id="music" class="clip" src="assets/music.mp3" data-start="0" data-duration="{END}" data-track-index="10" data-volume="0.1" data-fade-out="1.5"></audio>' if VOICE
+audio = (f'<audio id="voice" class="clip" src="assets/voice.mp3" data-start="0" data-duration="{END}" data-track-index="1" data-volume="1"></audio><audio id="music" class="clip" src="assets/music.mp3" data-start="0" data-duration="{END}" data-track-index="10" data-volume="0.1" data-fade-out="1.5"></audio>' if VOICE
          else f'<audio id="music" class="clip" src="assets/music.mp3" data-start="0" data-duration="{END}" data-track-index="10" data-volume="0.5" data-fade-out="1.5"></audio>')
 open(f"{P}/index.html", "w").write(f"""<!doctype html><html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=1080, height=1920"/>
 <script src="assets/gsap.min.js"></script><style>{CSS}</style></head><body>
