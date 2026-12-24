@@ -76,10 +76,11 @@ TT = [("ASLI MAALIK", "Pehchaan + maalikon ki chain"), ("JAMABANDI", "Naam + nam
       ("POORA KHARCHA", "Sab jodo, shartein likhit mein")]
 MEAN = ["Pehchaan + maalikon ki chain", "Naam + namantaran ki entry", "Sab waaris / partner ke sign", "Bank loan, court case, stay nahi", "Kheti &#10142; ghar / godaam", "Approved layout, JDA verify",
         "Mauke pe naap, kabza kiska", "Kaagzon mein darj", "Adhigrahan, van, naala, HT line", "Sab jodo, shartein likhit mein"]
+B0 = wt(0, "das")
 H.append('<div id="brd"><div class="bh">ZAMEEN LENE SE PEHLE: 10 CHECKS</div>' + "".join(f'<div class="row" id="rw{n}"><div class="no">{n + 1:02d}</div><div class="ti">{a}</div><div class="me"><span>{MEAN[n]}</span></div></div>' for n, (a, _) in enumerate(TT)) + '</div>')
-J.append(f'tl.fromTo("#brd", {{opacity:0, y:80}}, {{opacity:1, y:0, duration:.4, ease:"expo.out", immediateRender:false}}, {S(1) - .1:.2f});')
-J.append(f'tl.fromTo("#brd .row", {{opacity:0, x:-60}}, {{opacity:.5, x:0, duration:.25, stagger:{min(.25, (E(1) - S(1) - .6) / 10):.2f}, ease:"power3.out", immediateRender:false}}, {S(1) + .2:.2f});')
-sfx("whoosh", S(1) - .1, .3)
+J.append(f'tl.fromTo("#brd", {{opacity:0, y:80}}, {{opacity:1, y:0, duration:.4, ease:"expo.out", immediateRender:false}}, {B0 - .1:.2f});')
+J.append(f'tl.fromTo("#brd .row", {{opacity:0, x:-60}}, {{opacity:.5, x:0, duration:.25, stagger:.13, ease:"power3.out", immediateRender:false}}, {B0 + .2:.2f});')
+sfx("whoosh", B0 - .1, .3)
 
 # ---------- 2..11 POINTS ----------
 ORD = ["Pehla", "Doosra", "Teesra", "Chautha", "Paanchva", "Chhatha", "Saatva", "Aathva", "Nauva", "Dasva"]
@@ -182,8 +183,6 @@ H.append('</div>')
 H.append('<div id="cta"><div class="ok">&#10004; 10/10 CHECKED</div><div class="cm">REEL <b>SAVE</b> KARO</div><span>poori checklist yahi hai</span><div class="sh">&#10150; Doston ko share karo</div><svg class="bk" viewBox="0 0 24 24"><path d="M6 2h12a1 1 0 0 1 1 1v19l-7-4.5L5 22V3a1 1 0 0 1 1-1z"/></svg></div>')
 show("#cta", S(12) - .1, None, "{opacity:0, y:-40}", 'opacity:1, y:0, duration:.4, ease:"expo.out"')
 J.append(f'tl.fromTo("#cta .bk", {{opacity:0, scale:.3, y:60}}, {{opacity:1, scale:1, y:0, duration:.5, ease:"back.out(2)", immediateRender:false}}, {S(12) + .3:.2f}); tl.to("#cta .bk", {{scale:1.15, rotation:-6, duration:.45, yoyo:true, repeat:3, ease:"sine.inOut"}}, {S(12) + .8:.2f});')
-s1 = wt(1, "share"); J.append(f'tl.set("#pl1", {{opacity:1}}, {s1 - .45:.2f}); tl.fromTo("#pl1", {{x:-300, y:1250, rotation:-25, scale:.6}}, {{x:745, y:880, rotation:-8, scale:1, duration:.55, ease:"back.out(1.3)", immediateRender:false}}, {s1 - .45:.2f}); tl.to("#pl1", {{x:1250, y:180, rotation:18, scale:.5, duration:.6, ease:"power2.in"}}, {S(2) - .75:.2f}); tl.set("#pl1", {{opacity:0}}, {S(2) - .1:.2f}); tl.set("#pl1", {{opacity:0}}, 0);')
-sfx("whoosh", s1 - .5, .3); sfx("whoosh-short", S(2) - .75, .3)
 s2 = wt(12, "share"); J.append(f'tl.to("#cta .bk", {{opacity:0, scale:.4, duration:.2}}, {s2 - .45:.2f}); tl.set("#pl2", {{opacity:1}}, {s2 - .45:.2f}); tl.fromTo("#pl2", {{x:-300, y:1300, rotation:-30, scale:.6}}, {{x:415, y:640, rotation:-6, scale:1, duration:.55, ease:"back.out(1.3)", immediateRender:false}}, {s2 - .45:.2f}); tl.to("#pl2 .pc svg", {{x:16, y:-16, duration:.25, yoyo:true, repeat:5, ease:"sine.inOut"}}, {s2 + .15:.2f}); tl.set("#pl2", {{opacity:0}}, 0);')
 sfx("whoosh", s2 - .5, .35)
 J.append(f'tl.fromTo("#cta .sh", {{opacity:0, scale:.6}}, {{opacity:1, scale:1, duration:.35, ease:"back.out(2.5)", immediateRender:false}}, {wt(12, "share") - .2:.2f});')

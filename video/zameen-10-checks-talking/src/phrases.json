@@ -12,275 +12,275 @@
   ]
  },
  {
-  "s": 2.85,
-  "e": 4.6,
+  "s": 2.967,
+  "e": 2.967,
   "t": "aur apne doston ko bhi share kijiye.",
   "parts": [
    {
-    "s": 2.85,
-    "e": 4.6,
+    "s": 2.967,
+    "e": 2.967,
     "t": "aur apne doston ko bhi share kijiye."
    }
   ]
  },
  {
-  "s": 4.6,
-  "e": 11.967,
+  "s": 2.967,
+  "e": 10.3,
   "t": "Pehla: asli maalik. Bechne wale ki pehchaan aur purane maalikon ki poori chain dekhiye. Ek kadi gayab hai, toh chain kachchi.",
   "parts": [
    {
-    "s": 4.6,
-    "e": 6.367,
+    "s": 2.967,
+    "e": 4.7,
     "t": "Pehla: asli maalik."
    },
    {
-    "s": 6.367,
-    "e": 10.167,
+    "s": 4.7,
+    "e": 8.5,
     "t": "Bechne wale ki pehchaan aur purane maalikon ki poori chain dekhiye."
    },
    {
-    "s": 10.167,
-    "e": 11.967,
+    "s": 8.5,
+    "e": 10.3,
     "t": "Ek kadi gayab hai, toh chain kachchi."
    }
   ]
  },
  {
-  "s": 11.967,
-  "e": 20.667,
+  "s": 10.3,
+  "e": 19.0,
   "t": "Doosra: jamabandi. Usme bechne wale ka naam, aur namantaran hua hai? Registry se maalik bante hain, namantaran se record mein.",
   "parts": [
    {
-    "s": 11.967,
-    "e": 13.693,
+    "s": 10.3,
+    "e": 12.026,
     "t": "Doosra: jamabandi."
    },
    {
-    "s": 13.693,
-    "e": 15.433,
+    "s": 12.026,
+    "e": 13.766,
     "t": "Usme bechne wale ka naam,"
    },
    {
-    "s": 15.433,
-    "e": 17.333,
+    "s": 13.766,
+    "e": 15.666,
     "t": "aur namantaran hua hai?"
    },
    {
-    "s": 17.333,
-    "e": 20.667,
+    "s": 15.666,
+    "e": 19.0,
     "t": "Registry se maalik bante hain, namantaran se record mein."
    }
   ]
  },
  {
-  "s": 20.667,
-  "e": 28.133,
+  "s": 19.0,
+  "e": 26.466,
   "t": "Teesra: hissedaar. Zameen mein waaris ya partner hain, toh sabke sign chahiye. Ek bhi sign missing, toh case ho sakta hai.",
   "parts": [
    {
-    "s": 20.667,
-    "e": 22.167,
+    "s": 19.0,
+    "e": 20.5,
     "t": "Teesra: hissedaar."
    },
    {
-    "s": 22.167,
-    "e": 25.667,
+    "s": 20.5,
+    "e": 24.0,
     "t": "Zameen mein waaris ya partner hain, toh sabke sign chahiye."
    },
    {
-    "s": 25.667,
-    "e": 28.133,
+    "s": 24.0,
+    "e": 26.466,
     "t": "Ek bhi sign missing, toh case ho sakta hai."
    }
   ]
  },
  {
-  "s": 28.133,
-  "e": 36.26,
+  "s": 26.466,
+  "e": 34.593,
   "t": "Chautha: loan ya koi case toh pending nahi? Agar koi loan, court case ya stay purana pending hai, toh wo zameen girvi hai, toh paisa phas sakta hai.",
   "parts": [
    {
-    "s": 28.133,
-    "e": 30.8,
+    "s": 26.466,
+    "e": 29.133,
     "t": "Chautha: loan ya koi case toh pending nahi?"
    },
    {
-    "s": 30.8,
-    "e": 33.4,
+    "s": 29.133,
+    "e": 31.733,
     "t": "Agar koi loan, court case ya stay purana pending hai,"
    },
    {
-    "s": 33.4,
-    "e": 34.733,
+    "s": 31.733,
+    "e": 33.066,
     "t": "toh wo zameen girvi hai,"
    },
    {
-    "s": 34.733,
-    "e": 36.26,
+    "s": 33.066,
+    "e": 34.593,
     "t": "toh paisa phas sakta hai."
    }
   ]
  },
  {
-  "s": 36.26,
-  "e": 43.143,
+  "s": 34.593,
+  "e": 41.476,
   "t": "Paanchva: conversion. Kheti ki zameen pe ghar ya godaam banaye, toh conversion zaroori hai. Warna seal hone ka khatra hota hai.",
   "parts": [
    {
-    "s": 36.26,
-    "e": 37.667,
+    "s": 34.593,
+    "e": 36.0,
     "t": "Paanchva: conversion."
    },
    {
-    "s": 37.667,
-    "e": 39.567,
+    "s": 36.0,
+    "e": 37.9,
     "t": "Kheti ki zameen pe ghar ya godaam banaye,"
    },
    {
-    "s": 39.567,
-    "e": 41.333,
+    "s": 37.9,
+    "e": 39.666,
     "t": "toh conversion zaroori hai."
    },
    {
-    "s": 41.333,
-    "e": 43.143,
+    "s": 39.666,
+    "e": 41.476,
     "t": "Warna seal hone ka khatra hota hai."
    }
   ]
  },
  {
-  "s": 43.143,
-  "e": 50.133,
+  "s": 41.476,
+  "e": 48.466,
   "t": "Chhatha: patta aur layout. Plot hai toh patta, approved layout ya JDA se verify. Patta nahi, toh plot aapka nahi.",
   "parts": [
    {
-    "s": 43.143,
-    "e": 44.8,
+    "s": 41.476,
+    "e": 43.133,
     "t": "Chhatha: patta aur layout."
    },
    {
-    "s": 44.8,
-    "e": 48.1,
+    "s": 43.133,
+    "e": 46.433,
     "t": "Plot hai toh patta, approved layout ya JDA se verify."
    },
    {
-    "s": 48.1,
-    "e": 50.133,
+    "s": 46.433,
+    "e": 48.466,
     "t": "Patta nahi, toh plot aapka nahi."
    }
   ]
  },
  {
-  "s": 50.133,
-  "e": 58.967,
+  "s": 48.466,
+  "e": 57.3,
   "t": "Saatva: naap aur kabza. Mauke pe naap karwaiye, kabza kiska hai dekhiye. Kaagaz mein 200 gaj, zameen pe mauke par 170 bhi nikal sakta hai.",
   "parts": [
    {
-    "s": 50.133,
-    "e": 51.933,
+    "s": 48.466,
+    "e": 50.266,
     "t": "Saatva: naap aur kabza."
    },
    {
-    "s": 51.933,
-    "e": 54.8,
+    "s": 50.266,
+    "e": 53.133,
     "t": "Mauke pe naap karwaiye, kabza kiska hai dekhiye."
    },
    {
-    "s": 54.8,
-    "e": 58.967,
+    "s": 53.133,
+    "e": 57.3,
     "t": "Kaagaz mein 200 gaj, zameen pe mauke par 170 bhi nikal sakta hai."
    }
   ]
  },
  {
-  "s": 58.967,
-  "e": 65.933,
+  "s": 57.3,
+  "e": 64.266,
   "t": "Aathva: raasta. Jo raasta dikh raha hai, wo kaagzon mein darj hai? Agar darj nahi hai, toh kal wo band bhi ho sakta hai.",
   "parts": [
    {
-    "s": 58.967,
-    "e": 60.3,
+    "s": 57.3,
+    "e": 58.633,
     "t": "Aathva: raasta."
    },
    {
-    "s": 60.3,
-    "e": 63.26,
+    "s": 58.633,
+    "e": 61.593,
     "t": "Jo raasta dikh raha hai, wo kaagzon mein darj hai?"
    },
    {
-    "s": 63.26,
-    "e": 64.45,
+    "s": 61.593,
+    "e": 62.783,
     "t": "Agar darj nahi hai,"
    },
    {
-    "s": 64.45,
-    "e": 65.933,
+    "s": 62.783,
+    "e": 64.266,
     "t": "toh kal wo band bhi ho sakta hai."
    }
   ]
  },
  {
-  "s": 65.933,
-  "e": 71.633,
+  "s": 64.266,
+  "e": 69.966,
   "t": "Nauva: khatre. Adhigrahan, van bhoomi, naala ya high-tension line toh nahi? Ek bhi hai, toh door rahiye.",
   "parts": [
    {
-    "s": 65.933,
-    "e": 66.567,
+    "s": 64.266,
+    "e": 64.9,
     "t": "Nauva: khatre."
    },
    {
-    "s": 66.567,
-    "e": 70.067,
+    "s": 64.9,
+    "e": 68.4,
     "t": "Adhigrahan, van bhoomi, naala ya high-tension line toh nahi?"
    },
    {
-    "s": 70.067,
-    "e": 71.633,
+    "s": 68.4,
+    "e": 69.966,
     "t": "Ek bhi hai, toh door rahiye."
    }
   ]
  },
  {
-  "s": 71.633,
-  "e": 80.867,
+  "s": 69.966,
+  "e": 79.2,
   "t": "Dasva. Poora kharcha: stamp duty, registry, brokerage, bakaya, sab jod ke calculation karo. Aur refund aur kabze ki shartein likhit mein lo.",
   "parts": [
    {
-    "s": 71.633,
-    "e": 72.5,
+    "s": 69.966,
+    "e": 70.833,
     "t": "Dasva."
    },
    {
-    "s": 72.5,
-    "e": 75.313,
+    "s": 70.833,
+    "e": 73.646,
     "t": "Poora kharcha: stamp duty, registry,"
    },
    {
-    "s": 75.313,
-    "e": 78.367,
+    "s": 73.646,
+    "e": 76.7,
     "t": "brokerage, bakaya, sab jod ke calculation karo."
    },
    {
-    "s": 78.367,
-    "e": 80.867,
+    "s": 76.7,
+    "e": 79.2,
     "t": "Aur refund aur kabze ki shartein likhit mein lo."
    }
   ]
  },
  {
-  "s": 80.867,
-  "e": 84.533,
+  "s": 79.2,
+  "e": 82.866,
   "t": "Agar aapko poori checklist chahiye, toh is reel ko save karein, aur apne doston ko share karein.",
   "parts": [
    {
-    "s": 80.867,
-    "e": 82.633,
+    "s": 79.2,
+    "e": 80.966,
     "t": "Agar aapko poori checklist chahiye, toh is reel ko"
    },
    {
-    "s": 82.633,
-    "e": 84.533,
+    "s": 80.966,
+    "e": 82.866,
     "t": "save karein, aur apne doston ko share karein."
    }
   ]
