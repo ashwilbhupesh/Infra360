@@ -104,7 +104,28 @@ def pops(sel, t, gap=.25):
     J.append(f'tl.fromTo("{sel}", {{opacity:0, scale:.5}}, {{opacity:1, scale:1, duration:.3, stagger:{gap}, ease:"back.out(2.5)", immediateRender:false}}, {t:.2f});')
 def draw(sel, t, d=.8):
     J.append(f'tl.fromTo("{sel}", {{strokeDashoffset:1}}, {{strokeDashoffset:0, duration:{d}, stagger:.12, ease:"power2.inOut", immediateRender:false}}, {t:.2f});')
+PHOTO_END = {}
+def photo(n, imgs, t, u, hx, hy, tag, hr=110, lab="Asli tasveer"):
+    """Real photo card: zoom/pan, light sweep, pulsing danger ring, KHATRA stamp; then hands over to the diagram."""
+    e = round(t + max(2.4, .45 * (u - t)), 2); PHOTO_END[n] = e
+    ims = "".join(f'<div class="im" id="pi{n}_{j}" style="background-image:url(assets/img/{im}.jpg)"></div>' for j, im in enumerate(imgs))
+    H.append(f'<div class="ph" id="ph{n}">{ims}<div class="sw2"></div><div class="vg"></div>'
+             f'<div class="hot" id="ho{n}" style="left:{hx}%;top:{hy}%;width:{2 * hr}px;height:{2 * hr}px;margin:-{hr}px 0 0 -{hr}px"><i></i><i></i></div>'
+             f'<div class="tag" id="tg{n}">&#9888; {tag}</div><div class="kh" id="kh{n}">KHATRA</div><small class="ri">{lab}</small></div>')
+    J.append(f'tl.fromTo("#ph{n}", {{opacity:0, y:60, rotation:-3, scale:.9}}, {{opacity:1, y:0, rotation:0, scale:1, duration:.45, ease:"back.out(1.6)", immediateRender:false}}, {t + .2:.2f}); tl.to("#ph{n}", {{opacity:0, scale:.92, y:-30, duration:.3}}, {e - .3:.2f});')
+    d = e - t
+    for j in range(len(imgs)):
+        a = t + d * j / len(imgs); b = t + d * (j + 1) / len(imgs)
+        J.append(f'tl.fromTo("#pi{n}_{j}", {{scale:1.02, xPercent:{-2 if j % 2 else 2}}}, {{scale:1.18, xPercent:{2 if j % 2 else -2}, duration:{b - a + .4:.2f}, ease:"none", immediateRender:false}}, {a:.2f});')
+        if j: J.append(f'tl.fromTo("#pi{n}_{j}", {{opacity:0}}, {{opacity:1, duration:.3, immediateRender:false}}, {a:.2f});')
+    J.append(f'tl.fromTo("#ph{n} .sw2", {{xPercent:-150}}, {{xPercent:250, duration:.9, ease:"power2.inOut", immediateRender:false}}, {t + .5:.2f});')
+    J.append(f'tl.fromTo("#ho{n}", {{opacity:0, scale:2.2}}, {{opacity:1, scale:1, duration:.4, ease:"back.out(2)", immediateRender:false}}, {t + .8:.2f});')
+    J.append(f'tl.fromTo("#ho{n} i", {{scale:1, opacity:.9}}, {{scale:1.7, opacity:0, duration:.9, stagger:.45, repeat:{int(d) + 1}, ease:"power1.out", immediateRender:false}}, {t + 1:.2f});')
+    J.append(f'tl.fromTo("#tg{n}", {{opacity:0, x:-80}}, {{opacity:1, x:0, duration:.35, ease:"expo.out", immediateRender:false}}, {t + .6:.2f});')
+    J.append(f'tl.fromTo("#kh{n}", {{opacity:0, scale:2.6, rotation:-20}}, {{opacity:1, scale:1, rotation:-10, duration:.3, ease:"back.out(2)", immediateRender:false}}, {t + 1.3:.2f});')
+    sfx("pop", t + .8, .25); sfx("impact-bass-1", t + 1.3, .3)
 def gfx(n, svg, t, u):
+    if n in PHOTO_END: t = PHOTO_END[n] - .25
     H.append(f'<div class="gfx" id="g{n}"><svg class="dz" viewBox="0 0 980 580">{svg}</svg><small class="ill">Illustrative &middot; niyam jagah ke hisaab se alag, vibhag se confirm karein</small></div>')
     show(f"#g{n}", t + .25, None, "{opacity:0, y:40}", 'opacity:1, y:0, duration:.35, ease:"power3.out"')
 def xmark(i, x, y, s=1):
@@ -118,6 +139,7 @@ def tower(x):
 
 # 1 HT line
 k, t, u = head(0)
+photo(0, ['p_ht'], t, u, 45, 45, "HIGH TENSION TOWER")
 wires = "".join(f'<path class="wr" pathLength="1" d="M{150} {150 + j * 40} Q490 {300 + j * 40} {830} {150 + j * 40}"/>' for j in range(2)) + "".join(f'<path class="wr" pathLength="1" d="M{150} {150 + j * 40} Q490 {300 + j * 40} {830} {150 + j * 40}"/>' for j in range(2))
 gfx(0, '<rect class="cor" id="cor0" x="150" y="140" width="680" height="400"/><text class="lb" id="lb0" x="490" y="585" text-anchor="middle">SAFETY CORRIDOR</text>' + tower(150) + tower(830) + wires +
     '<path id="zap0" class="zap" d="M470 260 l20 30 l-14 6 l22 34"/>' + HOUSE("h0", 490, 520, .9) + xmark("x0", 490, 420), t, u)
@@ -128,6 +150,7 @@ pops("#h0", wt(k, "neeche")); pops("#x0", wt(k, "naksha") + .2); sfx("pop", wt(k
 
 # 2 Nala / bahav
 k, t, u = head(1)
+photo(1, ['p_nala'], t, u, 54, 60, "NALA / BAHAV KSHETRA")
 gfx(1, '<path class="gr" d="M0 200 L300 210 L420 420 L560 420 L680 210 L980 200 V580 H0 Z"/>'
     '<g id="wv1"><path class="wa" d="M-400 400 q60 -22 120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 V440 H-400 Z"/></g>'
     '<rect id="fl1" class="fld" x="300" y="210" width="380" height="210"/>' + HOUSE("h1", 490, 420, .8) +
@@ -139,6 +162,7 @@ pops("#s1", wt(k, "bulldozer") - .2); sfx("impact-bass-1", wt(k, "bulldozer"), .
 
 # 3 Gas pipeline
 k, t, u = head(2)
+photo(2, ['p_gas', 'p_gas2'], t, u, 50, 62, "GAS PIPELINE", lab="Tasveer + 3D render")
 gfx(2, '<rect class="gr2" x="0" y="300" width="980" height="280"/><line class="sf" x1="0" y1="300" x2="980" y2="300"/>'
     '<rect id="rou2" class="rou" x="330" y="40" width="320" height="540"/><text class="lb" id="lr2" x="490" y="70" text-anchor="middle">PIPELINE PATTI</text>'
     '<rect class="pipe" x="-20" y="440" width="1020" height="70" rx="35"/><path id="fl2" class="pfl" d="M0 475 H980"/><text class="pt2" x="170" y="488">GAS</text>'
@@ -150,6 +174,7 @@ pops("#h2", wt(k, "Neeche gas") + .4); pops("#x2", wt(k, "Bilkul") - .1); sfx("i
 
 # 4 Shamshan
 k, t, u = head(3)
+photo(3, ['p_shm'], t, u, 72, 66, "SHAMSHAN")
 gfx(3, '<g id="ch3" class="chh"><path d="M60 330 H380 M90 330 V200 M350 330 V200 M70 200 H370 L220 110 Z"/><path class="fm" id="fm3" d="M220 300 q-30 -40 0 -80 q30 40 0 80"/></g><text class="lb" x="220" y="390" text-anchor="middle">SHAMSHAN</text>'
     '<g class="chart"><rect x="470" y="60" width="460" height="330" rx="16"/><text x="500" y="110" class="ct">RESALE VALUE</text><path id="ln3" pathLength="1" class="dn" d="M510 160 L620 190 L700 230 L780 300 L890 350"/></g>'
     '<g id="ok3" class="bd ok"><rect x="80" y="440" width="380" height="80" rx="14"/><text x="270" y="495" text-anchor="middle">KANOON: OK &#10004;</text></g>'
@@ -160,6 +185,7 @@ pops("#ok3", wt(k, "Kanoon") - .1); pops("#no3", wt(k, "khareedar") - .1); sfx("
 
 # 5 Railway
 k, t, u = head(4)
+photo(4, ['p_rail'], t, u, 62, 50, "RAILWAY TRACK")
 sl = "".join(f'<rect class="slp" x="{x}" y="60" width="16" height="90"/>' for x in range(10, 980, 50))
 gfx(4, sl + '<line class="rl" x1="0" y1="80" x2="980" y2="80"/><line class="rl" x1="0" y1="130" x2="980" y2="130"/>'
     '<g id="tr4" class="trn"><rect x="0" y="40" width="420" height="120" rx="16"/><rect x="30" y="62" width="60" height="40" class="tw2"/><rect x="120" y="62" width="60" height="40" class="tw2"/><rect x="210" y="62" width="60" height="40" class="tw2"/><rect x="300" y="62" width="60" height="40" class="tw2"/></g>'
@@ -172,6 +198,7 @@ pops("#h4", wt(k, "bina NOC") - .2); pops("#s4", wt(k, "NOC") - .05); sfx("impac
 
 # 6 ESZ
 k, t, u = head(5)
+photo(5, ['p_esz'], t, u, 28, 52, "ESZ KE ANDAR PLOT", lab="AI illustration")
 trees = "".join(f'<path class="tr" d="M{x} {y} l-26 50 h52 Z M{x} {y + 20} l-30 56 h60 Z"/>' for x, y in [(430, 200), (490, 170), (550, 200), (460, 260), (520, 250), (490, 310)])
 gfx(5, '<circle class="ring" id="rg5" cx="490" cy="290" r="270"/><circle class="snc" cx="490" cy="290" r="150"/>' + trees +
     '<text class="lb" x="490" y="470" text-anchor="middle">SANCTUARY</text><text class="lb2" x="490" y="30" text-anchor="middle">ECO-SENSITIVE ZONE</text>'
@@ -181,6 +208,7 @@ pops("#g5 .tr", t + .4, .08); pops("#h5", wt(k, "eco") - .1); pops("#s5", wt(k, 
 
 # 7 Highway
 k, t, u = head(6)
+photo(6, ['p_hwy'], t, u, 45, 62, "HIGHWAY CHAUDIKARAN")
 gfx(6, '<rect id="rd6" class="road" x="0" y="80" width="980" height="200"/><line id="ln6" class="lane" x1="0" y1="180" x2="980" y2="180"/>'
     '<line class="bln" x1="0" y1="340" x2="980" y2="340"/><text class="lb" x="20" y="330">BUILDING LINE</text>'
     '<g id="car6" class="car"><rect x="0" y="110" width="150" height="60" rx="14"/></g>' + HOUSE("h6", 600, 470, .9) +
@@ -194,6 +222,7 @@ sfx("whoosh", cw, .3); sfx("impact-bass-1", wt(k, "katega"), .3)
 
 # 8 ASI smarak
 k, t, u = head(7)
+photo(7, ['p_asi'], t, u, 30, 42, "PROTECTED MONUMENT")
 gfx(7, '<circle id="c300" class="c3" cx="490" cy="300" r="280"/><circle id="c100" class="c1" cx="490" cy="300" r="150"/>'
     '<g class="mon"><path d="M420 330 V260 H560 V330 Z M430 260 Q490 170 550 260 Z M486 190 V160 M470 330 V290 Q490 270 510 290 V330"/><rect x="400" y="330" width="180" height="20"/></g>'
     '<text class="lb" id="t100" x="490" y="420" text-anchor="middle">100 M: MANA</text><text class="lb2" id="t300" x="490" y="560" text-anchor="middle">300 M: PERMISSION</text>', t, u)
@@ -313,6 +342,13 @@ CSS = """@font-face{font-family:Deva;font-weight:700;src:url(assets/fonts/deva.w
 .dz .road{fill:#374151}.dz .lane{stroke:#fff;stroke-width:8;stroke-dasharray:50 50}.dz .bln{stroke:#E31E24;stroke-width:5;stroke-dasharray:16 10}.dz .car rect{fill:#E9B949}.dz .cut{fill:rgba(227,30,36,.65);opacity:0}
 .dz .c3{fill:rgba(233,185,73,.18);stroke:#E9B949;stroke-width:5}.dz .c1{fill:rgba(227,30,36,.35);stroke:#E31E24;stroke-width:6}.dz .mon path{fill:#e7d3a8;stroke:#111;stroke-width:4}.dz .mon rect{fill:#a8865a}
 #g7 .lb{font-size:44px}
+.ph{position:absolute;left:60px;right:60px;top:430px;height:560px;z-index:17;opacity:0;border-radius:28px;overflow:hidden;border:6px solid #fff;box-shadow:0 30px 60px rgba(0,0,0,.6)}
+.ph .im{position:absolute;inset:0;background-size:cover;background-position:center}.ph .vg{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.35),transparent 30%,transparent 65%,rgba(0,0,0,.55))}
+.ph .sw2{position:absolute;top:-20%;bottom:-20%;width:35%;z-index:2;background:linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent);transform:skewX(-15deg)}
+.ph .hot{position:absolute;z-index:3;border:7px solid #E31E24;border-radius:50%;box-shadow:0 0 30px #E31E24,inset 0 0 30px rgba(227,30,36,.5)}.ph .hot i{position:absolute;inset:-7px;border:5px solid #FF6B6E;border-radius:50%}
+.ph .tag{position:absolute;left:22px;top:22px;z-index:4;padding:8px 20px;border-radius:10px;background:#F5CE3E;color:#111;font:400 40px Anton;letter-spacing:1px}
+.ph .kh{position:absolute;right:26px;bottom:30px;z-index:4;padding:6px 22px;border:6px solid #fff;border-radius:10px;background:#E31E24;color:#fff;font:400 62px Anton}
+.ph .ri{position:absolute;left:22px;bottom:16px;z-index:4;font:700 18px Mont;color:rgba(255,255,255,.75)}
 #bon{position:absolute;left:60px;right:60px;top:330px;z-index:22;opacity:0;text-align:center}#bon b{display:inline-block;padding:6px 26px;border-radius:10px;background:#E9B949;color:#111;font:400 60px Anton}
 #bon span{display:block;margin-top:24px;font:400 92px/1.05 Anton;color:#fff}#bon y{color:#F5CE3E}#bon em{display:inline-block;margin-top:28px;padding:10px 30px;border:7px solid #E31E24;border-radius:12px;background:rgba(227,30,36,.85);color:#fff;font:400 80px Anton;font-style:normal;transform:rotate(-4deg)}"""
 
