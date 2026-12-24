@@ -122,3 +122,10 @@ reel it came from. A rule here beats a template default.
 - 2026-12 zameen-10-checks: "Direct start" → no throat-clearing in hooks.
 - Earlier: the "Mom dad" mention felt childish (keep it professional). Put the CTA a bit earlier on long
   reels. Shorter is better.
+
+### Grid-safe covers (owner feedback, Dec 2026)
+- The profile grid crops each reel to the CENTRE 3:4 (y 240–1680 of 1920), and the view count covers the bottom-left.
+  Hook text and cover titles must sit inside y ≈ 270–1400; nothing important in the top 240 px.
+- Every reel ships with a COVER jpg (1080×1920) in the house grid style: a huge glowing red Anton title (like KHAZANA,
+  AJMER), a white or yellow subtitle and a visual underneath. Check it with a 3:4 centre crop before delivering.
+- "Where not to buy" style reels: lead the cover with the danger word (DOOR RAHO!) plus real-photo tiles with red ✕.

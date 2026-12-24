@@ -107,7 +107,7 @@ def draw(sel, t, d=.8):
 PHOTO_END = {}
 def photo(n, imgs, t, u, hx, hy, tag, hr=110, lab="Asli tasveer"):
     """Real photo card: zoom/pan, light sweep, pulsing danger ring, KHATRA stamp; then hands over to the diagram."""
-    e = round(t + max(2.4, .45 * (u - t)), 2); PHOTO_END[n] = e
+    e = round(t + max(3.4, .7 * (u - t)), 2); PHOTO_END[n] = e
     ims = "".join(f'<div class="im" id="pi{n}_{j}" style="background-image:url(assets/img/{im}.jpg)"></div>' for j, im in enumerate(imgs))
     H.append(f'<div class="ph" id="ph{n}">{ims}<div class="sw2"></div><div class="vg"></div>'
              f'<div class="hot" id="ho{n}" style="left:{hx}%;top:{hy}%;width:{2 * hr}px;height:{2 * hr}px;margin:-{hr}px 0 0 -{hr}px"><i></i><i></i></div>'
@@ -273,7 +273,7 @@ CSS = """@font-face{font-family:Deva;font-weight:700;src:url(assets/fonts/deva.w
 #talk{position:absolute;inset:0;width:1080px;height:1920px;object-fit:cover;z-index:1}#talk.ph .img{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 40%,#3a3a3a,#111)}
 #talk .you{position:absolute;left:0;right:0;top:640px;text-align:center;color:rgba(255,255,255,.55)}#talk .you i{font-size:90px;font-style:normal}#talk .you b{display:block;font:400 70px Anton}#talk .you span{font:800 26px Mont}
 #topg{position:absolute;left:0;right:0;top:0;height:1920px;z-index:3;opacity:0;overflow:hidden}#topg .im{position:absolute;inset:-40px;background:repeating-radial-gradient(circle at 30% 35%,rgba(233,185,73,.07) 0 2px,transparent 2px 46px),repeating-radial-gradient(circle at 75% 70%,rgba(255,255,255,.05) 0 2px,transparent 2px 60px),radial-gradient(ellipse at 50% 30%,#2a2416,#0b0a08 70%)}#topg:after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 40%,rgba(0,0,0,0) 30%,rgba(0,0,0,.6) 100%)}
-#hook{position:absolute;left:60px;right:60px;top:110px;z-index:20;opacity:0}#hook b{display:block;font:400 84px/1.02 Anton;color:#fff;transform:skewX(-6deg);text-shadow:0 6px 30px rgba(0,0,0,.7)}
+#hook{position:absolute;left:60px;right:60px;top:330px;z-index:20;opacity:0}#hook b{display:block;font:400 84px/1.02 Anton;color:#fff;transform:skewX(-6deg);text-shadow:0 6px 30px rgba(0,0,0,.7)}
 #hook .l2{display:inline-block;margin-top:6px;padding:4px 20px;background:#E31E24;font-size:112px}#hook .l3{margin-top:8px;font-size:64px;text-align:right;font-weight:400;color:#fff;opacity:.95}
 #cheat{position:absolute;right:80px;top:700px;z-index:21;opacity:0;padding:12px 26px;border:6px solid #E31E24;color:#E31E24;font:400 72px Anton;background:rgba(0,0,0,.6);border-radius:10px}
 #lst{position:absolute;left:90px;right:90px;top:170px;z-index:20;opacity:0}#lst b{display:block;text-align:center;font:400 96px Anton;color:#fff;transform:skewX(-6deg);margin-bottom:16px}
