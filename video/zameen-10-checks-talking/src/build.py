@@ -55,8 +55,8 @@ if os.path.exists(f"{P}/assets/talk.mp4"):
     H.append(f'<video id="talk" class="clip" src="assets/talk.mp4" data-start="0" data-duration="{END}" data-track-index="2" muted playsinline></video>')
 else:
     H.append('<div id="talk" class="ph"><div class="img" style="background-image:url(assets/img/hawa.jpg)"></div><div class="you"><i>&#127909;</i><b>AAPKA VIDEO</b><span>talking head yahan aayega</span></div></div>')
-H.append('<div id="topg"><div class="im"></div></div>')
-J.append(f'tl.set("#topg", {{opacity:0}}, 0); tl.fromTo("#topg .im", {{scale:1}}, {{scale:1.25, duration:{END:.2f}, ease:"none", immediateRender:false}}, 0);')
+H.append('<div id="topg"><div class="im"></div><div class="sw"></div></div>')
+J.append(f'tl.set("#topg", {{opacity:0}}, 0); tl.to("#topg", {{opacity:1, duration:.35}}, {S(2) - .35:.2f}); tl.fromTo("#topg .sw", {{x:0}}, {{x:2000, duration:3.5, repeat:{int(END / 3.5) + 1}, ease:"none", immediateRender:false}}, 0); tl.fromTo("#topg .im", {{scale:1}}, {{scale:1.25, duration:{END:.2f}, ease:"none", immediateRender:false}}, 0);')
 H.append('<div id="case"><b>CASE 01</b> | ASHWILLPOWER FILES | <i>&#2344;&#2350;&#2370;&#2344;&#2366; documents &middot; naam/number kalpanik</i><em>@ASHWILLPOWER</em></div>')
 show("#case", S(0), None, "{opacity:0}", "opacity:1, duration:.3")
 
@@ -91,8 +91,8 @@ def head(n):
     if n: H.append('</div>')
     H.append(f'<div class="pun" id="pu{n}"><b>{PUNCH[n][1]}</b><b>{PUNCH[n][2]}</b></div>')
     H.append(f'<div class="pt" id="pt{n}">')
-    J.append(f'tl.set("#pt{n}", {{opacity:1}}, 0); tl.to("#pt{n}", {{opacity:0, duration:.3}}, {w - .3:.2f}); tl.set("#pt{n}", {{opacity:1}}, {t - .1:.2f});')
-    J.append(f'tl.to("#topg", {{opacity:1, duration:.25}}, {t - .1:.2f}); tl.to("#topg", {{opacity:0, duration:.35}}, {w - .3:.2f});')
+    J.append(f'tl.set("#pt{n}", {{opacity:0}}, 0); tl.set("#pt{n}", {{opacity:1}}, {t - .1:.2f}); tl.to("#pt{n}", {{opacity:.55, duration:.3}}, {P - .15:.2f}); tl.to("#pt{n}", {{opacity:0, duration:.25}}, {u - .25:.2f});')
+    J.append(f'tl.fromTo("#pt{n}", {{scale:1, y:0}}, {{scale:1.05, y:-14, duration:{u - t:.2f}, ease:"none", immediateRender:false}}, {t:.2f});')
     # board row states
     J.append(f'tl.to("#rw{n}", {{opacity:1, scale:1.04, duration:.3, ease:"back.out(2)"}}, {t - .05:.2f}); tl.to("#rw{n} .ti, #rw{n} .me", {{backgroundColor:"#ffffff", boxShadow:"0 0 0 4px #E31E24", duration:.2}}, {t - .05:.2f}); tl.to("#rw{n} .no", {{backgroundColor:"#E31E24", duration:.2}}, {t - .05:.2f});')
     J.append(f'tl.fromTo("#rw{n} .me span", {{opacity:0, x:30}}, {{opacity:1, x:0, duration:.3, immediateRender:false}}, {t + .35:.2f});')
@@ -103,7 +103,7 @@ def head(n):
     J.append(f'tl.fromTo("#hd{n} span", {{opacity:0, y:20}}, {{opacity:1, y:0, duration:.3, immediateRender:false}}, {t + .3:.2f});')
     J.append(f'tl.set("#hd{n}", {{opacity:1}}, {t - .05:.2f}); tl.set("#hd{n}", {{opacity:0}}, 0);')
     sfx("whoosh-short", t - .1, .3); sfx("impact-bass-1", t + .05, .25)
-    return k, t, w
+    return k, t, u
 def card(i, img, t, u, top=470, h=560, tag=None, rot=-3):
     tg = f'<em>{tag}</em>' if tag else ''
     H.append(f'<div class="card" id="{i}" style="top:{top}px;height:{h}px"><div class="im" style="background-image:url(assets/img/{img})"></div>{tg}</div>')
@@ -173,8 +173,9 @@ pops("#g9 .tot", wt(k, "jod ke") - .1); pops("#g9 .lik", wt(k, "likhit") - .3); 
 # ---------- 12 CTA ----------
 H.append('</div>')
 
-H.append('<div id="cta"><div class="ok">&#10004; 10/10 CHECKED</div><div class="cm">REEL <b>SAVE</b> KARO</div><span>poori checklist yahi hai</span><div class="sh">&#10150; Doston ko share karo</div></div>')
+H.append('<div id="cta"><div class="ok">&#10004; 10/10 CHECKED</div><div class="cm">REEL <b>SAVE</b> KARO</div><span>poori checklist yahi hai</span><div class="sh">&#10150; Doston ko share karo</div><svg class="bk" viewBox="0 0 24 24"><path d="M6 2h12a1 1 0 0 1 1 1v19l-7-4.5L5 22V3a1 1 0 0 1 1-1z"/></svg></div>')
 show("#cta", S(12) - .1, None, "{opacity:0, y:-40}", 'opacity:1, y:0, duration:.4, ease:"expo.out"')
+J.append(f'tl.fromTo("#cta .bk", {{opacity:0, scale:.3, y:60}}, {{opacity:1, scale:1, y:0, duration:.5, ease:"back.out(2)", immediateRender:false}}, {S(12) + .3:.2f}); tl.to("#cta .bk", {{scale:1.15, rotation:-6, duration:.45, yoyo:true, repeat:7, ease:"sine.inOut"}}, {S(12) + .8:.2f});')
 J.append(f'tl.fromTo("#cta .sh", {{opacity:0, scale:.6}}, {{opacity:1, scale:1, duration:.35, ease:"back.out(2.5)", immediateRender:false}}, {wt(12, "share") - .2:.2f});')
 J.append(f'tl.to("#cta .cm b", {{scale:1.12, duration:.3, yoyo:true, repeat:5}}, {wt(12, "save"):.2f});'); sfx("sparkle", wt(12, "save"), .35)
 
@@ -213,7 +214,7 @@ CSS = """@font-face{font-family:Deva;font-weight:700;src:url(assets/fonts/deva.w
 #lst{position:absolute;left:90px;right:90px;top:170px;z-index:20;opacity:0}#lst b{display:block;text-align:center;font:400 96px Anton;color:#fff;transform:skewX(-6deg);margin-bottom:16px}
 #lst .li{font:900 40px/1.5 Mont;color:#fff;border-bottom:2px dashed rgba(255,255,255,.35);font-style:italic}#lst .li i{display:inline-block;width:70px;color:#E9B949;font-style:normal}
 #prog{position:absolute;left:60px;right:60px;top:150px;z-index:22;opacity:0;display:flex;gap:8px}#prog i{flex:1;height:8px;border-radius:4px;background:rgba(255,255,255,.25)}
-.pt{position:absolute;inset:0;z-index:15}.hd{position:absolute;left:0;right:0;top:100px;z-index:21;text-align:center;opacity:0}
+.pt{position:absolute;inset:0;z-index:15;transform-origin:50% 0}#topg .sw{position:absolute;top:-20%;bottom:-20%;left:-500px;width:320px;z-index:2;background:linear-gradient(90deg,transparent,rgba(233,185,73,.13),transparent);transform:skewX(-20deg)}.hd{position:absolute;left:0;right:0;top:100px;z-index:21;text-align:center;opacity:0}
 .hd .num{font:400 220px/0.9 Anton;color:transparent;-webkit-text-stroke:3px rgba(255,255,255,.55);transform:skewX(-6deg)}
 .hd .bar{display:inline-block;margin-top:-90px;position:relative;padding:8px 34px 12px;border-radius:12px;background:#0b0b0b;border:3px solid #fff;box-shadow:0 10px 40px rgba(0,0,0,.6)}.hd .bar b{font:400 92px/1 Anton;color:#fff;transform:skewX(-6deg);display:inline-block}
 .hd span{display:block;margin-top:12px;font:900 34px Mont;color:#E9B949}
@@ -248,6 +249,7 @@ CSS = """@font-face{font-family:Deva;font-weight:700;src:url(assets/fonts/deva.w
 #cta span{display:block;margin-top:14px;font:900 40px Mont;color:#fff;font-style:italic;text-shadow:0 4px 20px #000}#cta .sh{display:inline-block;margin-top:24px;padding:14px 34px;border-radius:40px;background:#E9B949;color:#111;font:900 36px Mont}
 #bug{position:absolute;right:40px;top:60px;z-index:30;font:900 22px Mont;letter-spacing:.1em;color:rgba(255,255,255,.75);text-shadow:0 2px 8px #000}
 #case{position:absolute;left:40px;right:40px;top:44px;z-index:40;opacity:0;font:800 19px Mont;color:rgba(255,255,255,.8);white-space:nowrap}#case b{padding:2px 8px;border-radius:4px;background:#E9B949;color:#111}#case i{font-family:Deva,Mont;font-style:italic}#case em{float:right;font-style:normal;letter-spacing:.08em}
+#cta .bk{display:block;margin:50px auto 0;width:230px;height:230px;opacity:0}#cta .bk path{fill:#F5CE3E;stroke:#111;stroke-width:.6}
 .pun{position:absolute;left:30px;right:30px;top:1035px;z-index:24;text-align:center}.pun b{opacity:0;display:block;font:900 64px/1.12 Mont;color:#fff;text-shadow:0 4px 0 #000,0 0 30px rgba(0,0,0,.9),0 0 8px #000}.pun r{color:#FF3B3F}.pun y{color:#F5CE3E}
 .doc{position:relative;overflow:hidden}.doc h5{text-align:center;font:700 26px Deva;color:#7a5c1e}.doc p{font-family:Deva,Mont!important}.wm{position:absolute;left:-40px;right:-40px;top:46%;text-align:center;transform:rotate(-18deg);font:700 70px Deva,Mont;color:rgba(200,40,40,.13);pointer-events:none}
 .seal{position:absolute;right:40px;top:24px;width:110px;height:110px;border-radius:50%;border:4px double rgba(40,60,160,.6);display:flex;align-items:center;justify-content:center;font:700 20px Deva;color:rgba(40,60,160,.7);transform:rotate(-14deg)}
