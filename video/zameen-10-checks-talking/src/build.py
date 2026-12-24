@@ -41,7 +41,7 @@ def wt(k, w, n=1):
     s = PH[k]["t"].lower(); i = -1
     for _ in range(n): i = s.find(w.lower(), i + 1)
     assert i >= 0, (k, w); return round(tchar(k, i), 2)
-END = 95.7 if VOICE else round(E(12) + 2.5, 2)
+END = round(E(12) + .25, 2) if VOICE else round(E(12) + 2.5, 2)
 H, J, SFX = [], [], []
 def sfx(n, t, v=.3): SFX.append(f'<audio id="sx{len(SFX)}" class="clip" src="assets/sfx/{n}.mp3" data-start="{max(0, t):.2f}" data-duration="2" data-track-index="{20 + len(SFX)}" data-volume="{v}"></audio>')
 def show(sel, t, until=None, f="{opacity:0, y:30}", to='opacity:1, y:0, duration:.35, ease:"power3.out"'):
@@ -117,10 +117,11 @@ NOTE = '<small class="ill">Illustrative</small>'
 k, t, u = head(0)
 H.append('<div class="gfx" id="g0"><div class="slr"><svg class="av" viewBox="0 0 100 100"><circle cx="50" cy="36" r="20"/><path d="M14 96c0-22 16-36 36-36s36 14 36 36z"/></svg><div class="sd"><h6>BECHNE WALA &middot; SELLER</h6><p>Naam: <b>XYZ</b> <small>(kalpanik)</small></p><div class="sck"><i id="sk0">&#10004; Aadhaar match</i><i id="sk1">&#10004; PAN match</i><i id="sk2">&#10004; Registry mein naam</i></div></div><div class="stp">PEHCHAAN &#10004;</div></div><div class="chn">' + "".join(f'<div class="nd"><u>&#2357;&#2367;&#2325;&#2381;&#2352;&#2351; &#2346;&#2340;&#2381;&#2352;</u><b>{y}</b><span>{w}</span></div>' + ('<i>&#10142;</i>' if j < 3 else '') for j, (y, w) in enumerate([("1995", "Maalik A"), ("2008", "Maalik B"), ("2019", "Maalik C"), ("AAJ", "Seller")])) + '</div><small class="ill">Illustrative &middot; naam kalpanik</small></div>')
 show("#g0", t + .3, None, "{opacity:0}", "opacity:1, duration:.2")
-b0 = wt(k, "bechne"); J.append(f'tl.fromTo("#g0 .slr", {{opacity:0, x:-260, rotation:-6}}, {{opacity:1, x:0, rotation:-1.5, duration:.5, ease:"back.out(1.4)", immediateRender:false}}, {b0 - .15:.2f});'); sfx("whoosh-short", b0 - .2, .3)
+b0 = t + .45; J.append(f'tl.fromTo("#g0 .slr", {{opacity:0, x:-260, rotation:-6}}, {{opacity:1, x:0, rotation:-1.5, duration:.5, ease:"back.out(1.4)", immediateRender:false}}, {b0 - .15:.2f});'); sfx("whoosh-short", b0 - .2, .3)
 p0 = wt(k, "pehchaan"); pops("#g0 .sck i", p0 - .1, .18); sfx("pop", p0, .3)
 J.append(f'tl.fromTo("#g0 .stp", {{opacity:0, scale:2.4, rotation:-25}}, {{opacity:1, scale:1, rotation:-12, duration:.3, ease:"power4.in", immediateRender:false}}, {p0 + .6:.2f})'); sfx("impact-bass-1", p0 + .9, .3)
-c0 = wt(k, "purane"); pops("#g0 .nd, #g0 .chn i", c0 - .1, .17)
+c0 = wt(k, "purane"); pops("#g0 .nd, #g0 .chn i", t + 1.2, .12)
+J.append(f'tl.to("#g0 .nd", {{scale:1.12, boxShadow:"0 0 0 5px #E9B949", duration:.17, stagger:.34, yoyo:true, repeat:1}}, {c0 - .1:.2f});')
 for q in range(4): sfx("click-soft", c0 + q * .34, .25)
 # 2 jamabandi
 k, t, u = head(1)
