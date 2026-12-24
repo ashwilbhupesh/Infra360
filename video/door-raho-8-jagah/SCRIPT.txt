@@ -1,0 +1,50 @@
+IN 8 JAGAHON KE PAAS ZAMEEN MAT LO: recording script (Hinglish)
+Target: ~60 sec at 1.1x. Say each line in one breath, with no pauses between lines (the pauses get cut anyway).
+Face is on camera only for the HOOK; after that it's all graphics, so read naturally.
+
+HOOK  (look into the camera, high energy)
+In 8 jagahon ke paas zameen bhool ke bhi mat lena. Paisa bhi phasega, ghar bhi toot sakta hai.
+
+1  Ek: high tension line. Line ke neeche naksha paas nahi hota, aur loan bhi mushkil.
+
+2  Do: nala ya bahav kshetra. Baarish mein ghar doobega, aur court ke aadesh pe bulldozer bhi chal sakta hai.
+
+3  Teen: gas pipeline. Pipeline ki patti pe kuch bhi banana mana hai. Neeche gas, upar ghar? Bilkul nahi.
+
+4  Chaar: shamshan ya kabristan. Kanoon mana nahi karta, par resale pe khareedar nahi milta.
+
+5  Paanch: railway line. 30 meter ke andar bina NOC banaya, toh illegal. Toda gaya, toh muavza bhi nahi.
+
+6  Chhe: jungle ka eco-sensitive zone. Nahargarh ke paas NGT ke sakht aadesh hain.
+
+7  Saat: highway ke bilkul kinaare. Sadak chaudi hui, toh aapka ghar bhi katega.
+
+8  Aath: purane smarak. ASI smarak ke 100 meter tak nirmaan mana, 300 meter tak permission chahiye.
+
+CTA
+Bonus: master plan mein jahan sadak ya park hai, wahan bhi nahi. Reel save karo, aur plot dekhne wale dost ko bhejo.
+
+Tips
+- Words that trigger animations: naksha, baarish, bulldozer, patti, neeche gas, bilkul, kanoon, khareedar,
+  30 meter, NOC, toda, NGT, chaudi, katega, 100, 300, save, bhejo. Say these clearly.
+- If you change any wording, that's fine: the graphics get re-synced to whatever you actually say.
+
+Sources (verify before posting; the Researcher agent re-checks)
+- Railway, 30 m NOC: Railway Board letter 2015/LML-I/19/2 (25 June 2015). Central Railway advisory:
+  https://www.punekarnews.in/central-railway-warns-against-construction-within-30-metres-of-railway-land-without-noc/
+  Lok Sabha answer, 06.08.2025: https://eparlib.sansad.in/bitstream/123456789/2994611/1/AU2865_bpHiOm.pdf
+- ASI monuments: AMASR Act 1958 (amended 2010). 100 m prohibited area, a further 200 m regulated area
+  (300 m total) that needs permission.
+- Gas pipeline: Petroleum and Minerals Pipelines (Acquisition of Right of User in Land) Act, 1962. No building
+  is allowed on the right-of-user strip.
+- HT lines: safety corridor and clearance table in the Rajasthan Building Regulations, plus CEA clearance
+  regulations. The state relaxed corridor norms in Dec 2026, so say "naksha paas nahi" only in the sense that
+  the corridor itself can't be built on.
+  https://propnewstime.com/latestnewsstories/NDI2NDA=/rajasthan-relaxes-ekal-patta-subdivision-norms-reduces-minimum-land-requirement-to-500-sq-m
+- Nala / bahav kshetra: Rajasthan HC ban on construction in lake catchment areas, with demolitions near Ana
+  Sagar, Ajmer. https://en.wikipedia.org/wiki/Ana_Sagar_Lake
+- Nahargarh ESZ, NGT orders: https://indiaenvironmentportal.org.in/in-court/order-of-the-national-green-tribunal-regarding-illegal-constructions-taking-place-in-the-eco-sensitive-zone-of-the-nahargarh-wildlife-sanctuary-jaipur-rajasthan-13012025
+  Note that the Supreme Court's blanket 1 km ESZ ban was modified in Apr 2023, so we don't claim "1 km".
+- Highway building line: Rajasthan HC 2026 order on highway building/control lines.
+  https://www.livelaw.in/pdf_upload/2026/02/17/highway-restrictions-1-656644.pdf
+- Shamshan: no legal ban on buying nearby is claimed; this point is about resale and demand only (opinion).
