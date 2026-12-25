@@ -53,15 +53,13 @@ else:
     H.append('<div id="talk" class="ph"><div class="img" ></div><div class="you"><i>&#127909;</i><b>AAPKA VIDEO</b><span>talking head yahan aayega</span></div></div>')
 H.append('<div class="pl" id="pl2"><div class="pc"><svg viewBox="0 0 24 24"><path d="M22 3 9.2 10.1M22 3l-7 18-3.8-7.9L3 10.2z"/></svg><b>SHARE</b><span>doston ko</span></div></div>')
 H.append('<div id="topg"><div class="im"></div><div class="sw"></div></div>')
-J.append(f'tl.set("#topg", {{opacity:0}}, 0); tl.to("#topg", {{opacity:1, duration:.35}}, {S(1) - .35:.2f}); tl.fromTo("#topg .sw", {{x:0}}, {{x:2000, duration:3.5, repeat:{int(END / 3.5) + 1}, ease:"none", immediateRender:false}}, 0); tl.fromTo("#topg .im", {{scale:1}}, {{scale:1.25, duration:{END:.2f}, ease:"none", immediateRender:false}}, 0);')
+J.append(f'tl.set("#topg", {{opacity:0}}, 0); tl.set("#topg", {{opacity:1}}, {E(0) + .02:.2f}); tl.fromTo("#topg .sw", {{x:0}}, {{x:2000, duration:3.5, repeat:{int(END / 3.5) + 1}, ease:"none", immediateRender:false}}, 0); tl.fromTo("#topg .im", {{scale:1}}, {{scale:1.25, duration:{END:.2f}, ease:"none", immediateRender:false}}, 0);')
 H.append('<div id="case"><b>CASE 02</b> | ASHWILLPOWER FILES | <i>illustrative &middot; niyam jagah ke hisaab se alag</i><em>@ASHWILLPOWER</em></div>')
 show("#case", S(0), None, "{opacity:0}", "opacity:1, duration:.3")
 
 # ---------- 0 HOOK ----------
 H.append('<div id="hook"><b class="l1">IN 8 JAGAHON KE PAAS</b><b class="l2">ZAMEEN MAT LO</b><b class="l3">bhool ke bhi&hellip;</b></div>')
-show("#hook", .02, S(1) - .1, "{opacity:0}", "opacity:1, duration:.1")
-J.append(f'tl.fromTo("#hook .l1", {{opacity:0, x:-80}}, {{opacity:1, x:0, duration:.3, ease:"expo.out", immediateRender:false}}, {.05:.2f});')
-J.append(f'tl.fromTo("#hook .l2", {{opacity:0, scaleX:0, transformOrigin:"0% 50%"}}, {{opacity:1, scaleX:1, duration:.35, ease:"expo.out", immediateRender:false}}, {min(.35, wt(0, "zameen") - .1):.2f});')
+J.append('tl.set("#hook", {opacity:1}, 0);'); J.append(f'tl.set("#hook", {{opacity:0}}, {E(0) + .02:.2f});')
 J.append(f'tl.fromTo("#hook .l3", {{opacity:0, x:60}}, {{opacity:1, x:0, duration:.3, immediateRender:false}}, {wt(0, "bhool") - .1:.2f});')
 J.append(f'tl.fromTo("#hook .l2", {{x:-6}}, {{x:6, duration:.06, repeat:7, yoyo:true, immediateRender:false}}, {wt(0, "mat") - .05:.2f});')
 sfx("impact-bass-1", .05, .4); sfx("impact-bass-1", wt(0, "zameen"), .4); sfx("impact-bass-1", wt(0, "mat"), .3)

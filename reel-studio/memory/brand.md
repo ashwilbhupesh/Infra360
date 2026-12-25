@@ -129,3 +129,5 @@ reel it came from. A rule here beats a template default.
 - Every reel ships with a COVER jpg (1080×1920) in the house grid style: a huge glowing red Anton title (like KHAZANA,
   AJMER), a white or yellow subtitle and a graphic visual underneath. NO face on covers (owner dislikes it); keep titles ≥90 px from the side edges. Check it with a 3:4 centre crop before delivering.
 - "Where not to buy" style reels: lead the cover with the danger word (DOOR RAHO!) plus real-photo tiles with red ✕.
+- Talking-head reels: the reel starts on the first spoken word (cut all lead-in silence), the hook title is visible from
+  frame 0, and the face cuts to graphics hard on the hook's last word (not a fade into the next line). (Owner, Dec 2026)
