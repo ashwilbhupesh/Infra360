@@ -127,5 +127,5 @@ reel it came from. A rule here beats a template default.
 - The profile grid crops each reel to the CENTRE 3:4 (y 240–1680 of 1920), and the view count covers the bottom-left.
   Hook text and cover titles must sit inside y ≈ 270–1400; nothing important in the top 240 px.
 - Every reel ships with a COVER jpg (1080×1920) in the house grid style: a huge glowing red Anton title (like KHAZANA,
-  AJMER), a white or yellow subtitle and a visual underneath. Check it with a 3:4 centre crop before delivering.
+  AJMER), a white or yellow subtitle and a graphic visual underneath. NO face on covers (owner dislikes it); keep titles ≥90 px from the side edges. Check it with a 3:4 centre crop before delivering.
 - "Where not to buy" style reels: lead the cover with the danger word (DOOR RAHO!) plus real-photo tiles with red ✕.
