@@ -9,7 +9,7 @@
         first --replace frames with frame K (so the reel never opens on closed eyes)
   footage.py split   <clean.mp4> <run>                 -> proj/assets/talk.mp4 (muted, CFR30, GOP30),
                                                           proj/assets/voice.mp3 (cleaned, -14 LUFS), rec/voice16k.wav
-  footage.py tighten <run> [--pad .07 --noise -32 --min .22]   cut every pause down to ~2*pad, remap rec/phrases.json
+  footage.py tighten <run> [--pad .07 --noise 7 (dB over floor; <=0 = absolute) --min .22]   cut every pause down to ~2*pad, remap rec/phrases.json
   footage.py cut     <run> <start> <end>                remove a span (e.g. a line the user wants gone), remap phrases
 """
 import argparse, json, math, os, re, shutil, subprocess, sys
@@ -88,11 +88,22 @@ def split(clean_mp4, run):
 
 
 def silences(wav, noise, mind):
-    o = sh(f'ffmpeg -i "{wav}" -af silencedetect=noise={noise}dB:d={mind} -f null -')
-    st = [float(x) for x in re.findall(r"silence_start: ([\d.]+)", o)]
-    en = [float(x) for x in re.findall(r"silence_end: ([\d.]+)", o)]
-    return list(zip(st, en))
-
+    """Pauses from 50 ms RMS windows. noise > 0 = dB above the room's noise floor (adaptive, default 7);
+    noise <= 0 = absolute dBFS. RMS, not ffmpeg silencedetect: that uses sample peaks and misses pauses in noisy rooms."""
+    import numpy as np
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", wav, "-ac", "1", "-ar", "16000", "-f", "f32le", "-"], capture_output=True).stdout
+    a = np.frombuffer(raw, dtype="float32"); w = 800; n = len(a) // w
+    db = 20 * np.log10(np.sqrt((a[:n * w].reshape(n, w) ** 2).mean(1)) + 1e-9)
+    thr = np.percentile(db, 10) + noise if noise > 0 else noise
+    q = db < thr; out = []; i = 0
+    while i < n:
+        if q[i]:
+            j = i
+            while j < n and q[j]: j += 1
+            if (j - i) * .05 >= mind: out.append((round(i * .05, 3), round(j * .05, 3)))
+            i = j
+        else: i += 1
+    return out
 
 def apply_cuts(run, cuts, tag):
     """cuts: list of (a,b) seconds on the frame grid, sorted, non-overlapping. Cuts media + remaps phrases."""
@@ -168,7 +179,7 @@ if __name__ == "__main__":
     ap.add_argument("--start", type=int, default=0)
     ap.add_argument("--count", type=int, default=30)
     ap.add_argument("--pad", type=float, default=.07)
-    ap.add_argument("--noise", type=float, default=-32)
+    ap.add_argument("--noise", type=float, default=7)
     ap.add_argument("--min", type=float, default=.22)
     a = ap.parse_args()
     x = a.args

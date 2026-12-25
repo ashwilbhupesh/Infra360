@@ -1,0 +1,232 @@
+[
+ {
+  "s": 0.8,
+  "e": 3.05,
+  "t": "In 8 jagah zameen bhool ke bhi mat lijiyega.",
+  "parts": [
+   {
+    "s": 0.8,
+    "e": 3.05,
+    "t": "In 8 jagah zameen bhool ke bhi mat lijiyega."
+   }
+  ]
+ },
+ {
+  "s": 3.483,
+  "e": 8.283,
+  "t": "Ek: high tension line. Line ke neeche naksha paas nahi hota, aur loan bhi mushkil hota hai.",
+  "parts": [
+   {
+    "s": 3.483,
+    "e": 4.75,
+    "t": "Ek: high tension line."
+   },
+   {
+    "s": 4.933,
+    "e": 8.283,
+    "t": "Line ke neeche naksha paas nahi hota, aur loan bhi mushkil hota hai."
+   }
+  ]
+ },
+ {
+  "s": 8.367,
+  "e": 14.25,
+  "t": "Do: nala ya bahav kshetra. Baarish mein ghar doobne ka, aur court ke aadesh pe bulldozer ka bhi khatra rehta hai.",
+  "parts": [
+   {
+    "s": 8.367,
+    "e": 8.767,
+    "t": "Do:"
+   },
+   {
+    "s": 8.833,
+    "e": 10.133,
+    "t": "nala ya bahav kshetra."
+   },
+   {
+    "s": 10.2,
+    "e": 14.25,
+    "t": "Baarish mein ghar doobne ka, aur court ke aadesh pe bulldozer ka bhi khatra rehta hai."
+   }
+  ]
+ },
+ {
+  "s": 14.333,
+  "e": 20.384,
+  "t": "Teen: gas pipeline. Pipeline ki patti pe kuch bhi banana avaidh hai. Neeche gas, upar ghar? Bilkul nahi.",
+  "parts": [
+   {
+    "s": 14.333,
+    "e": 15.783,
+    "t": "Teen: gas pipeline. Pipeline ki patti pe kuch bhi banana avaidh"
+   },
+   {
+    "s": 15.917,
+    "e": 18.317,
+    "t": "hai. Neeche gas, upar"
+   },
+   {
+    "s": 18.434,
+    "e": 20.384,
+    "t": "ghar? Bilkul nahi."
+   }
+  ]
+ },
+ {
+  "s": 20.45,
+  "e": 25.4,
+  "t": "Chaar: shamshan ya kabristan. Kanoon mana nahi karta, par resale pe khareedar nahi lete.",
+  "parts": [
+   {
+    "s": 20.45,
+    "e": 20.9,
+    "t": "Chaar:"
+   },
+   {
+    "s": 21.0,
+    "e": 22.25,
+    "t": "shamshan ya kabristan. Kanoon"
+   },
+   {
+    "s": 22.416,
+    "e": 23.616,
+    "t": "mana nahi karta, par"
+   },
+   {
+    "s": 23.65,
+    "e": 25.4,
+    "t": "resale pe khareedar nahi lete."
+   }
+  ]
+ },
+ {
+  "s": 25.517,
+  "e": 31.366,
+  "t": "Paanch: railway line. 30 meter ke andar bina NOC banaya, toh illegal. Toda gaya, toh muavza bhi nahi milega.",
+  "parts": [
+   {
+    "s": 25.517,
+    "e": 26.717,
+    "t": "Paanch: railway"
+   },
+   {
+    "s": 26.767,
+    "e": 26.767,
+    "t": "line. 30 meter ke andar"
+   },
+   {
+    "s": 26.783,
+    "e": 29.583,
+    "t": "bina NOC banaya, toh illegal. Toda gaya,"
+   },
+   {
+    "s": 29.666,
+    "e": 31.366,
+    "t": "toh muavza bhi nahi milega."
+   }
+  ]
+ },
+ {
+  "s": 31.5,
+  "e": 39.266,
+  "t": "Chhe: jungle ya eco-sensitive zone. Nahargarh ke paas NGT bahut strict aadesh deta hai. Yahan pe permission bahut mushkil se milti hai.",
+  "parts": [
+   {
+    "s": 31.5,
+    "e": 31.9,
+    "t": "Chhe:"
+   },
+   {
+    "s": 32.05,
+    "e": 33.65,
+    "t": "jungle ya eco-sensitive zone."
+   },
+   {
+    "s": 33.683,
+    "e": 36.983,
+    "t": "Nahargarh ke paas NGT bahut strict aadesh"
+   },
+   {
+    "s": 37.033,
+    "e": 37.033,
+    "t": "deta hai. Yahan pe"
+   },
+   {
+    "s": 37.066,
+    "e": 39.266,
+    "t": "permission bahut mushkil se milti hai."
+   }
+  ]
+ },
+ {
+  "s": 39.366,
+  "e": 44.033,
+  "t": "Saat: highway ke bilkul kinaare. Sadak agar chaudi hui, toh aapka ghar sabse pehle jayega.",
+  "parts": [
+   {
+    "s": 39.366,
+    "e": 39.866,
+    "t": "Saat:"
+   },
+   {
+    "s": 39.9,
+    "e": 41.2,
+    "t": "highway ke bilkul kinaare. Sadak"
+   },
+   {
+    "s": 41.333,
+    "e": 44.033,
+    "t": "agar chaudi hui, toh aapka ghar sabse pehle jayega."
+   }
+  ]
+ },
+ {
+  "s": 44.05,
+  "e": 52.683,
+  "t": "Aath: purane smarak. Archaeological Survey of India smarak se 100 meter tak nirmaan ki permission nahi deta, aur 300 meter tak keval permission leke hi kaam ho sakta hai.",
+  "parts": [
+   {
+    "s": 44.05,
+    "e": 44.45,
+    "t": "Aath:"
+   },
+   {
+    "s": 44.516,
+    "e": 45.416,
+    "t": "purane smarak."
+   },
+   {
+    "s": 45.483,
+    "e": 50.983,
+    "t": "Archaeological Survey of India smarak se 100 meter tak nirmaan ki permission nahi deta, aur 300 meter tak keval permission"
+   },
+   {
+    "s": 51.133,
+    "e": 52.683,
+    "t": "leke hi kaam ho sakta hai."
+   }
+  ]
+ },
+ {
+  "s": 52.8,
+  "e": 59.016,
+  "t": "Bonus: master plan mein jahan sadak ya park hai. Reel save kariye, aur jo friend zameen dhoondh raha hai, usko share kariye.",
+  "parts": [
+   {
+    "s": 52.8,
+    "e": 53.3,
+    "t": "Bonus:"
+   },
+   {
+    "s": 53.433,
+    "e": 55.833,
+    "t": "master plan mein jahan sadak ya park hai."
+   },
+   {
+    "s": 55.916,
+    "e": 59.016,
+    "t": "Reel save kariye, aur jo friend zameen dhoondh raha hai, usko share kariye."
+   }
+  ]
+ }
+]

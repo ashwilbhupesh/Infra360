@@ -19,17 +19,30 @@ ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "runs")
 MODEL = os.environ.get("REEL_MODEL", os.path.expanduser("~/.cache/reel-studio/sherpa-onnx-whisper-turbo"))
 
 
-def sil(wav, noise, d):
-    o = subprocess.run(f'ffmpeg -i "{wav}" -af silencedetect=noise={noise}dB:d={d} -f null -', shell=True,
-                       capture_output=True, text=True).stderr
-    st = [float(x) for x in re.findall(r"silence_start: ([\d.]+)", o)]
-    en = [float(x) for x in re.findall(r"silence_end: ([\d.]+)", o)]
-    return list(zip(st, en))
+_DB = {}
+def sil(wav, rel, d):
+    """Pauses = 50 ms RMS windows quieter than (room noise floor + rel dB), lasting >= d s.
+    Adaptive: ffmpeg silencedetect works on sample peaks with a fixed level and misses pauses in noisy rooms."""
+    import numpy as np, soundfile as sf
+    if wav not in _DB:
+        a, sr = sf.read(wav, dtype="float32")
+        w = int(sr * .05); n = len(a) // w
+        _DB[wav] = 20 * np.log10(np.sqrt((a[:n * w].reshape(n, w) ** 2).mean(1)) + 1e-9)
+    db = _DB[wav]; thr = np.percentile(db, 10) + rel
+    q = db < thr; out = []; i = 0
+    while i < len(q):
+        if q[i]:
+            j = i
+            while j < len(q) and q[j]: j += 1
+            if (j - i) * .05 >= d: out.append((i * .05, j * .05))
+            i = j
+        else: i += 1
+    return out
 
 
 def segments(wav, total):
-    coarse = sil(wav, -32, .30)
-    fine = sil(wav, -30, .16)
+    coarse = sil(wav, 7, .30)
+    fine = sil(wav, 9, .15)
     mids = sorted(set([round((a + b) / 2, 3) for a, b in coarse]))
     fmids = sorted(set([round((a + b) / 2, 3) for a, b in fine]))
     cuts = [m for m in mids if .3 < m < total - .3]

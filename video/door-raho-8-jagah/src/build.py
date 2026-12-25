@@ -16,7 +16,7 @@ LINES = [
 PUNCH = [("naksha", 'HT LINE KE NEECHE =', '<r>NAKSHA PAAS NAHI</r>'), ("Baarish", 'NALE PE GHAR =', '<r>BULLDOZER KA KHATRA</r>'),
          ("Neeche gas", 'NEECHE GAS, UPAR GHAR?', '<r>BILKUL NAHI</r>'), ("par resale", 'KANOON OK, PAR', '<r>RESALE MUSHKIL</r>'),
          ("Toda", 'BINA NOC =', '<r>MUAVZA BHI NAHI</r>'), ("Nahargarh", 'ESZ MEIN PLOT =', '<r>NGT KA KHATRA</r>'),
-         ("Sadak chaudi", 'SADAK CHAUDI =', '<r>GHAR KATEGA</r>'), ("100 meter", '<r>100 M: NIRMAAN MANA</r>', '<y>300 M: PERMISSION</y>')]
+         ("Sadak agar", 'SADAK CHAUDI =', '<r>GHAR KATEGA</r>'), ("100 meter", '<r>100 M: NIRMAAN MANA</r>', '<y>300 M: PERMISSION</y>')]
 VOICE = os.path.exists("rec/phrases.json")
 if VOICE: PH = json.load(open("rec/phrases.json"))
 else:
@@ -58,13 +58,13 @@ H.append('<div id="case"><b>CASE 02</b> | ASHWILLPOWER FILES | <i>illustrative &
 show("#case", S(0), None, "{opacity:0}", "opacity:1, duration:.3")
 
 # ---------- 0 HOOK ----------
-H.append('<div id="hook"><b class="l1">IN 8 JAGAHON KE PAAS</b><b class="l2">ZAMEEN MAT LO</b><b class="l3">paisa bhi phasega&hellip;</b></div>')
-show("#hook", S(0) + .05, S(1) - .1, "{opacity:0}", "opacity:1, duration:.1")
-J.append(f'tl.fromTo("#hook .l1", {{opacity:0, x:-80}}, {{opacity:1, x:0, duration:.3, ease:"expo.out", immediateRender:false}}, {S(0) + .05:.2f});')
-J.append(f'tl.fromTo("#hook .l2", {{opacity:0, scaleX:0, transformOrigin:"0% 50%"}}, {{opacity:1, scaleX:1, duration:.35, ease:"expo.out", immediateRender:false}}, {wt(0, "zameen") - .1:.2f});')
-J.append(f'tl.fromTo("#hook .l3", {{opacity:0, x:60}}, {{opacity:1, x:0, duration:.3, immediateRender:false}}, {wt(0, "Paisa") - .1:.2f});')
-J.append(f'tl.fromTo("#hook .l2", {{x:-6}}, {{x:6, duration:.06, repeat:7, yoyo:true, immediateRender:false}}, {wt(0, "toot") - .05:.2f});')
-sfx("impact-bass-1", S(0) + .05, .4); sfx("impact-bass-1", wt(0, "zameen"), .4); sfx("impact-bass-1", wt(0, "toot"), .3)
+H.append('<div id="hook"><b class="l1">IN 8 JAGAHON KE PAAS</b><b class="l2">ZAMEEN MAT LO</b><b class="l3">bhool ke bhi&hellip;</b></div>')
+show("#hook", .02, S(1) - .1, "{opacity:0}", "opacity:1, duration:.1")
+J.append(f'tl.fromTo("#hook .l1", {{opacity:0, x:-80}}, {{opacity:1, x:0, duration:.3, ease:"expo.out", immediateRender:false}}, {.05:.2f});')
+J.append(f'tl.fromTo("#hook .l2", {{opacity:0, scaleX:0, transformOrigin:"0% 50%"}}, {{opacity:1, scaleX:1, duration:.35, ease:"expo.out", immediateRender:false}}, {min(.35, wt(0, "zameen") - .1):.2f});')
+J.append(f'tl.fromTo("#hook .l3", {{opacity:0, x:60}}, {{opacity:1, x:0, duration:.3, immediateRender:false}}, {wt(0, "bhool") - .1:.2f});')
+J.append(f'tl.fromTo("#hook .l2", {{x:-6}}, {{x:6, duration:.06, repeat:7, yoyo:true, immediateRender:false}}, {wt(0, "mat") - .05:.2f});')
+sfx("impact-bass-1", .05, .4); sfx("impact-bass-1", wt(0, "zameen"), .4); sfx("impact-bass-1", wt(0, "mat"), .3)
 
 # ---------- BOARD ----------
 TT = [("HIGH TENSION LINE", "Corridor mein naksha nahi"), ("NALA / BAHAV", "Baarish + bulldozer"), ("GAS PIPELINE", "Patti pe nirmaan mana"),
@@ -72,7 +72,7 @@ TT = [("HIGH TENSION LINE", "Corridor mein naksha nahi"), ("NALA / BAHAV", "Baar
       ("HIGHWAY KINAARE", "Chaudikaran mein katega"), ("PURANA SMARAK", "ASI: 100 m mana")]
 MEAN = ["Line ke neeche naksha paas nahi", "Baarish mein doobega, bulldozer", "Pipeline patti pe kuch nahi", "Kanoon ok, khareedar nahi",
         "30 m andar bina NOC = illegal", "Eco-sensitive zone, NGT", "Sadak chaudi = ghar katega", "100 m mana, 300 m permission"]
-B0 = wt(0, "8 jagahon")
+B0 = wt(0, "8 jagah")
 H.append('<div id="brd"><div class="bh">IN 8 JAGAHON SE DOOR RAHO</div>' + "".join(f'<div class="row" id="rw{n}"><div class="no">{n + 1:02d}</div><div class="ti">{a}</div><div class="me"><span>{MEAN[n]}</span></div></div>' for n, (a, _) in enumerate(TT)) + '</div>')
 J.append(f'tl.fromTo("#brd", {{opacity:0, y:80}}, {{opacity:1, y:0, duration:.4, ease:"expo.out", immediateRender:false}}, {B0 - .1:.2f});')
 J.append(f'tl.fromTo("#brd .row", {{opacity:0, x:-60}}, {{opacity:.5, x:0, duration:.25, stagger:.13, ease:"power3.out", immediateRender:false}}, {B0 + .2:.2f});')
@@ -217,8 +217,8 @@ J.append(f'tl.fromTo("#ln6", {{strokeDashoffset:0}}, {{strokeDashoffset:-300, du
 J.append(f'tl.fromTo("#car6", {{x:-200}}, {{x:1200, duration:1.6, repeat:{int((u - t) / 1.6) + 1}, ease:"none", immediateRender:false}}, {t + .2:.2f});')
 pops("#h6", t + .6)
 cw = wt(k, "chaudi")
-J.append(f'tl.fromTo("#rd6", {{scaleY:1, transformOrigin:"50% 0%"}}, {{scaleY:1.4, duration:.6, ease:"power2.inOut", immediateRender:false}}, {cw - .1:.2f}); tl.fromTo("#cut6", {{opacity:0}}, {{opacity:1, duration:.2, immediateRender:false}}, {wt(k, "katega") - .15:.2f});')
-sfx("whoosh", cw, .3); sfx("impact-bass-1", wt(k, "katega"), .3)
+J.append(f'tl.fromTo("#rd6", {{scaleY:1, transformOrigin:"50% 0%"}}, {{scaleY:1.4, duration:.6, ease:"power2.inOut", immediateRender:false}}, {cw - .1:.2f}); tl.fromTo("#cut6", {{opacity:0}}, {{opacity:1, duration:.2, immediateRender:false}}, {wt(k, "jayega") - .15:.2f});')
+sfx("whoosh", cw, .3); sfx("impact-bass-1", wt(k, "jayega"), .3)
 
 # 8 ASI smarak
 k, t, u = head(7)
@@ -234,19 +234,19 @@ H.append('</div>')
 
 # ---------- BONUS + CTA ----------
 H.append('<div id="bon"><b>BONUS</b><span>MASTER PLAN MEIN<br/><y>SADAK</y> YA <y>PARK</y>?</span><em>WAHAN BHI NAHI</em></div>')
-show("#bon", S(9) - .05, wt(9, "Reel") - .1, "{opacity:0, scale:.8}", 'opacity:1, scale:1, duration:.35, ease:"back.out(2)"'); sfx("impact-bass-1", wt(9, "nahi"), .3)
-J.append(f'tl.fromTo("#bon em", {{opacity:0, scale:2}}, {{opacity:1, scale:1, duration:.3, immediateRender:false}}, {wt(9, "nahi") - .2:.2f});')
+show("#bon", S(9) - .05, wt(9, "Reel") - .1, "{opacity:0, scale:.8}", 'opacity:1, scale:1, duration:.35, ease:"back.out(2)"'); sfx("impact-bass-1", wt(9, "park"), .3)
+J.append(f'tl.fromTo("#bon em", {{opacity:0, scale:2}}, {{opacity:1, scale:1, duration:.3, immediateRender:false}}, {wt(9, "park") - .2:.2f});')
 H.append('<div id="cta"><div class="ok">&#10004; 8 JAGAH YAAD RAKHO</div><div class="cm">REEL <b>SAVE</b> KARO</div><span>plot dekhne se pehle</span><div class="sh">&#10150; Dost ko bhejo</div><svg class="bk" viewBox="0 0 24 24"><path d="M6 2h12a1 1 0 0 1 1 1v19l-7-4.5L5 22V3a1 1 0 0 1 1-1z"/></svg></div>')
 c0 = wt(9, "Reel")
 show("#cta", c0 - .1, None, "{opacity:0, y:-40}", 'opacity:1, y:0, duration:.4, ease:"expo.out"')
 J.append(f'tl.fromTo("#cta .bk", {{opacity:0, scale:.3, y:60}}, {{opacity:1, scale:1, y:0, duration:.5, ease:"back.out(2)", immediateRender:false}}, {c0 + .2:.2f}); tl.to("#cta .bk", {{scale:1.15, rotation:-6, duration:.45, yoyo:true, repeat:1, ease:"sine.inOut"}}, {c0 + .7:.2f});')
 J.append(f'tl.to("#cta .cm b", {{scale:1.12, duration:.3, yoyo:true, repeat:3}}, {wt(9, "save"):.2f});'); sfx("sparkle", wt(9, "save"), .35)
-s2 = wt(9, "bhejo") - .3
+s2 = wt(9, "share") - .3
 J.append(f'tl.to("#cta .bk", {{opacity:0, scale:.4, duration:.2}}, {s2 - .45:.2f}); tl.set("#pl2", {{opacity:1}}, {s2 - .45:.2f}); tl.fromTo("#pl2", {{x:-300, y:1300, rotation:-30, scale:.6}}, {{x:415, y:640, rotation:-6, scale:1, duration:.55, ease:"back.out(1.3)", immediateRender:false}}, {s2 - .45:.2f}); tl.to("#pl2 .pc svg", {{x:16, y:-16, duration:.25, yoyo:true, repeat:7, ease:"sine.inOut"}}, {s2 + .15:.2f}); tl.set("#pl2", {{opacity:0}}, 0);')
 J.append(f'tl.fromTo("#cta .sh", {{opacity:0, scale:.6}}, {{opacity:1, scale:1, duration:.35, ease:"back.out(2.5)", immediateRender:false}}, {s2 - .2:.2f});'); sfx("whoosh", s2 - .5, .35)
 
 # ---------- hook captions ----------
-HI = ["8 jagahon", "mat lena", "Paisa", "toot"]
+HI = ["8 jagah", "zameen", "mat"]
 def hl(t):
     for h in sorted(HI, key=len, reverse=True):
         i = t.lower().find(h.lower())
