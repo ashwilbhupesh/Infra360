@@ -1,0 +1,1784 @@
+{
+  "version": 0.6,
+  "generator": "Overpass API 0.7.62.4 2390de5a",
+  "osm3s": {
+    "timestamp_osm_base": "2026-12-02T19:49:17Z",
+    "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+  },
+  "elements": [
+
+{
+  "type": "node",
+  "id": 245762837,
+  "lat": 27.8897311,
+  "lon": 72.9673380,
+  "tags": {
+    "name": "Shri Kolayat",
+    "place": "village",
+    "population": "1000",
+    "postal_code": "334302"
+  }
+},
+{
+  "type": "node",
+  "id": 245763381,
+  "lat": 27.9518995,
+  "lon": 73.0590369,
+  "tags": {
+    "addr:postcode": "334024",
+    "name": "Gajner",
+    "name:hi": "गजेनर",
+    "place": "village",
+    "postal_code": "334024"
+  }
+},
+{
+  "type": "node",
+  "id": 245764697,
+  "lat": 28.2721400,
+  "lon": 73.1776282,
+  "tags": {
+    "addr:postcode": "334001",
+    "name": "Jalwali",
+    "name:hi": "जालवाली",
+    "place": "village",
+    "postal_code": "334001"
+  }
+},
+{
+  "type": "node",
+  "id": 352986660,
+  "lat": 28.3291104,
+  "lon": 73.1917204,
+  "tags": {
+    "addr:postcode": "334001",
+    "name": "Lakhusar",
+    "place": "village",
+    "postal_code": "334001"
+  }
+},
+{
+  "type": "node",
+  "id": 353029099,
+  "lat": 28.1196001,
+  "lon": 73.2331106,
+  "tags": {
+    "addr:postcode": "334001",
+    "name": "Shobhasar",
+    "name:hi": "शोभासर",
+    "place": "village",
+    "postal_code": "334001"
+  }
+},
+{
+  "type": "node",
+  "id": 353029100,
+  "lat": 28.2001886,
+  "lon": 73.1997397,
+  "tags": {
+    "name": "Bhairupawa",
+    "name:hi": "भैरुपावा",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 353080328,
+  "lat": 27.9659647,
+  "lon": 72.9151923,
+  "tags": {
+    "name": "Gangapura",
+    "name:hi": "गंगापुरा",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 353080329,
+  "lat": 28.0664579,
+  "lon": 72.9400204,
+  "tags": {
+    "name": "Daiali Dhani",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 353080330,
+  "lat": 28.1216738,
+  "lon": 72.9691270,
+  "tags": {
+    "addr:postcode": "334024",
+    "name": "Nokha Daiya",
+    "name:ar": "نوكها",
+    "name:hi": "नोखा र्उफ दैया",
+    "name:ur": "نوکھا",
+    "place": "village",
+    "postal_code": "334024"
+  }
+},
+{
+  "type": "node",
+  "id": 353080331,
+  "lat": 28.1136111,
+  "lon": 73.0353543,
+  "tags": {
+    "addr:postcode": "334006",
+    "name": "Jaimalsar",
+    "name:hi": "जयमलसर",
+    "place": "village",
+    "postal_code": "334006"
+  }
+},
+{
+  "type": "node",
+  "id": 353083722,
+  "lat": 28.0487554,
+  "lon": 73.0808262,
+  "tags": {
+    "addr:postcode": "334024",
+    "name": "Kodam Desar",
+    "name:hi": "कोडमदेसर",
+    "place": "village",
+    "postal_code": "334024"
+  }
+},
+{
+  "type": "node",
+  "id": 1910250178,
+  "lat": 28.0647826,
+  "lon": 73.6360358,
+  "tags": {
+    "addr:postcode": "334201",
+    "name": "Gusaisar",
+    "name:hi": "गुसाईंसर",
+    "place": "village",
+    "postal_code": "334201"
+  }
+},
+{
+  "type": "node",
+  "id": 1910250179,
+  "lat": 28.0764850,
+  "lon": 73.5451211,
+  "tags": {
+    "addr:postcode": "334201",
+    "name": "Norang Desar",
+    "name:hi": "नौरंगदेसर",
+    "place": "village",
+    "postal_code": "334201"
+  }
+},
+{
+  "type": "node",
+  "id": 1910250180,
+  "lat": 28.0452987,
+  "lon": 73.7115932,
+  "tags": {
+    "name": "Narsisar",
+    "name:hi": "नारसीसर",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 1910250569,
+  "lat": 28.0234244,
+  "lon": 73.6636310,
+  "tags": {
+    "addr:postcode": "334202",
+    "name": "Tejrasar",
+    "name:hi": "तेजरासर",
+    "place": "village",
+    "postal_code": "334202"
+  }
+},
+{
+  "type": "node",
+  "id": 1910295680,
+  "lat": 28.1564727,
+  "lon": 73.4557813,
+  "tags": {
+    "name": "Gersar",
+    "name:hi": "गैरसर",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 1910295682,
+  "lat": 28.2008585,
+  "lon": 73.6401727,
+  "tags": {
+    "name": "Bhojera",
+    "name:hi": "भोजेरा",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 1910295685,
+  "lat": 28.2166233,
+  "lon": 73.6376655,
+  "tags": {
+    "name": "Runiya Bada Bass",
+    "name:hi": "रूणीया बड़ा बास",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 1910295692,
+  "lat": 28.1985090,
+  "lon": 73.6581000,
+  "tags": {
+    "name": "Hamera",
+    "name:hi": "हेमेरा",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 1910295727,
+  "lat": 28.2548531,
+  "lon": 73.3994363,
+  "tags": {
+    "addr:postcode": "334601",
+    "name": "Jamsar",
+    "name:hi": "जामसर",
+    "place": "village",
+    "postal_code": "334601"
+  }
+},
+{
+  "type": "node",
+  "id": 1910295734,
+  "lat": 28.2131735,
+  "lon": 73.5749861,
+  "tags": {
+    "name": "Katriasar",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 1910295738,
+  "lat": 28.2307878,
+  "lon": 73.5056444,
+  "tags": {
+    "addr:postcode": "334601",
+    "name": "Malasar",
+    "name:hi": "मालासर",
+    "place": "village",
+    "postal_code": "334601"
+  }
+},
+{
+  "type": "node",
+  "id": 1910295822,
+  "lat": 28.1446759,
+  "lon": 73.5695758,
+  "tags": {
+    "name": "Ranisar",
+    "name:hi": "राणीसर",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 1910295828,
+  "lat": 28.2119352,
+  "lon": 73.6580396,
+  "tags": {
+    "name": "Roopera",
+    "name:hi": "रूपेरा",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 1910295863,
+  "lat": 28.1941398,
+  "lon": 73.6486687,
+  "tags": {
+    "name": "Sarera",
+    "name:hi": "शेरेरा",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 1911170250,
+  "lat": 28.2315305,
+  "lon": 73.4712926,
+  "tags": {
+    "name": "Dandoosar",
+    "name:hi": "डांडूसर",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 1911170254,
+  "lat": 28.1340772,
+  "lon": 73.3100291,
+  "tags": {
+    "addr:postcode": "334001",
+    "name": "Kanasar",
+    "name:hi": "कानासर",
+    "place": "village",
+    "postal_code": "334001"
+  }
+},
+{
+  "type": "node",
+  "id": 1911170257,
+  "lat": 28.2002605,
+  "lon": 73.3886152,
+  "tags": {
+    "addr:postcode": "334601",
+    "name": "Khara",
+    "name:hi": "खारा",
+    "place": "village",
+    "postal_code": "334601"
+  }
+},
+{
+  "type": "node",
+  "id": 1911243396,
+  "lat": 28.1797408,
+  "lon": 73.1824178,
+  "tags": {
+    "name": "Badrasar",
+    "name:hi": "बदरासर",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 1911243399,
+  "lat": 28.1567078,
+  "lon": 73.4141198,
+  "tags": {
+    "name": "Husangsar",
+    "name:hi": "हुसंगसर",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 1911243413,
+  "lat": 28.0629526,
+  "lon": 73.1193968,
+  "tags": {
+    "name": "Daiya",
+    "name:hi": "दाइया",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 1911243443,
+  "lat": 28.1483646,
+  "lon": 73.0971265,
+  "tags": {
+    "name": "Kawni",
+    "name:hi": "कावनी",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 1911243462,
+  "lat": 28.1311114,
+  "lon": 73.4305376,
+  "tags": {
+    "name": "Nagasar Pawaran",
+    "name:hi": "नागासर पावारन",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 1911243463,
+  "lat": 28.0792833,
+  "lon": 73.4174031,
+  "tags": {
+    "addr:postcode": "334022",
+    "name": "Pemasar",
+    "name:hi": "पेमासर",
+    "place": "village",
+    "postal_code": "334022"
+  }
+},
+{
+  "type": "node",
+  "id": 1911244696,
+  "lat": 28.0496540,
+  "lon": 73.4802665,
+  "tags": {
+    "addr:postcode": "334803",
+    "name": "Raisar",
+    "name:hi": "रायसर",
+    "place": "village",
+    "postal_code": "334803"
+  }
+},
+{
+  "type": "node",
+  "id": 1911267041,
+  "lat": 28.3558769,
+  "lon": 73.1589540,
+  "tags": {
+    "name": "Barju",
+    "name:hi": "बरजू",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 1911331794,
+  "lat": 27.8456686,
+  "lon": 73.2638306,
+  "tags": {
+    "addr:postcode": "334402",
+    "name": "Palana",
+    "name:hi": "पलाना",
+    "place": "village",
+    "postal_code": "334402"
+  }
+},
+{
+  "type": "node",
+  "id": 1911331817,
+  "lat": 27.9383067,
+  "lon": 73.3001529,
+  "tags": {
+    "name": "Udai Ramsar",
+    "name:hi": "उदरामसर",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 1942486526,
+  "lat": 27.7094011,
+  "lon": 73.4489012,
+  "tags": {
+    "addr:postcode": "334801",
+    "name": "Soor Pura",
+    "name:hi": "सूरपूरा",
+    "place": "village",
+    "postal_code": "334801"
+  }
+},
+{
+  "type": "node",
+  "id": 2388659805,
+  "lat": 27.8214338,
+  "lon": 73.2023283,
+  "tags": {
+    "addr:postcode": "334402",
+    "name": "Barsingsar",
+    "name:hi": "बरसिंगसर",
+    "place": "village",
+    "postal_code": "334402"
+  }
+},
+{
+  "type": "node",
+  "id": 2477437056,
+  "lat": 28.0469157,
+  "lon": 73.1995824,
+  "tags": {
+    "addr:postcode": "334001",
+    "name": "Nalbari",
+    "name:hi": "नाल बड़ी",
+    "place": "village",
+    "postal_code": "334001"
+  }
+},
+{
+  "type": "node",
+  "id": 3295160961,
+  "lat": 27.8043510,
+  "lon": 73.0482643,
+  "tags": {
+    "name": "Hadla Bhatiyan",
+    "name:hi": "हड़+ला भाटियान",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 3295160962,
+  "lat": 27.7090207,
+  "lon": 73.1485238,
+  "tags": {
+    "name": "Jaisingh Desar Magra",
+    "name:hi": "जयसिंहदेसर मगरा",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 3295160966,
+  "lat": 27.7669016,
+  "lon": 73.0511535,
+  "tags": {
+    "name": "Mokha Khalsa",
+    "name:hi": "मोखा खालसा",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 3295161260,
+  "lat": 27.8146516,
+  "lon": 73.0363272,
+  "tags": {
+    "name": "Hadla Rawalotan",
+    "name:hi": "हाड़ला रावलोतान",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 3295173460,
+  "lat": 27.8787273,
+  "lon": 73.1025805,
+  "tags": {
+    "addr:postcode": "334001",
+    "name": "Akasar",
+    "name:hi": "अक्कासर",
+    "place": "village",
+    "postal_code": "334001"
+  }
+},
+{
+  "type": "node",
+  "id": 3295173761,
+  "lat": 27.8630500,
+  "lon": 73.1461234,
+  "tags": {
+    "name": "Bhojusar",
+    "name:hi": "भोजूसर",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 3295173762,
+  "lat": 27.8558697,
+  "lon": 73.1310309,
+  "tags": {
+    "addr:postcode": "334001",
+    "name": "Bholasar Budhan",
+    "name:hi": "भोलासर बुधान",
+    "place": "village",
+    "postal_code": "334001"
+  }
+},
+{
+  "type": "node",
+  "id": 3295173763,
+  "lat": 27.8770170,
+  "lon": 73.0092281,
+  "tags": {
+    "name": "Chandni",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 3295173764,
+  "lat": 27.7913187,
+  "lon": 73.1702124,
+  "tags": {
+    "addr:postcode": "334803",
+    "name": "Lalamdesar",
+    "name:hi": "लालमदेसर",
+    "place": "village",
+    "postal_code": "334803"
+  }
+},
+{
+  "type": "node",
+  "id": 3295173765,
+  "lat": 27.7167185,
+  "lon": 73.1750642,
+  "tags": {
+    "name": "Pitrasar",
+    "name:hi": "पिथरासर",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 3304648711,
+  "lat": 27.6678548,
+  "lon": 73.3611550,
+  "tags": {
+    "addr:postcode": "334801",
+    "name": "Bhamatsar",
+    "name:hi": "भामटसर",
+    "place": "village",
+    "postal_code": "334801"
+  }
+},
+{
+  "type": "node",
+  "id": 3304648712,
+  "lat": 27.6630507,
+  "lon": 73.3106496,
+  "tags": {
+    "addr:postcode": "334803",
+    "name": "Desalsar Purohitan",
+    "name:hi": "देसलसर पुरोहितान",
+    "place": "village",
+    "postal_code": "334803"
+  }
+},
+{
+  "type": "node",
+  "id": 3304648713,
+  "lat": 27.7110618,
+  "lon": 73.3072000,
+  "tags": {
+    "name": "Jegla Panna Daroga",
+    "name:hi": "जेगला पन्ना दरोगा",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 3304648714,
+  "lat": 27.6829062,
+  "lon": 73.3368465,
+  "tags": {
+    "name": "Manyana",
+    "name:hi": "मान्याणा",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 3304648715,
+  "lat": 27.7040126,
+  "lon": 73.3744558,
+  "tags": {
+    "addr:postcode": "334801",
+    "name": "Parwa",
+    "name:hi": "पारवा",
+    "place": "village",
+    "postal_code": "334801"
+  }
+},
+{
+  "type": "node",
+  "id": 3304651415,
+  "lat": 27.7489866,
+  "lon": 73.3718301,
+  "tags": {
+    "addr:postcode": "334801",
+    "name": "Rasisar Bas Bara",
+    "name:hi": "रासीसर बास बड़ा",
+    "place": "village",
+    "postal_code": "334801"
+  }
+},
+{
+  "type": "node",
+  "id": 3304704605,
+  "lat": 27.6798143,
+  "lon": 73.2426330,
+  "tags": {
+    "name": "Jangloo",
+    "name:hi": "जांगलू",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 3314483904,
+  "lat": 27.8009777,
+  "lon": 73.6053134,
+  "tags": {
+    "addr:postcode": "334802",
+    "name": "Baniya",
+    "name:hi": "बनिया",
+    "place": "village",
+    "postal_code": "334802"
+  }
+},
+{
+  "type": "node",
+  "id": 3314483905,
+  "lat": 27.9935845,
+  "lon": 73.6320116,
+  "tags": {
+    "name": "Belasar",
+    "name:hi": "बेलासर",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 3314483908,
+  "lat": 27.8251094,
+  "lon": 73.5236898,
+  "tags": {
+    "addr:postcode": "334201",
+    "name": "Gajroopdesar",
+    "name:hi": "जगरुपेदसर",
+    "place": "village",
+    "postal_code": "334201"
+  }
+},
+{
+  "type": "node",
+  "id": 3314483909,
+  "lat": 27.8292292,
+  "lon": 73.6098735,
+  "tags": {
+    "name": "Jaisingh Desar Kaliyan",
+    "name:hi": "जयसिंहदेसर कलिया",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 3314483910,
+  "lat": 27.7626346,
+  "lon": 73.5125459,
+  "tags": {
+    "name": "Kirtasar",
+    "name:hi": "किरतासर",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 3314483913,
+  "lat": 27.7533282,
+  "lon": 73.5419202,
+  "tags": {
+    "name": "Manaksar",
+    "name:hi": "माणकसर",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 3314483914,
+  "lat": 27.9312260,
+  "lon": 73.6457346,
+  "tags": {
+    "addr:postcode": "334202",
+    "name": "Moondsar",
+    "name:hi": "मूण्डसर",
+    "place": "village",
+    "postal_code": "334202"
+  }
+},
+{
+  "type": "node",
+  "id": 3314491512,
+  "lat": 27.8740092,
+  "lon": 73.5789325,
+  "tags": {
+    "addr:postcode": "334201",
+    "name": "Ramsar",
+    "name:hi": "रामसर",
+    "place": "village",
+    "postal_code": "334201"
+  }
+},
+{
+  "type": "node",
+  "id": 3314491514,
+  "lat": 27.7446226,
+  "lon": 73.5592075,
+  "tags": {
+    "name": "Sindhu",
+    "name:hi": "सिन्धू",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 3314491516,
+  "lat": 27.9702403,
+  "lon": 73.5983816,
+  "tags": {
+    "addr:postcode": "334202",
+    "name": "Seenthal",
+    "name:hi": "सिंथल",
+    "place": "village",
+    "postal_code": "334202"
+  }
+},
+{
+  "type": "node",
+  "id": 3314491517,
+  "lat": 27.8818019,
+  "lon": 73.6516864,
+  "tags": {
+    "name": "Suratsinghpura",
+    "name:hi": "सूरतसिंहपुरा",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 3314559447,
+  "lat": 27.8832908,
+  "lon": 73.3459619,
+  "tags": {
+    "addr:postcode": "334402",
+    "name": "Ambasar",
+    "name:hi": "आम्बासर",
+    "place": "village",
+    "postal_code": "334402"
+  }
+},
+{
+  "type": "node",
+  "id": 3314559448,
+  "lat": 27.8499713,
+  "lon": 73.3974396,
+  "tags": {
+    "addr:postcode": "334402",
+    "name": "Geegasar",
+    "name:hi": "गीगासर",
+    "place": "village",
+    "postal_code": "334402"
+  }
+},
+{
+  "type": "node",
+  "id": 3314559449,
+  "lat": 27.8843663,
+  "lon": 73.4806217,
+  "tags": {
+    "name": "Kesar Desar Boharana",
+    "name:hi": "केशरदेसर बोहरान",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 3314559450,
+  "lat": 27.8592250,
+  "lon": 73.4852778,
+  "tags": {
+    "addr:postcode": "334201",
+    "name": "Kesar Desar Jatan",
+    "name:hi": "केशरदेसर जाटान",
+    "place": "village",
+    "postal_code": "334201"
+  }
+},
+{
+  "type": "node",
+  "id": 3314559451,
+  "lat": 27.9195802,
+  "lon": 73.4711486,
+  "tags": {
+    "name": "Kilchoo Sahlotan",
+    "name:hi": "किलचू सेहलोतान",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 3314560264,
+  "lat": 27.7090930,
+  "lon": 73.4949482,
+  "tags": {
+    "addr:postcode": "334801",
+    "name": "Sinjguroo",
+    "name:hi": "सिंजगुरु",
+    "place": "village",
+    "postal_code": "334801"
+  }
+},
+{
+  "type": "node",
+  "id": 3314560265,
+  "lat": 27.9138181,
+  "lon": 73.4311242,
+  "tags": {
+    "addr:postcode": "334201",
+    "name": "Surdhana Chauhanan",
+    "name:hi": "सुरघना चौहानान",
+    "place": "village",
+    "postal_code": "334201"
+  }
+},
+{
+  "type": "node",
+  "id": 3314560266,
+  "lat": 27.9100552,
+  "lon": 73.4185554,
+  "tags": {
+    "addr:postcode": "334201",
+    "name": "Surdhana Padiharan",
+    "name:hi": "सुरघना पड़िहारान",
+    "place": "village",
+    "postal_code": "334201"
+  }
+},
+{
+  "type": "node",
+  "id": 4275582325,
+  "lat": 28.0222797,
+  "lon": 73.1889335,
+  "tags": {
+    "name": "Nal Chhoti",
+    "name:hi": "नाल छोटी",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 7329150437,
+  "lat": 27.8981078,
+  "lon": 73.2057452,
+  "tags": {
+    "name": "Saroopdesar",
+    "name:hi": "स्वरूपदेसर",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 7329150477,
+  "lat": 27.9343607,
+  "lon": 73.1484747,
+  "tags": {
+    "name": "Meghasar",
+    "name:hi": "मेघासर",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 7329150478,
+  "lat": 27.9324649,
+  "lon": 73.1619501,
+  "tags": {
+    "addr:postcode": "334001",
+    "name": "Kolasar",
+    "name:hi": "कोलासर",
+    "place": "village",
+    "postal_code": "334001"
+  }
+},
+{
+  "type": "node",
+  "id": 7329150479,
+  "lat": 27.9568041,
+  "lon": 73.1925058,
+  "tags": {
+    "addr:postcode": "334001",
+    "name": "Bachhasar",
+    "name:hi": "बच्छासर",
+    "place": "village",
+    "postal_code": "334001"
+  }
+},
+{
+  "type": "node",
+  "id": 7329150480,
+  "lat": 27.9664036,
+  "lon": 73.1192601,
+  "tags": {
+    "name": "Naiyon Ki Basti",
+    "name:hi": "नाईयों की बस्ती",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 7329150481,
+  "lat": 27.9373939,
+  "lon": 73.0693816,
+  "tags": {
+    "addr:postcode": "334024",
+    "name": "Chandasar",
+    "name:hi": "चाण्डासर",
+    "place": "village",
+    "postal_code": "334024"
+  }
+},
+{
+  "type": "node",
+  "id": 7329150482,
+  "lat": 27.9866897,
+  "lon": 73.1457495,
+  "tags": {
+    "name": "Salasar",
+    "name:hi": "सालासर",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 7329150506,
+  "lat": 27.9830137,
+  "lon": 72.9646039,
+  "tags": {
+    "addr:postcode": "334001",
+    "name": "Khari Charnan",
+    "name:hi": "खारी चारणान",
+    "place": "village",
+    "postal_code": "334001"
+  }
+},
+{
+  "type": "node",
+  "id": 7335777162,
+  "lat": 27.9333749,
+  "lon": 73.5172033,
+  "tags": {
+    "name": "Kalyansar Bara",
+    "name:hi": "(कल्याणसर बड़ा)",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 7335777163,
+  "lat": 27.7975526,
+  "lon": 73.4870338,
+  "tags": {
+    "addr:postcode": "334201",
+    "name": "Sowa",
+    "name:hi": "सोवा",
+    "place": "village",
+    "postal_code": "334201"
+  }
+},
+{
+  "type": "node",
+  "id": 7335802790,
+  "lat": 28.2871496,
+  "lon": 73.2612991,
+  "tags": {
+    "name": "Jalwali Dhani",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 7335802791,
+  "lat": 28.2155395,
+  "lon": 73.1368523,
+  "tags": {
+    "name": "Mehrasar",
+    "name:hi": "मेहरासर",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 7335802792,
+  "lat": 28.2327173,
+  "lon": 73.2172679,
+  "tags": {
+    "name": "Nursar",
+    "name:hi": "नूरसर",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 7335802793,
+  "lat": 28.3246690,
+  "lon": 73.2792270,
+  "tags": {
+    "name": "Jagnathtal",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 7335802794,
+  "lat": 28.3165655,
+  "lon": 73.3783293,
+  "tags": {
+    "name": "Akadeeyawala",
+    "name:hi": "अकड़ीयावाला",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 7335802795,
+  "lat": 28.3016980,
+  "lon": 73.4145283,
+  "tags": {
+    "name": "Lalsar",
+    "name:hi": "लालसर",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 7335802796,
+  "lat": 28.3075923,
+  "lon": 73.4211588,
+  "tags": {
+    "name": "Daudsar",
+    "name:hi": "दाउदसर",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 7335802797,
+  "lat": 28.3065344,
+  "lon": 73.4693956,
+  "tags": {
+    "addr:postcode": "334601",
+    "name": "Jagdewala",
+    "name:hi": "जगदेववाला",
+    "place": "hamlet",
+    "postal_code": "334601"
+  }
+},
+{
+  "type": "node",
+  "id": 7335802798,
+  "lat": 28.3300521,
+  "lon": 73.4845233,
+  "tags": {
+    "name": "Kisturiya",
+    "name:hi": "किस्तुरिया",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 7335802799,
+  "lat": 28.3653095,
+  "lon": 73.4354925,
+  "tags": {
+    "addr:postcode": "334601",
+    "name": "Haphasar",
+    "name:hi": "हाफासर",
+    "place": "village",
+    "postal_code": "334601"
+  }
+},
+{
+  "type": "node",
+  "id": 7335802800,
+  "lat": 28.3813575,
+  "lon": 73.3466148,
+  "tags": {
+    "name": "Sawalsar",
+    "name:hi": "सवार्र्ईसर",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 7335802801,
+  "lat": 28.3725220,
+  "lon": 73.3095359,
+  "tags": {
+    "addr:postcode": "334001",
+    "name": "Kalasar",
+    "name:hi": "कालासर",
+    "place": "village",
+    "postal_code": "334001"
+  }
+},
+{
+  "type": "node",
+  "id": 7335802802,
+  "lat": 28.2767567,
+  "lon": 73.3204794,
+  "tags": {
+    "name": "Sharah Dholera",
+    "name:hi": "शरह धोलेरा",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 7335802803,
+  "lat": 28.2439841,
+  "lon": 73.3609700,
+  "tags": {
+    "name": "Kheechiya",
+    "name:hi": "खीचिया",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 7335802804,
+  "lat": 28.1096226,
+  "lon": 73.4842229,
+  "tags": {
+    "name": "Panpalsar",
+    "name:hi": "पनपालसर",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 7335802805,
+  "lat": 28.1276677,
+  "lon": 73.5123539,
+  "tags": {
+    "addr:postcode": "334022",
+    "name": "Bambloo",
+    "name:hi": "बम्बलू",
+    "place": "village",
+    "postal_code": "334022"
+  }
+},
+{
+  "type": "node",
+  "id": 7335802806,
+  "lat": 27.9654466,
+  "lon": 73.4546327,
+  "tags": {
+    "addr:postcode": "334201",
+    "name": "Garhwala",
+    "name:hi": "गाढ़वाला",
+    "place": "village",
+    "postal_code": "334201"
+  }
+},
+{
+  "type": "node",
+  "id": 7338228407,
+  "lat": 28.2166469,
+  "lon": 73.5626506,
+  "tags": {
+    "name": "Katariyasar",
+    "name:hi": "कतरियासर",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 7338228408,
+  "lat": 28.2598424,
+  "lon": 73.5730362,
+  "tags": {
+    "name": "Molaniya",
+    "name:hi": "मोलानिया",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 7338228409,
+  "lat": 28.2770402,
+  "lon": 73.5894942,
+  "tags": {
+    "name": "Karnisar Beekan",
+    "name:hi": "करणीसर बीकान",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 8289817659,
+  "lat": 28.0077487,
+  "lon": 73.4007096,
+  "tags": {
+    "name": "Ridmalsar Sipahiyan",
+    "name:hi": "रिड़मलसर सिपाहियां",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 8289817661,
+  "lat": 28.0890000,
+  "lon": 73.3541035,
+  "tags": {
+    "name": "Beechhwal",
+    "name:hi": "बीछवाल",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 8289817662,
+  "lat": 27.9770446,
+  "lon": 73.5626506,
+  "tags": {
+    "addr:postcode": "334201",
+    "name": "Lalsinghpura",
+    "name:hi": "लालसिंहपुरा",
+    "place": "village",
+    "postal_code": "334201"
+  }
+},
+{
+  "type": "node",
+  "id": 8289817663,
+  "lat": 28.1999690,
+  "lon": 73.6457991,
+  "tags": {
+    "name": "Asera",
+    "name:hi": "आशेरा",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 8289817664,
+  "lat": 28.2198990,
+  "lon": 73.5117960,
+  "tags": {
+    "name": "Ladera",
+    "name:hi": "लदेरा",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 8289817666,
+  "lat": 28.2278397,
+  "lon": 73.3366799,
+  "tags": {
+    "name": "Dholeramagji Hissa",
+    "name:hi": "धोलेरा हिस्सा मेगजी",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 8289817667,
+  "lat": 28.2449292,
+  "lon": 73.3760547,
+  "tags": {
+    "addr:postcode": "334601",
+    "name": "Jalalsar",
+    "name:hi": "जलालसर",
+    "place": "village",
+    "postal_code": "334601"
+  }
+},
+{
+  "type": "node",
+  "id": 8289817668,
+  "lat": 28.1204009,
+  "lon": 73.3866119,
+  "tags": {
+    "name": "Sharah Koojiya",
+    "name:hi": "शरह कूजिया",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 8289817669,
+  "lat": 28.0401866,
+  "lon": 73.3797455,
+  "tags": {
+    "addr:postcode": "334022",
+    "name": "Udasar",
+    "name:hi": "उदासर",
+    "place": "village",
+    "postal_code": "334022"
+  }
+},
+{
+  "type": "node",
+  "id": 8291495674,
+  "lat": 27.7758736,
+  "lon": 73.6012101,
+  "tags": {
+    "name": "Ramdevji Ka Mandir",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 8293468866,
+  "lat": 27.9833358,
+  "lon": 73.0819130,
+  "tags": {
+    "name": "Kotra",
+    "name:hi": "कोटडा",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 8293468867,
+  "lat": 27.9401046,
+  "lon": 73.0032277,
+  "tags": {
+    "name": "Goyalri",
+    "name:hi": "गोयलरी",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 9532484909,
+  "lat": 28.3279225,
+  "lon": 73.1294471,
+  "tags": {
+    "addr:postcode": "334001",
+    "name": "Barala",
+    "place": "village",
+    "postal_code": "334001"
+  }
+},
+{
+  "type": "node",
+  "id": 9532484910,
+  "lat": 28.2636980,
+  "lon": 73.0594897,
+  "tags": {
+    "name": "Bandarewala",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 9532498158,
+  "lat": 28.1339974,
+  "lon": 73.2876062,
+  "tags": {
+    "name": "Rawatsar Kumharan",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 9532498159,
+  "lat": 28.1117708,
+  "lon": 73.2629835,
+  "tags": {
+    "name": "Chak Garbi (Rural)",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 9532620105,
+  "lat": 28.0220699,
+  "lon": 73.4651148,
+  "tags": {
+    "name": "Himtasar",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 9532620106,
+  "lat": 28.0035903,
+  "lon": 73.0164671,
+  "tags": {
+    "name": "Sharah Kishnayat",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 9533225702,
+  "lat": 27.8603678,
+  "lon": 73.3158874,
+  "tags": {
+    "name": "Sujasar",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 9533225703,
+  "lat": 27.9667163,
+  "lon": 73.0810761,
+  "tags": {
+    "name": "Basti Chauhanan",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 9533344770,
+  "lat": 27.8719724,
+  "lon": 72.9870379,
+  "tags": {
+    "name": "Inda Ka Bala",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 10117175409,
+  "lat": 28.1953200,
+  "lon": 73.2482109,
+  "tags": {
+    "name": "Bharu Khiran",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 10117175410,
+  "lat": 28.0022795,
+  "lon": 73.0273237,
+  "tags": {
+    "name": "Mansar Talai",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 10117223367,
+  "lat": 27.9409181,
+  "lon": 73.4004241,
+  "tags": {
+    "name": "Kotarijor Bir",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 10117223369,
+  "lat": 27.8605438,
+  "lon": 72.9594302,
+  "tags": {
+    "addr:postcode": "334302",
+    "name": "Kotri",
+    "place": "village",
+    "postal_code": "334302"
+  }
+},
+{
+  "type": "node",
+  "id": 10140201034,
+  "lat": 27.8104972,
+  "lon": 73.0717528,
+  "tags": {
+    "addr:postcode": "334302",
+    "name": "Tejsinghpura",
+    "place": "hamlet",
+    "postal_code": "334302"
+  }
+},
+{
+  "type": "node",
+  "id": 10140201035,
+  "lat": 27.9151076,
+  "lon": 72.9594970,
+  "tags": {
+    "name": "Rekhranasar",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 10140211895,
+  "lat": 27.9782195,
+  "lon": 73.2004774,
+  "tags": {
+    "name": "Chawaron ki Basti",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 10140211896,
+  "lat": 28.0100600,
+  "lon": 73.0403709,
+  "tags": {
+    "name": "Modiya Talai",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 10140211897,
+  "lat": 28.0463889,
+  "lon": 73.1590211,
+  "tags": {
+    "name": "Gandhiyan ki Pyau",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 10140211898,
+  "lat": 28.0239168,
+  "lon": 73.1545043,
+  "tags": {
+    "name": "Jiwansingh ki Dhani",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 10140211899,
+  "lat": 28.1958747,
+  "lon": 73.1589889,
+  "tags": {
+    "name": "23 JMD",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 10140211900,
+  "lat": 28.1673051,
+  "lon": 73.1180262,
+  "tags": {
+    "name": "27 JMD",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 12658011705,
+  "lat": 28.2481664,
+  "lon": 73.5398222,
+  "tags": {
+    "name": "Bhagthali Dhora",
+    "name:hi": "भागथली धोरा",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 12670126452,
+  "lat": 27.9864763,
+  "lon": 73.3152181,
+  "tags": {
+    "name": "Choudhary Colony",
+    "name:hi": "चौधरी कॉलोनी",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 12695709367,
+  "lat": 27.9526438,
+  "lon": 73.2801305,
+  "tags": {
+    "name": "Tejaran Nagar",
+    "name:hi": "तेजारण नगर",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 12758910675,
+  "lat": 27.9769939,
+  "lon": 73.3006197,
+  "tags": {
+    "name": "Kisamidesar",
+    "name:hi": "किसमीदेसर",
+    "place": "hamlet",
+    "population": "5000",
+    "population:date": "2011",
+    "source:population": "pmgsy"
+  }
+},
+{
+  "type": "node",
+  "id": 12809885251,
+  "lat": 28.0468204,
+  "lon": 73.3316783,
+  "tags": {
+    "addr:postcode": "334001",
+    "name": "Jat Colony",
+    "name:hi": "जाट कॉलोनी",
+    "place": "hamlet",
+    "postal_code": "334001"
+  }
+},
+{
+  "type": "node",
+  "id": 12811194639,
+  "lat": 27.9745126,
+  "lon": 73.2951629,
+  "tags": {
+    "addr:postcode": "334403",
+    "name": "Bhinasar",
+    "name:hi": "भीनासर",
+    "place": "hamlet",
+    "postal_code": "334403"
+  }
+},
+{
+  "type": "node",
+  "id": 12847234267,
+  "lat": 28.0171636,
+  "lon": 73.4046883,
+  "tags": {
+    "name": "Naino Ka Bass",
+    "name:hi": "नैणो का बास",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 13040618743,
+  "lat": 28.1718033,
+  "lon": 73.1747562,
+  "tags": {
+    "name": "Sharah Jatan",
+    "name:hi": "शरह जाटान",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 13040665146,
+  "lat": 28.2000994,
+  "lon": 73.3596953,
+  "tags": {
+    "name": "Jato Ki Dhani",
+    "name:hi": "जाटों की ढ़ाणी",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 13042399128,
+  "lat": 28.2107043,
+  "lon": 73.6548812,
+  "tags": {
+    "name": "Purera",
+    "name:hi": "पूरेरा",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 13266311030,
+  "lat": 28.0187222,
+  "lon": 73.3894609,
+  "tags": {
+    "name": "Devikundsagar",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 13266311031,
+  "lat": 28.0219505,
+  "lon": 73.3963518,
+  "tags": {
+    "name": "Ridmalsar Purohitan",
+    "name:hi": "रिड़मलसर पुरोहितान",
+    "place": "village"
+  }
+}
+
+  ]
+}

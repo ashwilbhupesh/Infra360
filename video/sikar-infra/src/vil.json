@@ -1,0 +1,2306 @@
+{
+  "version": 0.6,
+  "generator": "Overpass API 0.7.62.4 2390de5a",
+  "osm3s": {
+    "timestamp_osm_base": "2026-12-02T17:05:08Z",
+    "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+  },
+  "elements": [
+
+{
+  "type": "node",
+  "id": 1524492290,
+  "lat": 27.7380623,
+  "lon": 75.2515177,
+  "tags": {
+    "addr:postcode": "332024",
+    "name": "Tarpura",
+    "name:hi": "तारपुरा",
+    "place": "village",
+    "postal_code": "332024"
+  }
+},
+{
+  "type": "node",
+  "id": 1898700550,
+  "lat": 27.7283595,
+  "lon": 75.2190349,
+  "tags": {
+    "addr:postcode": "332024",
+    "name": "Dadiya",
+    "name:hi": "दादिया",
+    "place": "village",
+    "postal_code": "332024"
+  }
+},
+{
+  "type": "node",
+  "id": 1898700571,
+  "lat": 27.7436287,
+  "lon": 75.0677348,
+  "tags": {
+    "addr:postcode": "332315",
+    "name": "Khuri",
+    "name:hi": "खुड़ी",
+    "place": "village",
+    "postal_code": "332315"
+  }
+},
+{
+  "type": "node",
+  "id": 1898707677,
+  "lat": 27.7511767,
+  "lon": 75.1618567,
+  "tags": {
+    "addr:postcode": "332031",
+    "name": "Kudan",
+    "name:hi": "कूदन",
+    "place": "village",
+    "postal_code": "332031"
+  }
+},
+{
+  "type": "node",
+  "id": 3538308569,
+  "lat": 27.5560755,
+  "lon": 75.0631128,
+  "tags": {
+    "addr:city": "Sikar",
+    "addr:postcode": "332002",
+    "addr:street": "Kasli",
+    "name": "Kasli",
+    "name:hi": "कासली",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 5367418605,
+  "lat": 27.6865199,
+  "lon": 75.2891060,
+  "tags": {
+    "addr:postcode": "332027",
+    "name": "Gungara",
+    "name:hi": "गुंगारा",
+    "place": "village",
+    "postal_code": "332027"
+  }
+},
+{
+  "type": "node",
+  "id": 5413104810,
+  "lat": 27.4443823,
+  "lon": 75.2001500,
+  "tags": {
+    "addr:postcode": "332406",
+    "name": "Jeenmata",
+    "name:hi": "जीणमाता",
+    "place": "village",
+    "postal_code": "332406",
+    "wikidata": "Q6172898"
+  }
+},
+{
+  "type": "node",
+  "id": 7352135359,
+  "lat": 27.6013924,
+  "lon": 74.9614548,
+  "tags": {
+    "addr:postcode": "332041",
+    "name": "Deeppura",
+    "name:hi": "दीपपुरा",
+    "place": "village",
+    "postal_code": "332041"
+  }
+},
+{
+  "type": "node",
+  "id": 7352135360,
+  "lat": 27.5852089,
+  "lon": 74.9729347,
+  "tags": {
+    "name": "Sewad Chhoti",
+    "name:hi": "सेवद छोटी",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 7352135361,
+  "lat": 27.6014875,
+  "lon": 74.9962806,
+  "tags": {
+    "addr:postcode": "332041",
+    "name": "Molyasi",
+    "name:hi": "मौल्‍यासी",
+    "place": "village",
+    "postal_code": "332041"
+  }
+},
+{
+  "type": "node",
+  "id": 7352135362,
+  "lat": 27.5688614,
+  "lon": 75.0079322,
+  "tags": {
+    "addr:postcode": "332042",
+    "name": "Doogoli",
+    "name:hi": "दुगोली",
+    "place": "village",
+    "postal_code": "332042"
+  }
+},
+{
+  "type": "node",
+  "id": 7352135363,
+  "lat": 27.5849617,
+  "lon": 75.0421142,
+  "tags": {
+    "addr:postcode": "332042",
+    "name": "Tajsar Khejdoliyan",
+    "name:hi": "ताजसर खेज्ड़ोलियां",
+    "place": "village",
+    "postal_code": "332042"
+  }
+},
+{
+  "type": "node",
+  "id": 7352135364,
+  "lat": 27.5532723,
+  "lon": 74.9710464,
+  "tags": {
+    "addr:postcode": "332042",
+    "name": "Tatanwa",
+    "name:hi": "टाटण्वा",
+    "place": "village",
+    "postal_code": "332042"
+  }
+},
+{
+  "type": "node",
+  "id": 7352135365,
+  "lat": 27.5384326,
+  "lon": 74.9829125,
+  "tags": {
+    "addr:postcode": "332042",
+    "name": "Bhoowwala",
+    "name:hi": "भुंवाला",
+    "place": "village",
+    "postal_code": "332042"
+  }
+},
+{
+  "type": "node",
+  "id": 7352135366,
+  "lat": 27.5108217,
+  "lon": 75.0407409,
+  "tags": {
+    "addr:postcode": "332002",
+    "name": "Bharkasli",
+    "name:hi": "भडकासली",
+    "place": "village",
+    "postal_code": "332002"
+  }
+},
+{
+  "type": "node",
+  "id": 7352135394,
+  "lat": 27.5108217,
+  "lon": 75.0509119,
+  "tags": {
+    "addr:postcode": "332002",
+    "name": "Nagwa",
+    "name:hi": "नागवा",
+    "place": "village",
+    "postal_code": "332002"
+  }
+},
+{
+  "type": "node",
+  "id": 7352135395,
+  "lat": 27.5070915,
+  "lon": 75.0853514,
+  "tags": {
+    "name": "Puran Chhoti",
+    "name:hi": "पुरा छोटी",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 7352135396,
+  "lat": 27.5185101,
+  "lon": 75.1014661,
+  "tags": {
+    "name": "Puran Bari",
+    "name:hi": "पुरा बडी",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 7352135397,
+  "lat": 27.4961666,
+  "lon": 75.1207781,
+  "tags": {
+    "addr:postcode": "332021",
+    "name": "Kashi Ka Bas",
+    "name:hi": "काशी का बास",
+    "place": "village",
+    "postal_code": "332021"
+  }
+},
+{
+  "type": "node",
+  "id": 7352135398,
+  "lat": 27.5456435,
+  "lon": 75.1395750,
+  "tags": {
+    "addr:postcode": "332021",
+    "name": "Doojod",
+    "name:hi": "दुजोद",
+    "place": "village",
+    "postal_code": "332021"
+  }
+},
+{
+  "type": "node",
+  "id": 7352135399,
+  "lat": 27.5628980,
+  "lon": 75.1026034,
+  "tags": {
+    "name": "Rampura",
+    "name:hi": "रामपुरा",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 7352135400,
+  "lat": 27.5678152,
+  "lon": 75.1010799,
+  "tags": {
+    "name": "Santoshpura",
+    "name:hi": "संतोषपुरा",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 7352135401,
+  "lat": 27.5833261,
+  "lon": 75.1095986,
+  "tags": {
+    "addr:postcode": "332001",
+    "name": "Dhani Nathawatan",
+    "name:hi": "ढाणी नाथावतान",
+    "place": "village",
+    "postal_code": "332001"
+  }
+},
+{
+  "type": "node",
+  "id": 7352135403,
+  "lat": 27.5888509,
+  "lon": 75.0786352,
+  "tags": {
+    "addr:postcode": "332001",
+    "name": "Kanwarpura",
+    "name:hi": "कंवरपुरा",
+    "place": "village",
+    "postal_code": "332001"
+  }
+},
+{
+  "type": "node",
+  "id": 7352135404,
+  "lat": 27.6001754,
+  "lon": 75.0716185,
+  "tags": {
+    "addr:postcode": "332042",
+    "name": "Palwas",
+    "name:hi": "पालवास",
+    "place": "village",
+    "postal_code": "332042"
+  }
+},
+{
+  "type": "node",
+  "id": 7352135405,
+  "lat": 27.7433660,
+  "lon": 75.0966167,
+  "tags": {
+    "addr:postcode": "332315",
+    "name": "Palthana",
+    "name:hi": "पलथाना",
+    "place": "village",
+    "postal_code": "332315"
+  }
+},
+{
+  "type": "node",
+  "id": 7352135406,
+  "lat": 27.7535447,
+  "lon": 75.1174306,
+  "tags": {
+    "name": "Thorasi",
+    "name:hi": "थोरासी",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 7352135407,
+  "lat": 27.7176492,
+  "lon": 75.1297259,
+  "tags": {
+    "addr:postcode": "332315",
+    "name": "Akwa",
+    "name:hi": "आकवा",
+    "place": "village",
+    "postal_code": "332315"
+  }
+},
+{
+  "type": "node",
+  "id": 7352135408,
+  "lat": 27.6884303,
+  "lon": 75.1375580,
+  "tags": {
+    "addr:postcode": "332024",
+    "name": "Jheengar Chhoti",
+    "name:hi": "झीगर छोटी",
+    "place": "village",
+    "postal_code": "332024"
+  }
+},
+{
+  "type": "node",
+  "id": 7352135409,
+  "lat": 27.6611802,
+  "lon": 75.1263356,
+  "tags": {
+    "addr:postcode": "332001",
+    "name": "Bhairoopura",
+    "name:hi": "भैरूपुरा",
+    "place": "hamlet",
+    "postal_code": "332001"
+  }
+},
+{
+  "type": "node",
+  "id": 7352135549,
+  "lat": 27.6312904,
+  "lon": 74.9409628,
+  "tags": {
+    "name": "Vijaipura",
+    "name:hi": "विजयपुरा",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 7352135550,
+  "lat": 27.6540720,
+  "lon": 74.9294937,
+  "tags": {
+    "addr:postcode": "332041",
+    "name": "Rulyana Mali",
+    "name:hi": "रूल्याणा माली",
+    "place": "village",
+    "postal_code": "332041"
+  }
+},
+{
+  "type": "node",
+  "id": 7352135694,
+  "lat": 27.6106716,
+  "lon": 74.9463486,
+  "tags": {
+    "addr:postcode": "332041",
+    "name": "Sewad Bari",
+    "name:hi": "सेवद बडी",
+    "place": "village",
+    "postal_code": "332041"
+  }
+},
+{
+  "type": "node",
+  "id": 7352135695,
+  "lat": 27.6334291,
+  "lon": 74.9810886,
+  "tags": {
+    "addr:postcode": "332041",
+    "name": "Phagalwa",
+    "name:hi": "फागलवा",
+    "place": "village",
+    "postal_code": "332041"
+  }
+},
+{
+  "type": "node",
+  "id": 7352135696,
+  "lat": 27.7399285,
+  "lon": 74.9893284,
+  "tags": {
+    "addr:postcode": "332312",
+    "name": "Bhojasar Chhoti",
+    "name:hi": "भोजासर छोटा",
+    "place": "village",
+    "postal_code": "332312"
+  }
+},
+{
+  "type": "node",
+  "id": 7352135697,
+  "lat": 27.7015779,
+  "lon": 75.0292396,
+  "tags": {
+    "addr:postcode": "332315",
+    "name": "Sanwaloda Dhaylan",
+    "name:hi": "सांवलोदा धायलान",
+    "place": "village",
+    "postal_code": "332315"
+  }
+},
+{
+  "type": "node",
+  "id": 7352135698,
+  "lat": 27.6954983,
+  "lon": 74.9993062,
+  "tags": {
+    "name": "Sanwaloda Purophitan",
+    "name:hi": "सांवलोदा पुरोहितान",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 7352135699,
+  "lat": 27.7194158,
+  "lon": 74.9887490,
+  "tags": {
+    "name": "Pachara Ki Dhani",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 7352135703,
+  "lat": 27.7306983,
+  "lon": 74.9741363,
+  "tags": {
+    "name": "Dalmas",
+    "name:hi": "डालमास",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 7352135704,
+  "lat": 27.6904824,
+  "lon": 74.9540090,
+  "tags": {
+    "addr:postcode": "332312",
+    "name": "Bathot",
+    "name:hi": "बठोठ",
+    "place": "village",
+    "postal_code": "332312"
+  }
+},
+{
+  "type": "node",
+  "id": 7352135767,
+  "lat": 27.6639930,
+  "lon": 74.9779987,
+  "tags": {
+    "name": "Chooroli",
+    "name:hi": "चुडोली",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 7352135768,
+  "lat": 27.6671667,
+  "lon": 74.9890065,
+  "tags": {
+    "addr:postcode": "332041",
+    "name": "Khakholi",
+    "name:hi": "खाखोली",
+    "place": "village",
+    "postal_code": "332041"
+  }
+},
+{
+  "type": "node",
+  "id": 7352135769,
+  "lat": 27.6335431,
+  "lon": 75.0057435,
+  "tags": {
+    "addr:postcode": "332041",
+    "name": "Sewa",
+    "name:hi": "सेवा",
+    "place": "village",
+    "postal_code": "332041"
+  }
+},
+{
+  "type": "node",
+  "id": 7352135770,
+  "lat": 27.6575122,
+  "lon": 75.0201201,
+  "tags": {
+    "addr:postcode": "332041",
+    "name": "Parodi Bari",
+    "name:hi": "परडोली बडी",
+    "place": "village",
+    "postal_code": "332041"
+  }
+},
+{
+  "type": "node",
+  "id": 7352135771,
+  "lat": 27.6680029,
+  "lon": 75.0165152,
+  "tags": {
+    "addr:postcode": "332041",
+    "name": "Parodli Chhoti",
+    "name:hi": "परडोली छोटी",
+    "place": "hamlet",
+    "postal_code": "332041"
+  }
+},
+{
+  "type": "node",
+  "id": 7352135772,
+  "lat": 27.6674708,
+  "lon": 75.0638509,
+  "tags": {
+    "addr:postcode": "332041",
+    "name": "Kirdoli",
+    "name:hi": "किरडोली",
+    "place": "village",
+    "postal_code": "332041"
+  }
+},
+{
+  "type": "node",
+  "id": 7352135773,
+  "lat": 27.6440171,
+  "lon": 75.0505471,
+  "tags": {
+    "addr:postcode": "332041",
+    "name": "Sihot Chhoti",
+    "name:hi": "सिहोट छोटी",
+    "place": "village",
+    "postal_code": "332041"
+  }
+},
+{
+  "type": "node",
+  "id": 7352135774,
+  "lat": 27.6374781,
+  "lon": 75.0776911,
+  "tags": {
+    "name": "Chelasi",
+    "name:hi": "चैलासी",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 7352135775,
+  "lat": 27.6473816,
+  "lon": 75.1159501,
+  "tags": {
+    "addr:postcode": "332001",
+    "name": "Sabalpura",
+    "name:hi": "सबलपुरा",
+    "place": "village",
+    "postal_code": "332001"
+  }
+},
+{
+  "type": "node",
+  "id": 7352135776,
+  "lat": 27.6866823,
+  "lon": 75.0875187,
+  "tags": {
+    "addr:postcode": "332315",
+    "name": "Badhadar",
+    "name:hi": "बधादर",
+    "place": "village",
+    "postal_code": "332315"
+  }
+},
+{
+  "type": "node",
+  "id": 7352135777,
+  "lat": 27.7138690,
+  "lon": 75.0849652,
+  "tags": {
+    "addr:postcode": "332315",
+    "name": "Raseedpura",
+    "name:hi": "रसीदपुरा",
+    "place": "village",
+    "postal_code": "332315"
+  }
+},
+{
+  "type": "node",
+  "id": 7352135778,
+  "lat": 27.7166329,
+  "lon": 75.0416529,
+  "tags": {
+    "addr:postcode": "332315",
+    "name": "Sanwaloda Ladkhani",
+    "name:hi": "सांवलोदा लाडखानी",
+    "place": "village",
+    "postal_code": "332315"
+  }
+},
+{
+  "type": "node",
+  "id": 7352135779,
+  "lat": 27.7336611,
+  "lon": 75.0233817,
+  "tags": {
+    "name": "Khatipura",
+    "name:hi": "खातीपुरा",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 7352135780,
+  "lat": 27.7491295,
+  "lon": 75.0196266,
+  "tags": {
+    "addr:postcode": "332315",
+    "name": "Jasrasar",
+    "name:hi": "जसरासर",
+    "place": "hamlet",
+    "postal_code": "332315"
+  }
+},
+{
+  "type": "node",
+  "id": 7352135787,
+  "lat": 27.7693614,
+  "lon": 75.0318575,
+  "tags": {
+    "name": "Khoru",
+    "name:hi": "खोरू",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 7352135788,
+  "lat": 27.7716778,
+  "lon": 75.0556111,
+  "tags": {
+    "addr:postcode": "332315",
+    "name": "Ghassu",
+    "name:hi": "घस्सू",
+    "place": "hamlet",
+    "postal_code": "332315"
+  }
+},
+{
+  "type": "node",
+  "id": 7352135789,
+  "lat": 27.7748294,
+  "lon": 75.0630355,
+  "tags": {
+    "addr:postcode": "332315",
+    "name": "Madhopura",
+    "name:hi": "माधोपुरा",
+    "place": "village",
+    "postal_code": "332315"
+  }
+},
+{
+  "type": "node",
+  "id": 7352135791,
+  "lat": 27.7937562,
+  "lon": 75.1094699,
+  "tags": {
+    "name": "Bau",
+    "name:hi": "बऊ",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 7352135792,
+  "lat": 27.7812273,
+  "lon": 75.1045990,
+  "tags": {
+    "addr:postcode": "332315",
+    "name": "Lalasi",
+    "name:hi": "लालासी",
+    "place": "village",
+    "postal_code": "332315"
+  }
+},
+{
+  "type": "node",
+  "id": 7352135793,
+  "lat": 27.7806388,
+  "lon": 75.1257562,
+  "tags": {
+    "addr:postcode": "332031",
+    "name": "Yalsar",
+    "name:hi": "यालसर",
+    "place": "village",
+    "postal_code": "332031"
+  }
+},
+{
+  "type": "node",
+  "id": 7352135794,
+  "lat": 27.7895421,
+  "lon": 75.1544666,
+  "tags": {
+    "addr:postcode": "332031",
+    "name": "Palri",
+    "name:hi": "पालडी",
+    "place": "village",
+    "postal_code": "332031"
+  }
+},
+{
+  "type": "node",
+  "id": 7352135795,
+  "lat": 27.8027534,
+  "lon": 75.1975536,
+  "tags": {
+    "addr:postcode": "332031",
+    "name": "Posani",
+    "name:hi": "पोसानी",
+    "place": "village",
+    "postal_code": "332031"
+  }
+},
+{
+  "type": "node",
+  "id": 7352135796,
+  "lat": 27.7923516,
+  "lon": 75.1969957,
+  "tags": {
+    "addr:postcode": "332031",
+    "name": "Koleera",
+    "name:hi": "कोलिडा",
+    "place": "village",
+    "postal_code": "332031"
+  }
+},
+{
+  "type": "node",
+  "id": 7352135797,
+  "lat": 27.7039336,
+  "lon": 75.1652598,
+  "tags": {
+    "addr:postcode": "332024",
+    "name": "Dinarpura",
+    "name:hi": "दिनारपुरा",
+    "place": "village",
+    "postal_code": "332024"
+  }
+},
+{
+  "type": "node",
+  "id": 7352135798,
+  "lat": 27.7296536,
+  "lon": 75.1633930,
+  "tags": {
+    "addr:postcode": "332031",
+    "name": "Gothra Bhookran",
+    "name:hi": "गोटडा भूकरान",
+    "place": "village",
+    "postal_code": "332031"
+  }
+},
+{
+  "type": "node",
+  "id": 7352135799,
+  "lat": 27.7419131,
+  "lon": 75.1563764,
+  "tags": {
+    "addr:postcode": "332031",
+    "name": "Ajeetpura",
+    "name:hi": "अजीतपुरा",
+    "place": "hamlet",
+    "postal_code": "332031"
+  }
+},
+{
+  "type": "node",
+  "id": 7352135852,
+  "lat": 27.7442965,
+  "lon": 75.1856017,
+  "tags": {
+    "addr:postcode": "332031",
+    "name": "Jerthi",
+    "name:hi": "जेरठी",
+    "place": "village",
+    "postal_code": "332031"
+  }
+},
+{
+  "type": "node",
+  "id": 7352135853,
+  "lat": 27.6503277,
+  "lon": 75.1854300,
+  "tags": {
+    "addr:postcode": "332024",
+    "name": "Kudli",
+    "name:hi": "कुड्ली",
+    "place": "village",
+    "postal_code": "332024"
+  }
+},
+{
+  "type": "node",
+  "id": 7352135854,
+  "lat": 27.6569325,
+  "lon": 75.1652920,
+  "tags": {
+    "addr:postcode": "332024",
+    "name": "Bhadwasi",
+    "name:hi": "भादवासी",
+    "place": "village",
+    "postal_code": "332024"
+  }
+},
+{
+  "type": "node",
+  "id": 7352135855,
+  "lat": 27.6888104,
+  "lon": 75.1945924,
+  "tags": {
+    "addr:postcode": "332024",
+    "name": "Katrathal",
+    "name:hi": "कटराथल",
+    "place": "village",
+    "postal_code": "332024"
+  }
+},
+{
+  "type": "node",
+  "id": 7353807052,
+  "lat": 27.4783018,
+  "lon": 75.0840425,
+  "tags": {
+    "addr:postcode": "332021",
+    "name": "Mundwara",
+    "name:hi": "मूण्डवाडा",
+    "place": "village",
+    "postal_code": "332021"
+  }
+},
+{
+  "type": "node",
+  "id": 7353807053,
+  "lat": 27.4309754,
+  "lon": 75.1114440,
+  "tags": {
+    "addr:postcode": "332023",
+    "name": "Mandota",
+    "name:hi": "माण्डोता",
+    "place": "hamlet",
+    "postal_code": "332023"
+  }
+},
+{
+  "type": "node",
+  "id": 7353828748,
+  "lat": 27.4357461,
+  "lon": 75.1954293,
+  "tags": {
+    "addr:postcode": "303313",
+    "name": "Ralawata",
+    "name:hi": "रलावता",
+    "place": "village",
+    "postal_code": "303313"
+  }
+},
+{
+  "type": "node",
+  "id": 7353828749,
+  "lat": 27.4701633,
+  "lon": 75.1798296,
+  "tags": {
+    "name": "Dhani Takhran",
+    "name:hi": "ढाणी ताखरान",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 7353828750,
+  "lat": 27.4791871,
+  "lon": 75.1404333,
+  "tags": {
+    "name": "Chokha Ka Bas",
+    "name:hi": "चोखा का बास",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 7353828751,
+  "lat": 27.5096988,
+  "lon": 75.1643801,
+  "tags": {
+    "name": "Khori",
+    "name:hi": "खोरी",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 7353828752,
+  "lat": 27.5139618,
+  "lon": 75.2062762,
+  "tags": {
+    "addr:postcode": "332021",
+    "name": "Bhoya",
+    "name:hi": "भोया",
+    "place": "village",
+    "postal_code": "332021"
+  }
+},
+{
+  "type": "node",
+  "id": 7353828753,
+  "lat": 27.5153986,
+  "lon": 75.1903975,
+  "tags": {
+    "addr:postcode": "332021",
+    "name": "Harsh",
+    "name:hi": "हर्ष",
+    "place": "village",
+    "postal_code": "332021"
+  }
+},
+{
+  "type": "node",
+  "id": 7353828754,
+  "lat": 27.5185671,
+  "lon": 75.1753342,
+  "tags": {
+    "name": "Mandawara",
+    "name:hi": "मंडावरा",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 7353828755,
+  "lat": 27.5401260,
+  "lon": 75.1926505,
+  "tags": {
+    "name": "Deogarh",
+    "name:hi": "देवगढ",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 7353828756,
+  "lat": 27.5798456,
+  "lon": 75.1808595,
+  "tags": {
+    "addr:postcode": "332021",
+    "name": "Gokulpura",
+    "name:hi": "गोकुलपुरा",
+    "place": "village",
+    "postal_code": "332021"
+  }
+},
+{
+  "type": "node",
+  "id": 7362037620,
+  "lat": 27.4458677,
+  "lon": 75.2470350,
+  "tags": {
+    "addr:postcode": "332406",
+    "name": "Kochhor",
+    "name:hi": "कोछोर",
+    "place": "village",
+    "postal_code": "332406"
+  }
+},
+{
+  "type": "node",
+  "id": 7363540476,
+  "lat": 27.6688581,
+  "lon": 75.2429580,
+  "tags": {
+    "addr:postcode": "332027",
+    "name": "Singhasan",
+    "name:hi": "सिंहांसन",
+    "place": "village",
+    "postal_code": "332027"
+  }
+},
+{
+  "type": "node",
+  "id": 7363540477,
+  "lat": 27.6504607,
+  "lon": 75.3460407,
+  "tags": {
+    "addr:postcode": "332027",
+    "name": "Dhawpinora",
+    "place": "hamlet",
+    "postal_code": "332027"
+  }
+},
+{
+  "type": "node",
+  "id": 7363540478,
+  "lat": 27.6595078,
+  "lon": 75.3431010,
+  "tags": {
+    "addr:postcode": "332027",
+    "name": "Rughnathpura",
+    "name:hi": "रघुनाथपुरा",
+    "place": "village",
+    "postal_code": "332027"
+  }
+},
+{
+  "type": "node",
+  "id": 7363540479,
+  "lat": 27.6575502,
+  "lon": 75.3045630,
+  "tags": {
+    "name": "Bhalronji Ki Bas",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 7363540480,
+  "lat": 27.6446824,
+  "lon": 75.3115582,
+  "tags": {
+    "addr:postcode": "332027",
+    "name": "Lakhyawali Dhani",
+    "place": "hamlet",
+    "postal_code": "332027"
+  }
+},
+{
+  "type": "node",
+  "id": 7363540481,
+  "lat": 27.6393030,
+  "lon": 75.3031683,
+  "tags": {
+    "addr:postcode": "332027",
+    "name": "Purohit Ka Bas",
+    "name:hi": "पुरोहित का बास",
+    "place": "village",
+    "postal_code": "332027"
+  }
+},
+{
+  "type": "node",
+  "id": 7363540482,
+  "lat": 27.6482179,
+  "lon": 75.2501893,
+  "tags": {
+    "addr:postcode": "332027",
+    "name": "Piprali",
+    "name:hi": "पिपराली",
+    "place": "village",
+    "postal_code": "332027"
+  }
+},
+{
+  "type": "node",
+  "id": 7363540483,
+  "lat": 27.6252164,
+  "lon": 75.2352547,
+  "tags": {
+    "addr:postcode": "332027",
+    "name": "Chainpura",
+    "name:hi": "चैनपुरा",
+    "place": "village",
+    "postal_code": "332027"
+  }
+},
+{
+  "type": "node",
+  "id": 7363540484,
+  "lat": 27.5826985,
+  "lon": 75.2464342,
+  "tags": {
+    "addr:postcode": "332403",
+    "name": "Shyampura",
+    "name:hi": "श्यामपुरा",
+    "place": "village",
+    "postal_code": "332403"
+  }
+},
+{
+  "type": "node",
+  "id": 7363564985,
+  "lat": 27.5618137,
+  "lon": 75.2869785,
+  "tags": {
+    "name": "Todi Madhopura",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 7363564998,
+  "lat": 27.5905910,
+  "lon": 75.3578639,
+  "tags": {
+    "addr:postcode": "332405",
+    "name": "Baral",
+    "name:hi": "बराल",
+    "place": "village",
+    "postal_code": "332405"
+  }
+},
+{
+  "type": "node",
+  "id": 7363564999,
+  "lat": 27.5909143,
+  "lon": 75.3297329,
+  "tags": {
+    "name": "Palsasra",
+    "name:hi": "पलासरा",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 7363565000,
+  "lat": 27.5744630,
+  "lon": 75.3102278,
+  "tags": {
+    "addr:postcode": "332405",
+    "name": "Sangarwa",
+    "name:hi": "सांगरवा",
+    "place": "village",
+    "postal_code": "332405"
+  }
+},
+{
+  "type": "node",
+  "id": 7363565001,
+  "lat": 27.5451869,
+  "lon": 75.3063869,
+  "tags": {
+    "addr:postcode": "332405",
+    "name": "Baidh Ki Dhani",
+    "name:hi": "बैद की ढाणी",
+    "place": "village",
+    "postal_code": "332405"
+  }
+},
+{
+  "type": "node",
+  "id": 7363565002,
+  "lat": 27.5301367,
+  "lon": 75.3388953,
+  "tags": {
+    "name": "Kishanpura",
+    "name:hi": "किशनपुरा",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 7363565126,
+  "lat": 27.4558645,
+  "lon": 75.2563262,
+  "tags": {
+    "name": "Sawaipura",
+    "name:hi": "सवाईपुरा",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 7363565127,
+  "lat": 27.4772643,
+  "lon": 75.2602851,
+  "tags": {
+    "name": "Chakchihala",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 7363565128,
+  "lat": 27.4839176,
+  "lon": 75.2676022,
+  "tags": {
+    "addr:postcode": "332403",
+    "name": "Khandelskar",
+    "name:hi": "खण्डेलसर",
+    "place": "village",
+    "postal_code": "332403"
+  }
+},
+{
+  "type": "node",
+  "id": 7363565135,
+  "lat": 27.4905514,
+  "lon": 75.2695226,
+  "tags": {
+    "name": "Rajpura",
+    "name:hi": "राजपुरा",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 7363565136,
+  "lat": 27.5290522,
+  "lon": 75.3042841,
+  "tags": {
+    "name": "Ranoli",
+    "name:hi": "रानोली",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 7363565137,
+  "lat": 27.5275680,
+  "lon": 75.2856159,
+  "tags": {
+    "addr:postcode": "332403",
+    "name": "Tilokpura",
+    "name:hi": "त्रिलोकपुरा",
+    "place": "village",
+    "postal_code": "332403"
+  }
+},
+{
+  "type": "node",
+  "id": 7363565148,
+  "lat": 27.5290426,
+  "lon": 75.2616477,
+  "tags": {
+    "addr:postcode": "332406",
+    "name": "Sujawas",
+    "place": "hamlet",
+    "postal_code": "332406"
+  }
+},
+{
+  "type": "node",
+  "id": 7363565149,
+  "lat": 27.5490489,
+  "lon": 75.2605641,
+  "tags": {
+    "addr:postcode": "332403",
+    "name": "Goriya",
+    "name:hi": "गोरिया",
+    "place": "village",
+    "postal_code": "332403"
+  }
+},
+{
+  "type": "node",
+  "id": 7363565150,
+  "lat": 27.5579331,
+  "lon": 75.2350187,
+  "tags": {
+    "addr:postcode": "332403",
+    "name": "Bajor",
+    "name:hi": "बाजोर",
+    "place": "village",
+    "postal_code": "332403"
+  }
+},
+{
+  "type": "node",
+  "id": 7363565151,
+  "lat": 27.5644579,
+  "lon": 75.2298474,
+  "tags": {
+    "addr:postcode": "332403",
+    "name": "Malkera",
+    "name:hi": "मलकेडा",
+    "place": "village",
+    "postal_code": "332403"
+  }
+},
+{
+  "type": "node",
+  "id": 7363565152,
+  "lat": 27.5339613,
+  "lon": 75.2259635,
+  "tags": {
+    "addr:postcode": "332403",
+    "name": "Raiwasa",
+    "name:hi": "रैवासा",
+    "place": "village",
+    "postal_code": "332403"
+  }
+},
+{
+  "type": "node",
+  "id": 7364301774,
+  "lat": 27.7466513,
+  "lon": 75.3003573,
+  "tags": {
+    "addr:postcode": "333042",
+    "name": "Khiror",
+    "name:hi": "खिरोड़",
+    "place": "village",
+    "postal_code": "333042"
+  }
+},
+{
+  "type": "node",
+  "id": 8372276603,
+  "lat": 27.7623932,
+  "lon": 75.2704024,
+  "tags": {
+    "name": "Kemri Ki Dhani",
+    "name:hi": "कैमरी की ढाणी",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 8376060234,
+  "lat": 27.7440117,
+  "lon": 75.0412559,
+  "tags": {
+    "name": "Chetan Ki Dhani",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 8376060235,
+  "lat": 27.7187319,
+  "lon": 74.9628281,
+  "tags": {
+    "name": "Tharola Ki Dhani",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 8376060237,
+  "lat": 27.5824607,
+  "lon": 74.9315590,
+  "tags": {
+    "name": "Dhani Bajaron",
+    "name:hi": "ढाणी बजाडान",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 8376181939,
+  "lat": 27.7540004,
+  "lon": 75.0720262,
+  "tags": {
+    "addr:postcode": "332315",
+    "name": "Narayan Ka Bas",
+    "name:hi": "नारायण का बास",
+    "place": "hamlet",
+    "postal_code": "332315"
+  }
+},
+{
+  "type": "node",
+  "id": 8376181940,
+  "lat": 27.7561651,
+  "lon": 75.0761461,
+  "tags": {
+    "name": "Pratappura",
+    "name:hi": "प्रतापपुरा",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 8376225887,
+  "lat": 27.8083335,
+  "lon": 75.1239753,
+  "tags": {
+    "name": "Bagriyon Ka Bas",
+    "name:hi": "बगडियो का बास",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 8376225888,
+  "lat": 27.8048033,
+  "lon": 75.1579856,
+  "tags": {
+    "addr:postcode": "332031",
+    "name": "Palri Ki dhani",
+    "place": "hamlet",
+    "postal_code": "332031"
+  }
+},
+{
+  "type": "node",
+  "id": 8376712292,
+  "lat": 27.4484574,
+  "lon": 75.0543022,
+  "tags": {
+    "name": "Bheekhanwasi",
+    "name:hi": "भीखणवासी",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 8376712293,
+  "lat": 27.4422495,
+  "lon": 75.0495386,
+  "tags": {
+    "addr:postcode": "332023",
+    "name": "Jachas",
+    "name:hi": "जाचास",
+    "place": "village",
+    "postal_code": "332023"
+  }
+},
+{
+  "type": "node",
+  "id": 8376712294,
+  "lat": 27.4311659,
+  "lon": 75.0694942,
+  "tags": {
+    "name": "Raghunathpura",
+    "name:hi": "रघुनाथपुरा",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 8376712295,
+  "lat": 27.4443442,
+  "lon": 75.0796222,
+  "tags": {
+    "name": "Kanwarpura",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 8376712296,
+  "lat": 27.4635695,
+  "lon": 75.0836437,
+  "tags": {
+    "addr:city": "Badalwas",
+    "addr:country": "IN",
+    "addr:postcode": "332023",
+    "addr:state": "Rajasthan",
+    "is_in:country": "India",
+    "is_in:country_code": "IN",
+    "is_in:state": "Rajasthan",
+    "name": "Badalwas",
+    "name:en": "Badalwas",
+    "name:hi": "बाडलवास",
+    "place": "village",
+    "population": "3248",
+    "postal_code": "332023",
+    "source": "survey;local knowledge;aerial imagery;streetlevel imagery;gps;osm notes;mapbox",
+    "wikidata": "Q65283708",
+    "wikipedia": "en:Badalwas"
+  }
+},
+{
+  "type": "node",
+  "id": 8376712298,
+  "lat": 27.4237190,
+  "lon": 75.1306271,
+  "tags": {
+    "addr:postcode": "Badalwas city",
+    "name": "Arjunpura",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 8376712299,
+  "lat": 27.4402880,
+  "lon": 75.1411414,
+  "tags": {
+    "addr:postcode": "332023",
+    "name": "Bidoli",
+    "name:hi": "बिडोली",
+    "place": "village",
+    "postal_code": "332023"
+  }
+},
+{
+  "type": "node",
+  "id": 8376712300,
+  "lat": 27.4744278,
+  "lon": 75.1643800,
+  "tags": {
+    "addr:postcode": "332023",
+    "name": "Kundal Ki Dhnai",
+    "place": "hamlet",
+    "postal_code": "332023"
+  }
+},
+{
+  "type": "node",
+  "id": 8376712301,
+  "lat": 27.4810146,
+  "lon": 75.1913309,
+  "tags": {
+    "addr:postcode": "332021",
+    "name": "Antri",
+    "name:hi": "आंतरी",
+    "place": "hamlet",
+    "postal_code": "332021"
+  }
+},
+{
+  "type": "node",
+  "id": 8376712302,
+  "lat": 27.5019908,
+  "lon": 75.1275372,
+  "tags": {
+    "name": "Kadma Ka Bas",
+    "name:hi": "कदमा का बास",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 8376712303,
+  "lat": 27.5651902,
+  "lon": 75.0397324,
+  "tags": {
+    "name": "Majipura",
+    "name:hi": "माजीपुरा",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 8376712304,
+  "lat": 27.5682622,
+  "lon": 75.0604176,
+  "tags": {
+    "name": "Fakeerpura",
+    "name:hi": "फकीरपुरा",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 8376712305,
+  "lat": 27.5729984,
+  "lon": 75.0940418,
+  "tags": {
+    "name": "Aspura",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 8376712306,
+  "lat": 27.5992817,
+  "lon": 75.0813603,
+  "tags": {
+    "addr:postcode": "332042",
+    "name": "Maliyon Ki Dhani",
+    "name:hi": "मालियों की ढाणी",
+    "place": "hamlet",
+    "postal_code": "332042"
+  }
+},
+{
+  "type": "node",
+  "id": 8376712307,
+  "lat": 27.6229730,
+  "lon": 75.1000070,
+  "tags": {
+    "addr:postcode": "332001",
+    "name": "Nani",
+    "name:hi": "नानी",
+    "place": "village",
+    "postal_code": "332001"
+  }
+},
+{
+  "type": "node",
+  "id": 8376712308,
+  "lat": 27.6178207,
+  "lon": 75.0401187,
+  "tags": {
+    "addr:postcode": "332041",
+    "name": "Shyampura",
+    "name:hi": "श्यामपुरा",
+    "place": "village",
+    "postal_code": "332041"
+  }
+},
+{
+  "type": "node",
+  "id": 8376712309,
+  "lat": 27.6019343,
+  "lon": 75.0211179,
+  "tags": {
+    "name": "Tajsar Karnawatan",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 8376712310,
+  "lat": 27.5852850,
+  "lon": 75.0140047,
+  "tags": {
+    "name": "Jagatpura",
+    "name:hi": "जगतपुूरा",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 8376712311,
+  "lat": 27.5602920,
+  "lon": 75.0154209,
+  "tags": {
+    "name": "Rooppura",
+    "name:hi": "रूपपुरा",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 8376712312,
+  "lat": 27.5417051,
+  "lon": 75.0266647,
+  "tags": {
+    "addr:postcode": "332002",
+    "name": "Netarwas",
+    "name:hi": "नेतडवास",
+    "place": "village",
+    "postal_code": "332002"
+  }
+},
+{
+  "type": "node",
+  "id": 8376712313,
+  "lat": 27.4980319,
+  "lon": 75.0263428,
+  "tags": {
+    "name": "Rambaxpura",
+    "name:hi": "रामबक्सपुरा",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 8376712314,
+  "lat": 27.4734568,
+  "lon": 75.0279093,
+  "tags": {
+    "name": "Mukandpura",
+    "name:hi": "मुकुन्दपुरा",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 8376712315,
+  "lat": 27.4694017,
+  "lon": 75.0068807,
+  "tags": {
+    "addr:postcode": "332002",
+    "name": "Pewa",
+    "name:hi": "पेवा",
+    "place": "village",
+    "postal_code": "332002"
+  }
+},
+{
+  "type": "node",
+  "id": 8376712626,
+  "lat": 27.5539096,
+  "lon": 74.9314463,
+  "tags": {
+    "addr:postcode": "341029",
+    "name": "Mahla Ki Dhani",
+    "place": "hamlet",
+    "postal_code": "341029"
+  }
+},
+{
+  "type": "node",
+  "id": 8376712627,
+  "lat": 27.5537860,
+  "lon": 74.9381089,
+  "tags": {
+    "name": "Sotya Ka Bas",
+    "name:hi": "सोतिया का बास",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 8376712628,
+  "lat": 27.5704496,
+  "lon": 74.9372720,
+  "tags": {
+    "name": "Chandeli Ka Bas",
+    "name:hi": "चंदेली का बास",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 8376712629,
+  "lat": 27.5795223,
+  "lon": 74.9306202,
+  "tags": {
+    "name": "Charnon Ki Dhani",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 8376712631,
+  "lat": 27.6564288,
+  "lon": 75.0291002,
+  "tags": {
+    "addr:postcode": "332041",
+    "name": "Kumharan Ki Dhani",
+    "place": "hamlet",
+    "postal_code": "332041"
+  }
+},
+{
+  "type": "node",
+  "id": 8376712632,
+  "lat": 27.6464692,
+  "lon": 74.9754667,
+  "tags": {
+    "name": "Kalyanpura",
+    "name:hi": "कल्याणपुरा",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 8376712633,
+  "lat": 27.7052255,
+  "lon": 75.0497103,
+  "tags": {
+    "name": "Thalora Ki Dhani",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 8376712634,
+  "lat": 27.7047885,
+  "lon": 75.0640440,
+  "tags": {
+    "name": "Bhookhron Ka Bas",
+    "name:hi": "भूखरो का बास",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 8376712635,
+  "lat": 27.7490821,
+  "lon": 75.1185250,
+  "tags": {
+    "name": "Kharsadoo",
+    "name:hi": "खरसाडू",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 8376712636,
+  "lat": 27.6980062,
+  "lon": 75.1061868,
+  "tags": {
+    "name": "Mailasi",
+    "name:hi": "मैलासी",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 8376712637,
+  "lat": 27.6635559,
+  "lon": 75.1032257,
+  "tags": {
+    "name": "Poora Ki Dhani",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 8376712638,
+  "lat": 27.7049975,
+  "lon": 75.1200485,
+  "tags": {
+    "name": "Khichran Ki Dhani",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 8376712639,
+  "lat": 27.7486833,
+  "lon": 75.1766109,
+  "tags": {
+    "name": "Kajlon Ki Dhani",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 8376753216,
+  "lat": 27.7049405,
+  "lon": 75.3205490,
+  "tags": {
+    "name": "Nirwana Ki Dhani",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 8376813117,
+  "lat": 27.6820460,
+  "lon": 75.3095627,
+  "tags": {
+    "addr:postcode": "332027",
+    "name": "Kushalpura",
+    "name:hi": "कुशलपुरा",
+    "place": "village",
+    "postal_code": "332027"
+  }
+},
+{
+  "type": "node",
+  "id": 8376813118,
+  "lat": 27.6437510,
+  "lon": 75.2189255,
+  "tags": {
+    "addr:postcode": "332027",
+    "name": "Hardayalpura",
+    "name:hi": "हरदयालपुरा",
+    "place": "village",
+    "postal_code": "332027"
+  }
+},
+{
+  "type": "node",
+  "id": 8376813119,
+  "lat": 27.6913374,
+  "lon": 75.2547383,
+  "tags": {
+    "name": "Khijarwali Ki Dhani",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 8376813120,
+  "lat": 27.7047695,
+  "lon": 75.2577853,
+  "tags": {
+    "name": "Syamiyan Ki Dhani",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 8376813121,
+  "lat": 27.7058524,
+  "lon": 75.2339029,
+  "tags": {
+    "name": "Kalu Ka Bas",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 8376813122,
+  "lat": 27.6931424,
+  "lon": 75.2280664,
+  "tags": {
+    "name": "Laxman Ka Bas",
+    "name:hi": "लक्ष्मण का बास",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 8376813123,
+  "lat": 27.7010269,
+  "lon": 75.2119303,
+  "tags": {
+    "name": "Gumana Ka Bas",
+    "name:hi": "गुमाना का बास",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 8376813124,
+  "lat": 27.6964293,
+  "lon": 75.1826834,
+  "tags": {
+    "addr:postcode": "332024",
+    "name": "Milon Ki Dhnai",
+    "place": "hamlet",
+    "postal_code": "332024"
+  }
+},
+{
+  "type": "node",
+  "id": 8376813125,
+  "lat": 27.7564499,
+  "lon": 75.2276802,
+  "tags": {
+    "name": "Khedna Ki Dhani",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 8376813126,
+  "lat": 27.7618995,
+  "lon": 75.2365851,
+  "tags": {
+    "name": "Mana Ki Dhani",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 8376813127,
+  "lat": 27.7664185,
+  "lon": 75.1921892,
+  "tags": {
+    "name": "Kalu Phakeron Ki Dhani",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 8376813128,
+  "lat": 27.7836193,
+  "lon": 75.2197837,
+  "tags": {
+    "name": "Godle Ki Dhani",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 8376813129,
+  "lat": 27.7850810,
+  "lon": 75.2426362,
+  "tags": {
+    "addr:postcode": "332031",
+    "name": "Murha Ki Dhani",
+    "place": "hamlet",
+    "postal_code": "332031"
+  }
+},
+{
+  "type": "node",
+  "id": 8377494766,
+  "lat": 27.5282910,
+  "lon": 75.1542091,
+  "tags": {
+    "addr:postcode": "332021",
+    "name": "Jakharon Ki Dhani",
+    "place": "hamlet",
+    "postal_code": "332021"
+  }
+},
+{
+  "type": "node",
+  "id": 8377494767,
+  "lat": 27.5656562,
+  "lon": 75.2536869,
+  "tags": {
+    "name": "Kaharo Ki Dhani",
+    "name:hi": "कहारो की ढाणी",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 8377517125,
+  "lat": 27.5696888,
+  "lon": 75.3258276,
+  "tags": {
+    "name": "Haripura",
+    "name:hi": "हरीपुरा",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 8378512409,
+  "lat": 27.4584350,
+  "lon": 75.2049779,
+  "tags": {
+    "name": "Neemera",
+    "name:hi": "निमेडा",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 8378512410,
+  "lat": 27.4497427,
+  "lon": 75.1901025,
+  "tags": {
+    "name": "Mandoli",
+    "name:hi": "मण्डोली",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 8378512411,
+  "lat": 27.4249189,
+  "lon": 75.1794004,
+  "tags": {
+    "addr:postcode": "332406",
+    "name": "Jeenwas",
+    "name:hi": "जीणवास",
+    "place": "hamlet",
+    "postal_code": "332406"
+  }
+},
+{
+  "type": "node",
+  "id": 8378520504,
+  "lat": 27.5099843,
+  "lon": 75.2659607,
+  "tags": {
+    "addr:postcode": "332403",
+    "name": "Maksoodpura",
+    "name:hi": "मकसूदपुरा",
+    "place": "village",
+    "postal_code": "332403"
+  }
+},
+{
+  "type": "node",
+  "id": 8378520505,
+  "lat": 27.5281388,
+  "lon": 75.3147125,
+  "tags": {
+    "name": "Sheeshyoo",
+    "name:hi": "शिश्यू",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 9534033939,
+  "lat": 27.6157007,
+  "lon": 75.2300084,
+  "tags": {
+    "name": "Charan Ka Bas",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 9534033940,
+  "lat": 27.6104720,
+  "lon": 75.2673340,
+  "tags": {
+    "name": "Durgapura",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 10119115831,
+  "lat": 27.7591233,
+  "lon": 75.2562074,
+  "tags": {
+    "name": "Balugujar ki Dhani",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 10119115833,
+  "lat": 27.7675453,
+  "lon": 75.2192992,
+  "tags": {
+    "name": "Krishannagar",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 10119115834,
+  "lat": 27.6470686,
+  "lon": 75.1445623,
+  "tags": {
+    "name": "Jagmalpura",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 10119423208,
+  "lat": 27.5389331,
+  "lon": 75.3491092,
+  "tags": {
+    "addr:postcode": "332402",
+    "name": "Miyan Ki Dhani",
+    "place": "village",
+    "postal_code": "332402"
+  }
+},
+{
+  "type": "node",
+  "id": 10119423209,
+  "lat": 27.6130508,
+  "lon": 75.3388654,
+  "tags": {
+    "name": "Chanija ki Dhani",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 10119423210,
+  "lat": 27.5753234,
+  "lon": 75.2777372,
+  "tags": {
+    "name": "Madhopura",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 10119423211,
+  "lat": 27.6008368,
+  "lon": 75.2470535,
+  "tags": {
+    "name": "Devnada",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 10119423212,
+  "lat": 27.5949213,
+  "lon": 75.2056650,
+  "tags": {
+    "name": "Dula ki Dhani",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 10119689645,
+  "lat": 27.4691828,
+  "lon": 75.2548885,
+  "tags": {
+    "name": "Raghunathpura",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 10121520751,
+  "lat": 27.5307742,
+  "lon": 75.1992059,
+  "tags": {
+    "name": "Maliyon ki Dhani",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 10121520752,
+  "lat": 27.5629646,
+  "lon": 75.2387202,
+  "tags": {
+    "addr:postcode": "332403",
+    "name": "Jhujhara",
+    "place": "village",
+    "postal_code": "332403"
+  }
+},
+{
+  "type": "node",
+  "id": 10121520753,
+  "lat": 27.4777307,
+  "lon": 75.2529949,
+  "tags": {
+    "name": "Chihala",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 10121520754,
+  "lat": 27.4681642,
+  "lon": 75.2126813,
+  "tags": {
+    "name": "Tambakhupura",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 10121520755,
+  "lat": 27.4982032,
+  "lon": 75.2571416,
+  "tags": {
+    "name": "Premsingh ki Dhani",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 10121641068,
+  "lat": 27.5246090,
+  "lon": 75.0040269,
+  "tags": {
+    "name": "Ola ka Bas",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 10121641069,
+  "lat": 27.5036371,
+  "lon": 75.0062263,
+  "tags": {
+    "name": "Ramakshpura",
+    "place": "hamlet"
+  }
+}
+
+  ]
+}
